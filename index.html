@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="みん会TCG" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>みん会TCG Simulator v51.36</title>
+<title>みん会TCG Simulator v51.37</title>
 <style>
 :root{
   --bg:#0f1115; --panel:#171a21; --panel2:#20242d; --line:#353b47; --text:#f3f5f7;
@@ -22162,7 +22162,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
   <div id="app-background-overlay"></div>
 </div>
 <header class="appbar">
-  <div class="brand">みん会TCG Simulator v51.36 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
+  <div class="brand">みん会TCG Simulator v51.37 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
   <button data-nav="home">ホーム</button>
   <button data-nav="cards">カード登録</button>
   <button data-nav="card-manager">カード管理</button>
@@ -22225,6 +22225,8 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
       <div class="muted">参加コード</div>
       <div id="online-room-code-display" class="online-room-code-display">------</div>
       <button class="btn small" id="online-copy-room-code" type="button">コードをコピー</button>
+           <button class="btn small" id="online-copy-invite-link" type="button">招待リンクをコピー</button>
+           <button class="btn small" id="online-copy-watch-link" type="button">観戦リンクをコピー</button>
     </div>
 
     <div class="online-room-members">
@@ -29772,7 +29774,7 @@ async function openCardEffectEditor(cardId,returnTo='manager'){
      shell.hidden=false;
      if(!frame.getAttribute('src')){
        frame.addEventListener('load',()=>setTimeout(openSelected,0),{once:true});
-       frame.src=frame.dataset.src||'./fx_trial_preview.html?v=51.36';
+       frame.src=frame.dataset.src||'./fx_trial_preview.html?v=51.37';
      }else openSelected();
      return;
    }
@@ -40955,6 +40957,43 @@ async function onlineCopyRoomCode(){
   try{await navigator.clipboard.writeText(code);toast('参加コードをコピーしました')}
   catch(_){toast(`参加コード：${code}`)}
 }
+function onlineBuildInviteLink(role='guest'){
+  const code=onlineSessionState.joinCode;if(!code)return '';
+  const u=new URL(location.href);
+  u.hash='';u.search='';
+  u.searchParams.set('room',code);
+  if(role==='spectator')u.searchParams.set('role','watch');
+  return u.toString();
+}
+async function onlineCopyInviteLink(role='guest'){
+  const link=onlineBuildInviteLink(role);if(!link)return;
+  const label=role==='spectator'?'観戦リンク':'招待リンク';
+  try{await navigator.clipboard.writeText(link);toast(`${label}をコピーしました`)}
+  catch(_){prompt(`${label}をコピーしてください`,link)}
+}
+function onlineApplyInviteFromUrl(){
+  let code='',role='guest';
+  try{
+    const p=new URLSearchParams(location.search);
+    code=String(p.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+    role=p.get('role')==='watch'?'spectator':'guest';
+    if(p.has('room')||p.has('role')){
+      p.delete('room');p.delete('role');
+      const q=p.toString();
+      history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
+    }
+  }catch(_){return}
+  if(!code)return;
+  setTimeout(()=>{
+    try{
+      if(onlineSessionState.joinCode)return;
+      setHomePlayMode('online');
+      onlineShowForm(role);
+      const input=$('#online-room-code-input');if(input)input.value=code;
+      toast('招待コードを入力しました。「参加」を押してください');
+    }catch(err){console.error('invite link failed',err)}
+  },400);
+}
 function initOnlineModeFoundation(){
   onlineCleanupRooms();
   const soloModeBtn=$('#home-mode-solo'),onlineModeBtn=$('#home-mode-online');
@@ -40973,6 +41012,8 @@ function initOnlineModeFoundation(){
   $('#online-room-form-submit')?.addEventListener('click',()=>onlineJoinRoom($('#online-room-code-input')?.value,onlineRoomRoleIntent));
   $('#online-room-code-input')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onlineJoinRoom(e.currentTarget.value,onlineRoomRoleIntent)}});
   $('#online-copy-room-code')?.addEventListener('click',onlineCopyRoomCode);
+  $('#online-copy-invite-link')?.addEventListener('click',()=>onlineCopyInviteLink('guest'));
+  $('#online-copy-watch-link')?.addEventListener('click',()=>onlineCopyInviteLink('spectator'));
   $('#online-deck-select')?.addEventListener('change',e=>{
     onlineSetupDraft.deckId=String(e.currentTarget.value||'');
     onlineSetupDraft.oshiiCardId='';
@@ -41052,6 +41093,7 @@ function bootstrapOnlineFoundationV137(){
   onlineFoundationInitializedV137=true;
   const ok=window.minkaiInitOnlineMode();
   if(!ok)onlineFoundationInitializedV137=false;
+    else onlineApplyInviteFromUrl();
 }
 if(document.readyState==='loading'){
   document.addEventListener('DOMContentLoaded',bootstrapOnlineFoundationV137,{once:true});
@@ -42275,9 +42317,42 @@ function tradeDialog(){const g=game();if(g.players.length<2)throw Error('参加�
 function mergeDialog(){modal('合体用デッキを組み合わせる',`<p>基本の完成デッキは40枚です。ルールプラスで必要枚数が変わる場合は「今回の完成デッキ枚数」を変更してください。2つの合体用デッキの合計が、その枚数になる必要があります。</p>${num('mini-target','今回の完成デッキ枚数',40,2,20000)}<div id="mini-required" class="panel"></div><div class="pk-scroll">${decks.map(d=>`<label class="pk-check"><input type="checkbox" data-mini="${h(d.id)}">${h(d.name)} (${E.total(d.entries)}枚)</label>`).join('')}</div>${button('mini-merge','2つを合体してデッキを保存','primary')}`);const show=()=>{const t=n('mini-target',2,20000),a=Math.floor(t/2),b=t-a;q('#mini-required').textContent=`必要な合体用デッキ：${a}枚 + ${b}枚 = ${t}枚`;};q('#mini-target').oninput=show;show();on('mini-merge',()=>{const ids=qa('[data-mini]:checked').map(x=>x.dataset.mini);if(ids.length!==2)throw Error('合体用デッキを2つ選んでください');const pair=ids.map(id=>decks.find(d=>d.id===id)),target=n('mini-target',2,20000),need=[Math.floor(target/2),Math.ceil(target/2)],counts=pair.map(d=>E.total(d.entries)).sort((a,b)=>a-b);if(counts[0]!==need[0]||counts[1]!==need[1])throw Error(`今回は${need[0]}枚と${need[1]}枚の合体用デッキが必要です`);const entries={};pair.forEach(d=>Object.entries(d.entries).forEach(([id,n])=>entries[id]=(entries[id]||0)+n));const d={id:uid('deck'),name:pair.map(d=>d.name).join('＋'),entries,tags:[],mainEnabled:true,otherEnabled:true,deckRule:{min:target,max:target}};if(!save(LS_DECKS,decks.concat([d])))throw Error('デッキ保存に失敗しました。保存領域を確認してください');decks.push(d);renderDecks();renderSetup(true);setDeckViewMode('pack-review');closeModal();toast('合体デッキを保存しました：'+d.name);});}
 // Keep collection limits when a generated deck is edited in the existing builder.
 const saveDeck=saveWorkingDeck;saveWorkingDeck=function(){const link=db.links[editingDeckId];if(link){const g=db.games.find(x=>x.id===link.gameId),owner=g?.players[link.player];if(owner){const over=Object.entries(workingDeck.entries).filter(([id,n])=>n>(owner.owned[id]||0));if(over.length){toast('所持枚数を超えています：'+over.map(([id])=>name(id)).join('、'));return;}}}return saveDeck();};q('#save-deck').onclick=saveWorkingDeck;
+function exactDrawProb(counts,groups,N,join){
+  const ids=groups.flatMap(g=>g.ids);
+  if(new Set(ids).size!==ids.length)return null;
+  const T=Object.values(counts).reduce((a,b)=>a+(Number(b)||0),0);
+  if(N>T)return NaN;
+  const K=groups.map(g=>g.ids.reduce((a,id)=>a+(Number(counts[id])||0),0));
+  const R=T-K.reduce((a,b)=>a+b,0);
+  const lf=[0];for(let i=1;i<=T;i++)lf[i]=lf[i-1]+Math.log(i);
+  const lc=(a,b)=>b<0||b>a?-Infinity:lf[a]-lf[b]-lf[a-b];
+  const lse=(a,b)=>a===-Infinity?b:b===-Infinity?a:Math.max(a,b)+Math.log1p(Math.exp(-Math.abs(a-b)));
+  let dp=Array(N+1).fill(-Infinity);dp[0]=0;
+  groups.forEach((g,i)=>{
+    const nx=Array(N+1).fill(-Infinity);
+    for(let j=0;j<=N;j++){
+      if(dp[j]===-Infinity)continue;
+      for(let x=0;x<=Math.min(K[i],N-j);x++){
+        const ok=join==='any'?x<g.min:x>=g.min;
+        if(!ok)continue;
+        nx[j+x]=lse(nx[j+x],dp[j]+lc(K[i],x));
+      }
+    }
+    dp=nx;
+  });
+  let tot=-Infinity;
+  for(let j=0;j<=N;j++){
+    if(dp[j]===-Infinity)continue;
+    const rest=lc(R,N-j);if(rest===-Infinity)continue;
+    tot=lse(tot,dp[j]+rest);
+  }
+  const p=tot===-Infinity?0:Math.exp(tot-lc(T,N));
+  return join==='any'?Math.max(0,1-p):Math.min(1,p);
+}
 function drawDialog(){const source=deckReviewSourceDeck(),original=E.counts(source.entries||{});if(!E.total(original))throw Error('確認するデッキにカードがありません');const entries=C(original);let groupIndex=0,cancel=false,runId=0;
- modal('初手・ドロー検証',`<p>${h(source.name||'編集中のデッキ')} / ${E.total(original)}枚。検証用の採用枚数を変更しても元のデッキは変わりません。</p><div class="pk-grid">${num('draw-initial','初手枚数',Math.min(5,E.total(original)),1,20000)}${num('draw-extra','追加で引く枚数',0,0,20000)}<label>試行回数<select id="draw-trials"><option>1000</option><option selected>10000</option><option>50000</option></select></label><label>条件の組み合わせ<select id="draw-join"><option value="all">すべて満たす（AND）</option><option value="any">どれか満たす（OR）</option></select></label></div><p>条件内のカードは合計枚数で判定します。AとBを各1枚なら条件を2つ作り、すべて満たすを選びます。</p><div id="draw-groups"></div>${button('draw-add-group','条件を追加')}<details><summary>比較用の採用枚数を変更</summary><div class="pk-scroll">${Object.entries(original).map(([id,v])=>`<div class="pk-card"><span>${h(name(id))}</span><input data-draw-count="${h(id)}" type="number" value="${v}" min="0" max="10000"></div>`).join('')}</div><p id="draw-total">比較用：${E.total(entries)}枚</p></details><div class="pk-row">${button('draw-run','元の構築と比較して検証','primary')}${button('draw-stop','中止')}</div><div id="draw-result" aria-live="polite"></div>`);
+ modal('初手・ドロー検証',`<p>${h(source.name||'編集中のデッキ')} / ${E.total(original)}枚。検証用の採用枚数を変更しても元のデッキは変わりません。</p><div class="pk-grid">${num('draw-initial','初手枚数',Math.min(5,E.total(original)),1,20000)}${num('draw-extra','追加で引く枚数',0,0,20000)}${num('draw-exact-initial','初手でデッキから引く枚数（厳密計算用）',4,0,300)}${num('draw-per-turn','毎ターンのドロー枚数（厳密計算用）',1,0,20)}${num('draw-turns','表示するターン数（厳密計算用）',6,1,30)}${num('draw-pain','ペインカウント枚数（厳密計算用）',5,0,40)}<label>最推し（厳密計算用・手札に最初から加わる）<select id="draw-oshii"><option value="">指定なし</option>${Object.keys(original).map(cid=>`<option value="${h(cid)}"${String(source.defaultOshiiCardId||'')===String(cid)?' selected':''}>${h(name(cid))}</option>`).join('')}</select></label><label>先攻・後攻（厳密計算用）<select id="draw-first"><option value="first">先攻（1ターン目はドローなし）</option><option value="second">後攻（1ターン目からドロー）</option></select></label><label>試行回数<select id="draw-trials"><option>1000</option><option selected>10000</option><option>50000</option></select></label><label>条件の組み合わせ<select id="draw-join"><option value="all">すべて満たす（AND）</option><option value="any">どれか満たす（OR）</option></select></label></div><p>条件内のカードは合計枚数で判定します。AとBを各1枚なら条件を2つ作り、すべて満たすを選びます。</p><div id="draw-groups"></div>${button('draw-add-group','条件を追加')}<details><summary>比較用の採用枚数を変更</summary><div class="pk-scroll">${Object.entries(original).map(([id,v])=>`<div class="pk-card"><span>${h(name(id))}</span><input data-draw-count="${h(id)}" type="number" value="${v}" min="0" max="10000"></div>`).join('')}</div><p id="draw-total">比較用：${E.total(entries)}枚</p></details><div class="pk-row">${button('draw-exact','確率を計算（厳密）','primary')}${button('draw-run','元の構築と比較して検証')}${button('draw-stop','中止')}</div><div id="draw-exact-result" aria-live="polite"></div><div id="draw-result" aria-live="polite"></div>`);
  function add(){const id=groupIndex++,el=document.createElement('div');el.className='panel';el.dataset.condition=id;el.innerHTML=`<label>条件 ${id+1}：対象カード（複数選択可）</label><div class="pk-scroll">${Object.keys(original).map(cid=>`<label class="pk-check"><input type="checkbox" value="${h(cid)}">${h(name(cid))}</label>`).join('')}</div><label>合計で必要な枚数<input data-min type="number" value="1" min="1" max="20000"></label><button type="button" class="btn small" data-remove>この条件を削除</button>`;el.querySelector('[data-remove]').onclick=()=>el.remove();q('#draw-groups').append(el);}add();on('draw-add-group',add);qa('[data-draw-count]').forEach(x=>x.onchange=safe(()=>{entries[x.dataset.drawCount]=E.int(x.value);q('#draw-total').textContent=`比較用：${E.total(entries)}枚`;}));on('draw-stop',()=>{cancel=true});on('pk-close',()=>{cancel=true;runId++;closeModal()});
+ on('draw-exact',()=>{qa('[data-draw-count]').forEach(x=>entries[x.dataset.drawCount]=E.int(x.value));const groups=qa('[data-condition]').map(el=>({ids:[...el.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value),min:E.int(el.querySelector('[data-min]').value,1,20000)}));if(!groups.length||groups.some(g=>!g.ids.length))throw Error('各条件にカードを選んでください');const initial=n('draw-exact-initial',0,300),perTurn=n('draw-per-turn',0,20),turns=n('draw-turns',1,30),join=q('#draw-join').value,oshii=q('#draw-oshii').value,isFirst=q('#draw-first').value==='first';if(exactDrawProb(original,groups,0,join)===null)throw Error('複数の条件で同じカードを選んでいます。厳密計算は、条件ごとに別のカードを選んだときだけ使えます（抽選検証は重複しても使えます）');const diff=Object.keys({...original,...entries}).some(k=>(original[k]||0)!==(entries[k]||0));const fmt=(counts,N)=>{let c=counts,g=groups;if(oshii){if(!(Number(counts[oshii])>0))return '—（最推しなし）';c={...counts,[oshii]:counts[oshii]-1};g=groups.map(x=>({ids:x.ids,min:Math.max(0,x.min-(x.ids.includes(oshii)?1:0))}))}const p=exactDrawProb(c,g,N,join);return Number.isNaN(p)?'—（枚数超過）':(p*100).toFixed(2)+'%'};const rows=Array.from({length:turns+1},(_,t)=>{const N=initial+perTurn*(t===0?0:(isFirst?t-1:t));return `<tr><td>${t===0?'ゲーム開始時':`${t}ターン目${t===1&&isFirst?'（ドローなし）':''}`}</td><td>${N}枚</td><td>${fmt(original,N)}</td>${diff?`<td>${fmt(entries,N)}</td>`:''}</tr>`}).join('');const painN=n('draw-pain',0,40),painFmt=counts=>{let c=counts;if(oshii){if(!(Number(counts[oshii])>0))return '—（最推しなし）';c={...counts,[oshii]:counts[oshii]-1}}const p=exactDrawProb(c,groups,painN,join);return Number.isNaN(p)?'—（枚数超過）':(p*100).toFixed(2)+'%'};const painHtml=`<p><b>ペインカウント（${painN}枚）に条件を満たすカードが入っている確率</b><br>元 ${E.total(original)}枚：${painFmt(original)}${diff?`／比較 ${E.total(entries)}枚：${painFmt(entries)}`:''}</p><p class="muted">ゲーム開始時、最推しを除いた山札の上から${painN}枚がペインカウントになります。ここに入ったカードは、攻撃で破壊されるまで手札に来ません。条件の「必要枚数」「AND/OR」はそのまま使います。</p>`;q('#draw-exact-result').innerHTML=`<p>厳密計算：抽選のばらつきなしの確率です。${oshii?`最推し「${h(name(oshii))}」は最初から手札にある前提です。`:'最推しは指定していません。'}山札はシャッフル済みで、ドローフェイズで毎ターン引く想定です（${isFirst?'先攻':'後攻'}：${isFirst?'1ターン目はドローなし':'1ターン目から引く'}）。各ターンのメインフェイズ開始時点の確率で、ドロー系の効果は含めていません。ペインカウントになる上5枚は引く順序に影響しないため、計算には影響しません。</p><div class="pk-table"><table><thead><tr><th>ドロー</th><th>デッキから引いた枚数</th><th>元 ${E.total(original)}枚</th>${diff?`<th>比較 ${E.total(entries)}枚</th>`:''}</tr></thead><tbody>${rows}</tbody></table></div>${painHtml}`;});
  on('draw-run',async()=>{if(busy)throw Error('検証中です');qa('[data-draw-count]').forEach(x=>entries[x.dataset.drawCount]=E.int(x.value));const groups=qa('[data-condition]').map(el=>({ids:[...el.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value),min:E.int(el.querySelector('[data-min]').value,1,20000)}));if(!groups.length||groups.some(g=>!g.ids.length))throw Error('各条件にカードを選んでください');const initial=n('draw-initial',1,20000),max=initial+n('draw-extra',0,20000),trials=n('draw-trials',1,50000),join=q('#draw-join').value;if(max>Math.min(E.total(original),E.total(entries)))throw Error('引く枚数が元または比較用のデッキ枚数を超えています');if(max>300)throw Error('一度に引く枚数は300枚以内にしてください');cancel=false;busy=true;const token=++runId,counts=[Array(max).fill(0),Array(max).fill(0)];let done=0;const result=q('#draw-result');try{for(let t=0;t<trials;t++){if(cancel||!result.isConnected||token!==runId)break;[original,entries].forEach((e,i)=>E.trial(e,max,groups,join).forEach((ok,j)=>{if(ok)counts[i][j]++}));done++;if(t%100===0){result.textContent=`検証中 ${done}/${trials}回`;await new Promise(r=>setTimeout(r,0));}}if(!result.isConnected)return;result.innerHTML=`<p>${cancel?'中止・途中結果':'検証完了'}：各${done}回。抽選による推定値です。</p><div class="pk-table"><table><thead><tr><th>引いた枚数</th><th>元 ${E.total(original)}枚</th><th>比較 ${E.total(entries)}枚</th></tr></thead><tbody>${Array.from({length:max-initial+1},(_,i)=>{const j=initial+i-1;return `<tr><td>${j+1}枚</td>${counts.map(a=>`<td>${done?(a[j]/done*100).toFixed(2):'0'}% (${a[j]}/${done})</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;}finally{busy=false;}});
 }
 async function restore(data){if(data?.format!=='minkai-pack-workspace'||data.version!==1||!Array.isArray(data.cards)||!data.db||data.db.version!==1||!Array.isArray(data.db.packs)||!Array.isArray(data.db.games))throw Error('対応する記録ファイルではありません');if(!confirm('パックと遊びの記録を、このファイルの内容で置き換えますか？通常のデッキは残ります。'))return;const previous=cards,added=[],map=new Map();for(const x of data.cards){if(!x.card?.name||typeof x.id!=='string')throw Error('カード情報が不正です');const c=cards.find(c=>JSON.stringify(publicCardForUpload(c))===JSON.stringify(publicCardForUpload(x.card)))||{...publicCardForUpload(x.card),id:uid('card')};if(!cards.includes(c))added.push(c);map.set(x.id,c.id);}
@@ -44121,7 +44196,7 @@ if(!collection||!manager||!board)return;
 let frame=null,ready=false,working=null,seq=0,queue=[],scanPending=false;
 const cache=new Map(),queued=new Set();
 function getCard(id){try{return window.__fxCollectionGetCard?.(id)||null}catch{return null}}
-function keyFor(card){return '51.36|'+String(card.id)+'|'+JSON.stringify(card.fxPreviewV2)}
+function keyFor(card){return '51.37|'+String(card.id)+'|'+JSON.stringify(card.fxPreviewV2)}
 function angleFor(el){return el.id==='collection-viewer-art'?{x:Number(el.dataset.fx22TiltX)||0,y:Number(el.dataset.fx22TiltY)||0}:{x:0,y:0}}
 function renderKey(card,el){const a=angleFor(el);const img=el.querySelector('img');const bg=getComputedStyle(el).backgroundImage;const imageKey=img?.currentSrc||img?.src||(bg&&bg!=='none'?bg:'');return keyFor(card)+'|img:'+imageKey+(el.id==='collection-viewer-art'?'|viewer|'+a.x.toFixed(2)+'|'+a.y.toFixed(2):'')}
 
@@ -44142,7 +44217,7 @@ function ensureFrame(){
  if(frame)return;
  frame=document.createElement('iframe');frame.title='カード加工描画';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
  frame.style.cssText='position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none';
- frame.src='./fx_trial_preview.html?v=51.36';frame.addEventListener('load',()=>{ready=true;pump()});frame.addEventListener('error',()=>setFx22Status('加工描画用ファイルを読み込めません')); document.body.append(frame);
+ frame.src='./fx_trial_preview.html?v=51.37';frame.addEventListener('load',()=>{ready=true;pump()});frame.addEventListener('error',()=>setFx22Status('加工描画用ファイルを読み込めません')); document.body.append(frame);
 }
 const fx22DimsCache=new Map(),fx22DimsPending=new Set();
 function fx22BgUrl(el){
