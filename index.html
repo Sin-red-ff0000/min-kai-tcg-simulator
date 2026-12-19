@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="みん会TCG" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>みん会TCG Simulator v51.37</title>
+<title>みん会TCG Simulator v51.38</title>
 <style>
 :root{
   --bg:#0f1115; --panel:#171a21; --panel2:#20242d; --line:#353b47; --text:#f3f5f7;
@@ -22162,7 +22162,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
   <div id="app-background-overlay"></div>
 </div>
 <header class="appbar">
-  <div class="brand">みん会TCG Simulator v51.37 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
+  <div class="brand">みん会TCG Simulator v51.38 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
   <button data-nav="home">ホーム</button>
   <button data-nav="cards">カード登録</button>
   <button data-nav="card-manager">カード管理</button>
@@ -29774,7 +29774,7 @@ async function openCardEffectEditor(cardId,returnTo='manager'){
      shell.hidden=false;
      if(!frame.getAttribute('src')){
        frame.addEventListener('load',()=>setTimeout(openSelected,0),{once:true});
-       frame.src=frame.dataset.src||'./fx_trial_preview.html?v=51.37';
+       frame.src=frame.dataset.src||'./fx_trial_preview.html?v=51.38';
      }else openSelected();
      return;
    }
@@ -34861,7 +34861,7 @@ function openBoardCardContextMenu(key,x,y){
    <div class="board-card-context-section"><div class="board-card-context-label">カード操作</div><div class="board-card-context-grid">
     <button class="btn small primary" data-ctx-action="detail">詳細</button><button class="btn small" data-ctx-action="rest">${ctx.c.rested?'アクティブ':'レスト'}</button>
     <button class="btn small" data-ctx-action="face">${ctx.c.faceDown?'表向き':'裏向き'}</button><button class="btn small" data-ctx-action="counter">カウンター・メモ</button>
-    <button class="btn small" data-ctx-action="affinityPlus">好感度＋</button><button class="btn small" data-ctx-action="affinityMinus">好感度－</button>
+    <button class="btn small" data-ctx-action="affinityPlus">好感度＋</button><button class="btn small" data-ctx-action="affinityMinus">好感度－</button><button class="btn small" data-ctx-action="glow">光らせる</button>
    </div></div>
    <div class="board-card-context-section"><div class="board-card-context-label">すぐ移動</div><div class="board-card-context-grid">
     <button class="btn small" data-ctx-move="hand">手札へ</button><button class="btn small ctx-move-danger" data-ctx-move="grave">墓地へ</button>
@@ -34870,7 +34870,7 @@ function openBoardCardContextMenu(key,x,y){
    </div></div>`;
  document.body.appendChild(el);boardCardContextMenuEl=el;
  const r=el.getBoundingClientRect(),pad=8;el.style.left=`${Math.max(pad,Math.min(innerWidth-r.width-pad,x))}px`;el.style.top=`${Math.max(pad,Math.min(innerHeight-r.height-pad,y))}px`;
- el.querySelectorAll('[data-ctx-action]').forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.ctxAction;if(a==='detail'||a==='counter'){closeBoardCardContextMenu();openDetail(ctx.pi,ctx.z,ctx.index,0)}else if(a==='rest')togglePileRestByKey(key);else if(a==='face')togglePileFaceByKey(key);else if(a==='affinityPlus')changePileAffinityByKey(key,1);else if(a==='affinityMinus')changePileAffinityByKey(key,-1)});
+ el.querySelectorAll('[data-ctx-action]').forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.ctxAction;if(a==='detail'||a==='counter'){closeBoardCardContextMenu();openDetail(ctx.pi,ctx.z,ctx.index,0)}else if(a==='rest')togglePileRestByKey(key);else if(a==='face')togglePileFaceByKey(key);else if(a==='affinityPlus')changePileAffinityByKey(key,1);else if(a==='affinityMinus')changePileAffinityByKey(key,-1);else if(a==='glow'){closeBoardCardContextMenu();if(window.__mkGlowCard)window.__mkGlowCard(key)}});
  el.querySelectorAll('[data-ctx-move]').forEach(b=>b.onclick=e=>{e.stopPropagation();quickMovePileTopByKey(key,b.dataset.ctxMove)});
  // メニュー内のpointerdownでは閉じない。外側を触った時だけ閉じる。
  boardCardContextOutsideHandler=e=>{
@@ -44196,7 +44196,7 @@ if(!collection||!manager||!board)return;
 let frame=null,ready=false,working=null,seq=0,queue=[],scanPending=false;
 const cache=new Map(),queued=new Set();
 function getCard(id){try{return window.__fxCollectionGetCard?.(id)||null}catch{return null}}
-function keyFor(card){return '51.37|'+String(card.id)+'|'+JSON.stringify(card.fxPreviewV2)}
+function keyFor(card){return '51.38|'+String(card.id)+'|'+JSON.stringify(card.fxPreviewV2)}
 function angleFor(el){return el.id==='collection-viewer-art'?{x:Number(el.dataset.fx22TiltX)||0,y:Number(el.dataset.fx22TiltY)||0}:{x:0,y:0}}
 function renderKey(card,el){const a=angleFor(el);const img=el.querySelector('img');const bg=getComputedStyle(el).backgroundImage;const imageKey=img?.currentSrc||img?.src||(bg&&bg!=='none'?bg:'');return keyFor(card)+'|img:'+imageKey+(el.id==='collection-viewer-art'?'|viewer|'+a.x.toFixed(2)+'|'+a.y.toFixed(2):'')}
 
@@ -44217,7 +44217,7 @@ function ensureFrame(){
  if(frame)return;
  frame=document.createElement('iframe');frame.title='カード加工描画';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
  frame.style.cssText='position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none';
- frame.src='./fx_trial_preview.html?v=51.37';frame.addEventListener('load',()=>{ready=true;pump()});frame.addEventListener('error',()=>setFx22Status('加工描画用ファイルを読み込めません')); document.body.append(frame);
+ frame.src='./fx_trial_preview.html?v=51.38';frame.addEventListener('load',()=>{ready=true;pump()});frame.addEventListener('error',()=>setFx22Status('加工描画用ファイルを読み込めません')); document.body.append(frame);
 }
 const fx22DimsCache=new Map(),fx22DimsPending=new Set();
 function fx22BgUrl(el){
@@ -44564,7 +44564,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <style id="fx523-parent-fullscreen">#fx-trial-shell.fx523-fullscreen{z-index:2147483000!important;inset:0!important;padding:0!important;background:#070a11!important}#fx-trial-shell.fx523-fullscreen #fx-trial-box{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}#fx-trial-shell.fx523-fullscreen #fx-trial-bar{display:none!important}#fx-trial-shell.fx523-fullscreen #fx-trial-frame{width:100%!important;height:100dvh!important;max-height:none!important;border:0!important}</style><script id="fx523-parent-fullscreen-script">window.addEventListener('message',function(e){const f=document.getElementById('fx-trial-frame');if(!f||e.source!==f.contentWindow||e.data?.channel!=='fx523-fullscreen')return;document.getElementById('fx-trial-shell')?.classList.toggle('fx523-fullscreen',!!e.data.open)});</script>
 <script>
-/* Ver51.36: キャラクターウィンド（デフォルト素材を青フード静止画／赤フード動画に差し替え） */
+/* Ver51.38: キャラクターウィンド＋スタンプ・カットイン＋カード発光（オンライン対戦） */
 (function(){
  'use strict';
  var LS='minkai_tcg_tachie_v01';
@@ -44629,11 +44629,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  +'.tachie-panel .t-cap{font-size:11px;color:var(--muted,#9fb2c8);width:100%}'
  +'.tachie-panel .t-wlabel{font-size:12px;min-width:96px}'
  +'.tachie-panel input[type=range]{width:120px}'
- +'.tachie-panel.plain{padding:2px}';
+ +'.tachie-panel.plain{padding:2px}'
+ +'.mk-stamp-btn{position:fixed;left:12px;bottom:16px;z-index:9991;display:none;background:#1d2c46;color:#eaf2ff;border:1px solid #5b7bab;border-radius:99px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer}'
+ +'.mk-stamp-btn.show{display:block}'
+ +'.mk-stamp-pal{position:fixed;left:12px;bottom:66px;z-index:9992;display:none;grid-template-columns:1fr 1fr;gap:8px;background:rgba(13,21,34,.96);border:1px solid #52637e;border-radius:14px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.6)}'
+ +'.mk-stamp-pal.open{display:grid}'
+ +'.mk-stamp-pal button{border:2px solid #fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:800;color:#fff;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.35)}'
+ +'.mk-stamp-layer{position:fixed;inset:0;z-index:9995;display:none;align-items:center;justify-content:center;pointer-events:none}'
+ +'.mk-stamp-layer.show{display:flex}'
+ +'.mk-stamp-wrap{text-align:center;animation:mkStampPop 1.5s ease forwards}'
+ +'.mk-stamp-who{display:inline-block;background:rgba(10,16,26,.85);color:#dbe7f5;border:1px solid #52637e;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700;margin-bottom:8px}'
+ +'.mk-stamp-badge{border:4px solid #fff;border-radius:99px;padding:16px 44px;font-size:44px;font-weight:900;color:#fff;letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.4);box-shadow:0 16px 44px rgba(0,0,0,.55);transform:rotate(-3deg)}'
+ +'@keyframes mkStampPop{0%{opacity:0;transform:scale(.5)}14%{opacity:1;transform:scale(1.1)}24%{transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96) translateY(-10px)}}'
+ +'.mk-card-glow{position:relative;z-index:6;border-radius:8px;animation:mkGlowPulse .45s ease-in-out infinite alternate}'
+ +'@keyframes mkGlowPulse{from{box-shadow:0 0 0 3px rgba(255,214,64,.95),0 0 16px 5px rgba(255,190,40,.7);filter:brightness(1.1)}to{box-shadow:0 0 0 5px rgba(255,232,130,1),0 0 34px 14px rgba(255,200,60,.95);filter:brightness(1.32)}}';
  var cssDone=false;
+ function ensureCss(){if(cssDone)return;cssDone=true;var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st)}
  function makeWin(key,chip,dotColor,defPos){
    if(wins[key])return wins[key];
-   if(!cssDone){cssDone=true;var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st)}
+   ensureCss();
    var ws=state.wins[key];
    var el=document.createElement('div');el.className='tachie-win';el.id='tachie-win-'+key;
    el.innerHTML='<div class="t-bar"><span class="t-dot" style="background:'+dotColor+'"></span><span class="t-chip">'+chip+'</span><button class="t-close" type="button">閉じる</button><button class="t-minbtn" type="button" title="縮小／拡大">－</button></div>'
@@ -44736,6 +44750,99 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(['jump','spin','flinch','slump','shine'].indexOf(p.act)<0)return;
    actOn('opp',p.act);
  }
+ /* --- スタンプ・カットイン --- */
+ var STAMPS=[
+  {id:'yoroshiku',text:'よろしく！',color:'#2f9e6e'},
+  {id:'arigato',text:'ありがとう',color:'#e08a2e'},
+  {id:'sugoi',text:'すごい！',color:'#d94f70'},
+  {id:'yatta',text:'やった！',color:'#d9a51f'},
+  {id:'gomen',text:'ごめん',color:'#7a86a8'},
+  {id:'maketa',text:'まけた…',color:'#5a6b8a'},
+  {id:'mouikkai',text:'もう一回！',color:'#3e7fd9'},
+  {id:'kangaechu',text:'考え中…',color:'#8a5fd9'}
+ ];
+ var stampBtn=null,stampPal=null,stampLayer=null,stampQueue=[],stampBusy=false;
+ function stampDef(id){for(var i=0;i<STAMPS.length;i++)if(STAMPS[i].id===id)return STAMPS[i];return null}
+ function mountStampUi(){
+   if(stampBtn)return;ensureCss();
+   stampBtn=document.createElement('button');stampBtn.type='button';stampBtn.className='mk-stamp-btn';stampBtn.textContent='スタンプ';
+   stampPal=document.createElement('div');stampPal.className='mk-stamp-pal';
+   STAMPS.forEach(function(d){
+     var b=document.createElement('button');b.type='button';b.textContent=d.text;b.style.background=d.color;
+     b.addEventListener('click',function(){stampPal.classList.remove('open');sendStamp(d.id)});
+     stampPal.appendChild(b);
+   });
+   stampBtn.addEventListener('click',function(e){e.stopPropagation();stampPal.classList.toggle('open')});
+   document.addEventListener('pointerdown',function(e){if(stampPal&&stampPal.classList.contains('open')&&!stampPal.contains(e.target)&&e.target!==stampBtn)stampPal.classList.remove('open')},true);
+   document.body.appendChild(stampBtn);document.body.appendChild(stampPal);
+ }
+ function senderLabel(slot){
+   var st=fxState();var my=st?Number(st.playerSlot||0):0;
+   if(my===1||my===2)return slot===my?'自分':'相手';
+   return 'P'+slot;
+ }
+ function showStamp(id,slot){
+   var d=stampDef(id);if(!d)return;
+   stampQueue.push({d:d,slot:slot});if(stampQueue.length>4)stampQueue.shift();
+   pumpStamp();
+ }
+ function pumpStamp(){
+   if(stampBusy||!stampQueue.length)return;
+   stampBusy=true;ensureCss();
+   var item=stampQueue.shift();
+   if(!stampLayer){stampLayer=document.createElement('div');stampLayer.className='mk-stamp-layer';document.body.appendChild(stampLayer)}
+   stampLayer.innerHTML='<div class="mk-stamp-wrap"><div><span class="mk-stamp-who">'+senderLabel(item.slot)+'</span></div><div class="mk-stamp-badge" style="background:'+item.d.color+'">'+item.d.text+'</div></div>';
+   stampLayer.classList.add('show');
+   setTimeout(function(){stampLayer.classList.remove('show');stampLayer.innerHTML='';stampBusy=false;pumpStamp()},1500);
+ }
+ function sendStamp(id){
+   var st=fxState();var slot=st?Number(st.playerSlot||0):0;
+   showStamp(id,slot);
+   if(!st)return;
+   var code=String(st.joinCode||'').trim().toUpperCase();if(!code)return;
+   sendRaw('tachie-stamp',{code:code,from:String(st.clientId||''),slot:slot,stamp:id});
+ }
+ function receiveStamp(p){
+   if(!p)return;var st=fxState();if(!st)return;
+   if(String(p.from||'')===String(st.clientId||''))return;
+   showStamp(String(p.stamp||''),Number(p.slot||0));
+ }
+ /* --- カード発光（効果発動の合図） --- */
+ var activeGlows={}; // anchor -> until
+ var glowTimer=0;
+ function applyGlow(anchor){
+   if(!anchor)return;ensureCss();
+   activeGlows[anchor]=Date.now()+3000;
+   paintGlows();
+   if(!glowTimer)glowTimer=setInterval(paintGlows,250);
+ }
+ function paintGlows(){
+   var now=Date.now(),any=false;
+   Object.keys(activeGlows).forEach(function(a){
+     if(activeGlows[a]<=now){delete activeGlows[a];return}
+     any=true;
+     var els=document.querySelectorAll('[data-online-anchor="'+window.CSS.escape(a)+'"]');
+     els.forEach(function(el){el.classList.add('mk-card-glow')});
+   });
+   if(!any&&glowTimer){clearInterval(glowTimer);glowTimer=0;
+     document.querySelectorAll('.mk-card-glow').forEach(function(el){el.classList.remove('mk-card-glow')});}
+ }
+ function sendGlow(anchor){
+   applyGlow(anchor);
+   var st=fxState();if(!st)return;
+   var code=String(st.joinCode||'').trim().toUpperCase();if(!code)return;
+   sendRaw('tachie-glow',{code:code,from:String(st.clientId||''),slot:Number(st.playerSlot||0),anchor:String(anchor)});
+ }
+ function receiveGlow(p){
+   if(!p)return;var st=fxState();if(!st)return;
+   if(String(p.from||'')===String(st.clientId||''))return;
+   applyGlow(String(p.anchor||''));
+ }
+ window.__mkGlowCard=function(key){
+   var el=document.querySelector('[data-pile="'+window.CSS.escape(String(key||''))+'"]');
+   var anchor=el?String(el.getAttribute('data-online-anchor')||''):String(key||'');
+   if(anchor)sendGlow(anchor);
+ };
  var peersMedia={}; // slot -> {ver,kind,data}
  var servedTo={}; // clientId -> ver
  function sendImg(){
@@ -44838,6 +44945,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
          ch.on('broadcast',{event:'tachie-img-request'},function(m){receiveImgRequest(m&&m.payload)});
          ch.on('broadcast',{event:'tachie-vid-meta'},function(m){receiveVidMeta(m&&m.payload)});
          ch.on('broadcast',{event:'tachie-vid-chunk'},function(m){receiveVidChunk(m&&m.payload)});
+         ch.on('broadcast',{event:'tachie-stamp'},function(m){receiveStamp(m&&m.payload)});
+         ch.on('broadcast',{event:'tachie-glow'},function(m){receiveGlow(m&&m.payload)});
          ch.subscribe(function(status){if(status==='SUBSCRIBED'){net.ready=true;sendState()}});
        }).catch(function(){if(net.topic===topic)net.topic=''});
      }
@@ -44848,7 +44957,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      net.bcTopic=wantBc;
      if(wantBc&&window.BroadcastChannel){
        net.bc=new BroadcastChannel(wantBc);
-       net.bc.onmessage=function(ev){if(!ev.data)return;if(ev.data.kind==='tachie-state')receiveState(ev.data.payload);else if(ev.data.kind==='tachie-act')receiveAct(ev.data.payload);else if(ev.data.kind==='tachie-img')receiveImg(ev.data.payload);else if(ev.data.kind==='tachie-img-request')receiveImgRequest(ev.data.payload);else if(ev.data.kind==='tachie-vid-meta')receiveVidMeta(ev.data.payload);else if(ev.data.kind==='tachie-vid-chunk')receiveVidChunk(ev.data.payload)};
+       net.bc.onmessage=function(ev){if(!ev.data)return;if(ev.data.kind==='tachie-state')receiveState(ev.data.payload);else if(ev.data.kind==='tachie-act')receiveAct(ev.data.payload);else if(ev.data.kind==='tachie-img')receiveImg(ev.data.payload);else if(ev.data.kind==='tachie-img-request')receiveImgRequest(ev.data.payload);else if(ev.data.kind==='tachie-vid-meta')receiveVidMeta(ev.data.payload);else if(ev.data.kind==='tachie-vid-chunk')receiveVidChunk(ev.data.payload);else if(ev.data.kind==='tachie-stamp')receiveStamp(ev.data.payload);else if(ev.data.kind==='tachie-glow')receiveGlow(ev.data.payload)};
        sendState();
      }
    }
@@ -44864,6 +44973,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var st=fxState();
    var mySlot=st?Number(st.playerSlot||0):0;
    var showBase=dv&&state.enabled;
+   if(stampBtn)stampBtn.classList.toggle('show',!!dv);
+   if(!dv&&stampPal)stampPal.classList.remove('open');
    // 自分の窓（観戦者は無し）
    if(showBase&&(mySlot===1||mySlot===2)){
      ensureAssets(function(){var w=makeWin('own','自分','#7ee2a8',{right:'16px',bottom:'16px'});setMedia(w,state.preset,mediaDataFor('own'));w.el.classList.toggle('show',!closed.own)});
@@ -45012,8 +45123,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    paintCustom();
    paint();
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wireSetup();mountAsidePanel();hookOnlineTools();paintPanels();loadCustomVid();sync()});
- else{wireSetup();mountAsidePanel();hookOnlineTools();paintPanels();loadCustomVid();sync()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wireSetup();mountAsidePanel();hookOnlineTools();paintPanels();loadCustomVid();mountStampUi();sync()});
+ else{wireSetup();mountAsidePanel();hookOnlineTools();paintPanels();loadCustomVid();mountStampUi();sync()}
  var duelSec=document.getElementById('screen-online-duel');
  if(duelSec)new MutationObserver(sync).observe(duelSec,{attributes:true,attributeFilter:['class','hidden','style']});
  setInterval(sync,1200);
