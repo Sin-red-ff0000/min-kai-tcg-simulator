@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "id": "cutin_favorite_arrival",
+  "revision": 1,
+  "type": "cutin",
+  "name": "最推し降臨",
+  "durationMs": 1820,
+  "preset": "regal",
+  "layers": [
+    {
+      "type": "band",
+      "color": "#66400F",
+      "height": 55,
+      "opacity": 0.98,
+      "preset": "regal"
+    },
+    {
+      "type": "effect",
+      "effect": "radiance",
+      "color": "#FFE4A3",
+      "height": 55,
+      "opacity": 0.72,
+      "preset": "regal"
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#FFE4A3",
+      "height": 55,
+      "opacity": 0.9,
+      "preset": "regal"
+    },
+    {
+      "type": "effect",
+      "effect": "ornament",
+      "color": "#FFE4A3",
+      "height": 48,
+      "opacity": 0.78,
+      "preset": "regal"
+    },
+    {
+      "type": "text",
+      "text": "最推し降臨",
+      "color": "#FFE4A3",
+      "height": 55,
+      "font": "serif",
+      "fontSize": 30,
+      "preset": "ghost",
+      "opacity": 0.45
+    },
+    {
+      "type": "text",
+      "text": "最推し降臨",
+      "color": "#FFF3CF",
+      "light": "#FFE4A3",
+      "height": 55,
+      "font": "serif",
+      "fontSize": 30,
+      "spacing": "wide",
+      "outline": true,
+      "preset": "regal"
+    },
+    {
+      "type": "effect",
+      "effect": "shine",
+      "color": "#FFE4A3",
+      "height": 55,
+      "preset": "sweep",
+      "delay": 291,
+      "opacity": 0.5
+    },
+    {
+      "type": "effect",
+      "effect": "flash",
+      "color": "#FFE4A3",
+      "height": 55,
+      "preset": "blink",
+      "delay": 254,
+      "opacity": 0.27
+    }
+  ]
+}

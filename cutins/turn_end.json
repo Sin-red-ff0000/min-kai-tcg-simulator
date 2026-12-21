@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "id": "cutin_turn_end",
+  "revision": 1,
+  "type": "cutin",
+  "name": "ターンエンド",
+  "durationMs": 1050,
+  "preset": "calm",
+  "layers": [
+    {
+      "type": "band",
+      "color": "#234B53",
+      "height": 38,
+      "opacity": 0.78,
+      "preset": "calm"
+    },
+    {
+      "type": "effect",
+      "effect": "horizon",
+      "color": "#B7E5DF",
+      "height": 38,
+      "opacity": 0.72,
+      "preset": "calm"
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#B7E5DF",
+      "height": 38,
+      "opacity": 0.9,
+      "preset": "calm"
+    },
+    {
+      "type": "text",
+      "text": "ターンエンド",
+      "color": "#FFFFFF",
+      "light": "#B7E5DF",
+      "height": 38,
+      "font": "sans",
+      "fontSize": 23,
+      "spacing": "normal",
+      "outline": true,
+      "preset": "calm"
+    }
+  ]
+}

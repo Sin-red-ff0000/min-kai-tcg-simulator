@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "items": [
+    {
+      "id": "cutin_effect_activation",
+      "name": "効果発動",
+      "path": "effect_activation.json"
+    },
+    {
+      "id": "cutin_attack",
+      "name": "攻撃",
+      "path": "attack.json"
+    },
+    {
+      "id": "cutin_pain_counter",
+      "name": "ペインカウンター発動",
+      "path": "pain_counter.json"
+    },
+    {
+      "id": "cutin_favorite_arrival",
+      "name": "最推し降臨",
+      "path": "favorite_arrival.json"
+    },
+    {
+      "id": "cutin_battle_phase",
+      "name": "バトルフェイズ",
+      "path": "battle_phase.json"
+    },
+    {
+      "id": "cutin_turn_end",
+      "name": "ターンエンド",
+      "path": "turn_end.json"
+    }
+  ]
+}

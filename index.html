@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="みん会TCG" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>みん会TCG Simulator v51.38</title>
+<title>みん会TCG Simulator v51.39</title>
 <style>
 :root{
   --bg:#0f1115; --panel:#171a21; --panel2:#20242d; --line:#353b47; --text:#f3f5f7;
@@ -22162,7 +22162,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
   <div id="app-background-overlay"></div>
 </div>
 <header class="appbar">
-  <div class="brand">みん会TCG Simulator v51.38 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
+  <div class="brand">みん会TCG Simulator v51.39 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
   <button data-nav="home">ホーム</button>
   <button data-nav="cards">カード登録</button>
   <button data-nav="card-manager">カード管理</button>
@@ -44563,6 +44563,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <style id="fx523-parent-fullscreen">#fx-trial-shell.fx523-fullscreen{z-index:2147483000!important;inset:0!important;padding:0!important;background:#070a11!important}#fx-trial-shell.fx523-fullscreen #fx-trial-box{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}#fx-trial-shell.fx523-fullscreen #fx-trial-bar{display:none!important}#fx-trial-shell.fx523-fullscreen #fx-trial-frame{width:100%!important;height:100dvh!important;max-height:none!important;border:0!important}</style><script id="fx523-parent-fullscreen-script">window.addEventListener('message',function(e){const f=document.getElementById('fx-trial-frame');if(!f||e.source!==f.contentWindow||e.data?.channel!=='fx523-fullscreen')return;document.getElementById('fx-trial-shell')?.classList.toggle('fx523-fullscreen',!!e.data.open)});</script>
+<script src="presentation_effects.js"></script>
+<script src="presentation_engine.js"></script>
+<script src="presentation_online.js"></script>
 <script>
 /* Ver51.38: キャラクターウィンド＋スタンプ・カットイン＋カード発光（オンライン対戦） */
 (function(){
@@ -44767,11 +44770,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(stampBtn)return;ensureCss();
    stampBtn=document.createElement('button');stampBtn.type='button';stampBtn.className='mk-stamp-btn';stampBtn.textContent='スタンプ';
    stampPal=document.createElement('div');stampPal.className='mk-stamp-pal';
-   STAMPS.forEach(function(d){
-     var b=document.createElement('button');b.type='button';b.textContent=d.text;b.style.background=d.color;
-     b.addEventListener('click',function(){stampPal.classList.remove('open');sendStamp(d.id)});
-     stampPal.appendChild(b);
-   });
+   var tab='stamp';
+   function paintPresentationPalette(){
+     stampPal.replaceChildren();
+     var api=window.MKPresentation;
+     function button(label,fn,wide){var b=document.createElement('button');b.type='button';b.textContent=label;b.style.background='#263b58';if(wide)b.style.gridColumn='1/-1';b.onclick=fn;stampPal.appendChild(b);return b}
+     button('スタンプ',function(){tab='stamp';paintPresentationPalette()});
+     button('カットイン',function(){tab='cutin';paintPresentationPalette()});
+     if(tab==='cutin'){
+       button('カットイン：'+(api?.enabled?'ON':'OFF'),function(){api?.setEnabled(!api.enabled);paintPresentationPalette()},true);
+     }else STAMPS.forEach(function(d){var b=button(d.text,function(){stampPal.classList.remove('open');sendStamp(d.id)});b.style.background=d.color});
+     if(api)for(var d of api.catalog.values())if(d.type===tab){
+       let item=d;var b=button(d.name,function(){if(api.send(item.id,sendRaw))stampPal.classList.remove('open')});
+       if(tab==='cutin')b.disabled=!api.enabled;
+       if(tab==='stamp'&&d.image){var im=document.createElement('img');im.src=d.image;im.alt=d.name;im.style.cssText='width:52px;height:52px;object-fit:contain;display:block;margin:auto';b.prepend(im)}
+     }
+   }
+   stampPal.style.cssText='max-width:calc(100vw - 24px);max-height:65vh;overflow:auto;box-sizing:border-box';
+   paintPresentationPalette();window.MKPresentation?.ready.then(paintPresentationPalette);
    stampBtn.addEventListener('click',function(e){e.stopPropagation();stampPal.classList.toggle('open')});
    document.addEventListener('pointerdown',function(e){if(stampPal&&stampPal.classList.contains('open')&&!stampPal.contains(e.target)&&e.target!==stampBtn)stampPal.classList.remove('open')},true);
    document.body.appendChild(stampBtn);document.body.appendChild(stampPal);
@@ -44946,6 +44962,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
          ch.on('broadcast',{event:'tachie-vid-meta'},function(m){receiveVidMeta(m&&m.payload)});
          ch.on('broadcast',{event:'tachie-vid-chunk'},function(m){receiveVidChunk(m&&m.payload)});
          ch.on('broadcast',{event:'tachie-stamp'},function(m){receiveStamp(m&&m.payload)});
+         ch.on('broadcast',{event:'tachie-presentation'},function(m){window.MKPresentation?.receive(m&&m.payload)});
          ch.on('broadcast',{event:'tachie-glow'},function(m){receiveGlow(m&&m.payload)});
          ch.subscribe(function(status){if(status==='SUBSCRIBED'){net.ready=true;sendState()}});
        }).catch(function(){if(net.topic===topic)net.topic=''});
@@ -44957,7 +44974,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      net.bcTopic=wantBc;
      if(wantBc&&window.BroadcastChannel){
        net.bc=new BroadcastChannel(wantBc);
-       net.bc.onmessage=function(ev){if(!ev.data)return;if(ev.data.kind==='tachie-state')receiveState(ev.data.payload);else if(ev.data.kind==='tachie-act')receiveAct(ev.data.payload);else if(ev.data.kind==='tachie-img')receiveImg(ev.data.payload);else if(ev.data.kind==='tachie-img-request')receiveImgRequest(ev.data.payload);else if(ev.data.kind==='tachie-vid-meta')receiveVidMeta(ev.data.payload);else if(ev.data.kind==='tachie-vid-chunk')receiveVidChunk(ev.data.payload);else if(ev.data.kind==='tachie-stamp')receiveStamp(ev.data.payload);else if(ev.data.kind==='tachie-glow')receiveGlow(ev.data.payload)};
+       net.bc.onmessage=function(ev){if(!ev.data)return;if(ev.data.kind==='tachie-state')receiveState(ev.data.payload);else if(ev.data.kind==='tachie-act')receiveAct(ev.data.payload);else if(ev.data.kind==='tachie-img')receiveImg(ev.data.payload);else if(ev.data.kind==='tachie-img-request')receiveImgRequest(ev.data.payload);else if(ev.data.kind==='tachie-vid-meta')receiveVidMeta(ev.data.payload);else if(ev.data.kind==='tachie-vid-chunk')receiveVidChunk(ev.data.payload);else if(ev.data.kind==='tachie-stamp')receiveStamp(ev.data.payload);else if(ev.data.kind==='tachie-presentation')window.MKPresentation?.receive(ev.data.payload);else if(ev.data.kind==='tachie-glow')receiveGlow(ev.data.payload)};
        sendState();
      }
    }
@@ -44974,7 +44991,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var mySlot=st?Number(st.playerSlot||0):0;
    var showBase=dv&&state.enabled;
    if(stampBtn)stampBtn.classList.toggle('show',!!dv);
-   if(!dv&&stampPal)stampPal.classList.remove('open');
+   if(!dv&&stampPal){stampPal.classList.remove('open');window.MKPresentation?.stopAll()}
    // 自分の窓（観戦者は無し）
    if(showBase&&(mySlot===1||mySlot===2)){
      ensureAssets(function(){var w=makeWin('own','自分','#7ee2a8',{right:'16px',bottom:'16px'});setMedia(w,state.preset,mediaDataFor('own'));w.el.classList.toggle('show',!closed.own)});

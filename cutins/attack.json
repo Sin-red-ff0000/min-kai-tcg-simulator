@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "id": "cutin_attack",
+  "revision": 1,
+  "type": "cutin",
+  "name": "攻撃",
+  "durationMs": 1000,
+  "preset": "swift",
+  "layers": [
+    {
+      "type": "band",
+      "color": "#881D27",
+      "height": 44,
+      "opacity": 0.96,
+      "preset": "swift"
+    },
+    {
+      "type": "effect",
+      "effect": "slash",
+      "color": "#FFAD83",
+      "height": 44,
+      "opacity": 0.72,
+      "preset": "swift"
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#FFAD83",
+      "height": 44,
+      "opacity": 0.9,
+      "preset": "swift"
+    },
+    {
+      "type": "effect",
+      "effect": "streaks",
+      "color": "#FFAD83",
+      "height": 44,
+      "opacity": 0.6,
+      "preset": "swift"
+    },
+    {
+      "type": "text",
+      "text": "攻撃",
+      "color": "#FFAD83",
+      "height": 44,
+      "font": "sans",
+      "fontSize": 30,
+      "preset": "ghost",
+      "opacity": 0.45
+    },
+    {
+      "type": "text",
+      "text": "攻撃",
+      "color": "#FFFFFF",
+      "light": "#FFAD83",
+      "height": 44,
+      "font": "sans",
+      "fontSize": 30,
+      "spacing": "wide",
+      "outline": true,
+      "preset": "swift"
+    },
+    {
+      "type": "effect",
+      "effect": "shine",
+      "color": "#FFAD83",
+      "height": 44,
+      "preset": "sweep",
+      "delay": 160,
+      "opacity": 0.28
+    },
+    {
+      "type": "effect",
+      "effect": "flash",
+      "color": "#FFAD83",
+      "height": 44,
+      "preset": "blink",
+      "delay": 140,
+      "opacity": 0.16
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "items": [
+    {
+      "id": "stamp_ok",
+      "path": "ok.json"
+    },
+    {
+      "id": "stamp_surprise",
+      "path": "surprise.json"
+    }
+  ]
+}

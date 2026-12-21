@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "cutin_battle_phase",
+  "revision": 1,
+  "type": "cutin",
+  "name": "バトルフェイズ",
+  "durationMs": 1320,
+  "preset": "phase",
+  "layers": [
+    {
+      "type": "band",
+      "color": "#653411",
+      "height": 46,
+      "opacity": 0.95,
+      "preset": "phase"
+    },
+    {
+      "type": "effect",
+      "effect": "chevron",
+      "color": "#FFCA81",
+      "height": 46,
+      "opacity": 0.72,
+      "preset": "phase"
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#FFCA81",
+      "height": 46,
+      "opacity": 0.9,
+      "preset": "phase"
+    },
+    {
+      "type": "text",
+      "text": "バトルフェイズ",
+      "color": "#FFFFFF",
+      "light": "#FFCA81",
+      "height": 46,
+      "font": "sans",
+      "fontSize": 30,
+      "spacing": "normal",
+      "outline": true,
+      "preset": "phase"
+    },
+    {
+      "type": "effect",
+      "effect": "shine",
+      "color": "#FFCA81",
+      "height": 46,
+      "preset": "sweep",
+      "delay": 211,
+      "opacity": 0.28
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "id": "cutin_pain_counter",
+  "revision": 1,
+  "type": "cutin",
+  "name": "ペインカウンター発動",
+  "durationMs": 1550,
+  "preset": "heavy",
+  "layers": [
+    {
+      "type": "band",
+      "color": "#451963",
+      "height": 54,
+      "opacity": 0.92,
+      "preset": "heavy"
+    },
+    {
+      "type": "effect",
+      "effect": "fracture",
+      "color": "#E8BCFF",
+      "height": 54,
+      "opacity": 0.72,
+      "preset": "heavy"
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#E8BCFF",
+      "height": 54,
+      "opacity": 0.9,
+      "preset": "heavy"
+    },
+    {
+      "type": "text",
+      "text": "ペインカウンター発動",
+      "color": "#E8BCFF",
+      "height": 54,
+      "font": "sans",
+      "fontSize": 30,
+      "preset": "ghost",
+      "opacity": 0.45
+    },
+    {
+      "type": "text",
+      "text": "ペインカウンター発動",
+      "color": "#FFFFFF",
+      "light": "#E8BCFF",
+      "height": 54,
+      "font": "sans",
+      "fontSize": 30,
+      "spacing": "normal",
+      "outline": true,
+      "preset": "heavy"
+    },
+    {
+      "type": "effect",
+      "effect": "shine",
+      "color": "#E8BCFF",
+      "height": 54,
+      "preset": "sweep",
+      "delay": 248,
+      "opacity": 0.28
+    },
+    {
+      "type": "effect",
+      "effect": "flash",
+      "color": "#E8BCFF",
+      "height": 54,
+      "preset": "blink",
+      "delay": 217,
+      "opacity": 0.16
+    }
+  ]
+}

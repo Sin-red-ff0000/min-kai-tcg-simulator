@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "id": "cutin_effect_activation",
+  "revision": 1,
+  "type": "cutin",
+  "name": "効果発動",
+  "durationMs": 1280,
+  "preset": "phase",
+  "layers": [
+    {
+      "type": "band",
+      "color": "#103D70",
+      "height": 46,
+      "opacity": 0.9,
+      "preset": "phase"
+    },
+    {
+      "type": "effect",
+      "effect": "circuit",
+      "color": "#8FDDFF",
+      "height": 46,
+      "opacity": 0.72,
+      "preset": "phase"
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#8FDDFF",
+      "height": 46,
+      "opacity": 0.9,
+      "preset": "phase"
+    },
+    {
+      "type": "effect",
+      "effect": "rings",
+      "color": "#8FDDFF",
+      "height": 46,
+      "opacity": 0.32,
+      "preset": "phase"
+    },
+    {
+      "type": "text",
+      "text": "効果発動",
+      "color": "#FFFFFF",
+      "light": "#8FDDFF",
+      "height": 46,
+      "font": "sans",
+      "fontSize": 30,
+      "spacing": "wide",
+      "outline": true,
+      "preset": "phase"
+    },
+    {
+      "type": "effect",
+      "effect": "shine",
+      "color": "#8FDDFF",
+      "height": 46,
+      "preset": "sweep",
+      "delay": 204,
+      "opacity": 0.28
+    },
+    {
+      "type": "effect",
+      "effect": "flash",
+      "color": "#8FDDFF",
+      "height": 46,
+      "preset": "blink",
+      "delay": 179,
+      "opacity": 0.16
+    }
+  ]
+}
