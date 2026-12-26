@@ -32,7 +32,8 @@ const result = await uploadFile({
 ## テスト
 
 ```sh
-python -m unittest discover -s devtools -p 'test_*.py' -v
+python -m unittest discover -s devtools -p test_add_stamp.py -v
+python -m unittest discover -s devtools -p test_github_transport.py -v
 node devtools/test_github_connector_bridge.js
 ```
 
