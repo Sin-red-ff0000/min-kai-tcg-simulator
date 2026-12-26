@@ -22,3 +22,14 @@ jobs:
       - run: python -m unittest discover -s devtools -p test_add_stamp.py -v
       - run: python -m unittest discover -s devtools -p test_github_transport.py -v
       - run: node devtools/test_github_connector_bridge.js
+      - run: python -m unittest discover -s devtools -p test_register_presentations.py -v
+      - run: node devtools/test_presentation_batch_bridge.js
+      - run: python -m pip install playwright
+      - name: Check new presentations in Chromium
+        run: |
+          if command -v google-chrome >/dev/null; then
+            python devtools/verify_presentation_batch_render.py --engine-dir . --chromium "$(command -v google-chrome)"
+          else
+            python -m playwright install --with-deps chromium
+            python devtools/verify_presentation_batch_render.py --engine-dir .
+          fi
