@@ -17,7 +17,7 @@ JSONの配列で指定する。1件から20件まで、スタンプとカット�
 - スタンプは画像必須、カットインは名称のみでも可。
 - カットインのテーマ: effect（効果）、attack（攻撃）、pain（ペイン）、arrival（降臨）、battle（バトル）、end（終了）。
 - durationMs: 1000〜2000。色 color / light は #RRGGBB、帯の高さ height は盤面比率の1〜100、帯の opacity は0〜1。text で表示文字を名称と変更できる。
-- cutin の effects は circuit/slash/fracture/radiance/chevron/horizon/frame/streaks/shine/flash/ornament/rings から最大8種類。preset は slide_right_to_left/swift/heavy/regal/calm/phase。画像の imageOpacity は0〜1。
+- cutin の effects は circuit/slash/fracture/radiance/chevron/horizon/frame/streaks/shine/flash/ornament/rings から最大8種類。preset は slide_right_to_left/swift/heavy/regal/calm/phase。画像の imageOpacity は0〜1、imageHeight は1〜100。画像付き演出は showText:false で文字なしにできる。
 - stamp の preset は pop / stamp_shake、height は1〜100。
 - PNG/JPEG/WebPの静止画。透明部分を保持してWebPに変換。スタンプは最大512×512、カットインは最大1024×512。画像は定義JSONと別ファイルに保存し、既存の相対パス読み込みを利用する。既存の埋め込み画像は変更しない。
 

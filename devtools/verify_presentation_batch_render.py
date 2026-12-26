@@ -74,7 +74,7 @@ if __name__=="__main__":
             Image.new("RGBA",(1200,600),(40,90,160,180)).save(fixture/"image.png")
             stage(a.engine_dir, [
                 {"type":"stamp","name":"__batch_smoke_stamp","image":"image.png"},
-                {"type":"cutin","name":"__batch_smoke_image","image":"image.png","theme":"arrival"},
+                {"type":"cutin","name":"__batch_smoke_image","image":"image.png","theme":"arrival","showText":False,"imageHeight":94},
                 {"type":"cutin","name":"__batch_smoke_text","theme":"attack"},
             ],fixture/"staged","a"*40,fixture)
             print(json.dumps(verify(a.engine_dir,fixture/"staged",a.chromium)))

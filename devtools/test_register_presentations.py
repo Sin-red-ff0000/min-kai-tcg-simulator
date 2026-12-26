@@ -43,6 +43,12 @@ class BatchTests(unittest.TestCase):
                         self.assertLessEqual(max(im.size),512 if entry["type"]=="stamp" else 1024)
                         self.assertEqual(im.convert("RGBA").getpixel((0,0))[3],90)
 
+    def test_image_only(self):
+        m = self.run_stage([{"type":"cutin","name":"画像演出","image":"image.png","showText":False,"imageHeight":90}])
+        d = json.loads((self.output/"cutins"/(m["entries"][0]["id"]+".json")).read_bytes())
+        self.assertFalse(any(l["type"]=="text" for l in d["layers"]))
+        self.assertEqual(next(l["height"] for l in d["layers"] if l["type"]=="image"),90)
+
     def test_defaults(self):
         m = self.run_stage([{"type":"cutin","name":"効果発動"}])
         d = json.loads((self.output/"cutins"/(m["entries"][0]["id"]+".json")).read_bytes())
@@ -63,7 +69,7 @@ class BatchTests(unittest.TestCase):
     def test_invalid_options(self):
         for option in ({"durationMs":999},{"durationMs":2001},{"opacity":float("nan")},
                        {"effects":["bad"]},{"preset":"pop"},{"color":"url(evil)"},{"unknown":1},
-                       {"imageOpacity":.5}):
+                       {"imageOpacity":.5},{"imageHeight":80},{"showText":False},{"showText":"false"}):
             with self.subTest(option=option),self.assertRaises(ValueError):
                 self.run_stage([{"type":"cutin","name":"test",**option}])
         self.assertFalse(self.output.exists())

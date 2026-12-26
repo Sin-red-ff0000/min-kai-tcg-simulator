@@ -102,7 +102,7 @@ def make_definition(item, ident, name, src):
     kind = item["type"]
     common = {"type", "name", "image", "durationMs", "preset"}
     allowed = common | ({"height"} if kind == "stamp" else
-                        {"theme", "text", "color", "light", "opacity", "height", "effects", "imageOpacity"})
+                        {"theme", "text", "color", "light", "opacity", "height", "effects", "imageOpacity", "imageHeight", "showText"})
     if set(item) - allowed:
         raise ValueError("Unknown fields: " + ", ".join(sorted(set(item) - allowed)))
     data = dict(formatVersion=1, id=ident, revision=1, type=kind, name=name)
@@ -131,17 +131,25 @@ def make_definition(item, ident, name, src):
     effects = item.get("effects", effects)
     if not isinstance(effects, list) or len(effects) > 8 or any(not isinstance(e, str) or e not in EFFECTS for e in effects) or len(set(effects)) != len(effects):
         raise ValueError("Invalid effects")
-    text = canonical_name(item.get("text", name))
+    show_text = item.get("showText", True)
+    if type(show_text) is not bool:
+        raise ValueError("showText must be boolean")
+    if not show_text and "text" in item:
+        raise ValueError("text requires showText")
+    if not show_text and not src:
+        raise ValueError("Textless cut-in requires an image")
+    text = canonical_name(item.get("text", name)) if show_text else None
     layers = [dict(type="band", color=bg, opacity=opacity, height=height, preset=preset)]
-    if src:
-        layers.append(dict(type="image", src=src, height=height,
-                           opacity=number(item.get("imageOpacity", .65), 0, 1, "imageOpacity"), preset=preset))
-    elif "imageOpacity" in item:
-        raise ValueError("imageOpacity requires image")
     for effect in effects:
         layers.append(dict(type="effect", effect=effect, color=light, height=height, opacity=.7, preset=preset))
-    layers.append(dict(type="text", text=text, color="#FFFFFF", light=light, height=height,
-                       font="serif" if theme == "arrival" else "sans", fontSize=30, spacing="wide", outline=True, preset=preset))
+    if src:
+        layers.append(dict(type="image", src=src, height=number(item.get("imageHeight", height), 1, 100, "imageHeight"),
+                           opacity=number(item.get("imageOpacity", .65), 0, 1, "imageOpacity"), preset=preset))
+    elif "imageOpacity" in item or "imageHeight" in item:
+        raise ValueError("Image options require image")
+    if show_text:
+        layers.append(dict(type="text", text=text, color="#FFFFFF", light=light, height=height,
+                           font="serif" if theme == "arrival" else "sans", fontSize=30, spacing="wide", outline=True, preset=preset))
     if "shine" not in effects:
         layers.append(dict(type="effect", effect="shine", color=light, height=height, opacity=.28, preset="sweep", delay=int(duration*.16)))
     data.update(durationMs=duration, preset=preset, layers=layers)
