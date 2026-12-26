@@ -1,4 +1,4 @@
-const CACHE_NAME='minkai-tcg-v51.40';
+const CACHE_NAME='minkai-tcg-v51.41';
 const APP_SHELL=['./index.html','./manifest.webmanifest','./battle_effects.js','./presentation_effects.js','./presentation_engine.js','./presentation_online.js','./cutins/attack.json','./cutins/battle_phase.json','./cutins/favorite_arrival.json','./cutins/turn_end.json','./cutins/registry.json','./cutins/effect_activation.json','./cutins/pain_counter.json','./stamps/ok.json','./stamps/registry.json','./stamps/surprise.json','./stamps/ratwin.json'];
 self.addEventListener('install',event=>{event.waitUntil(
   caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())
