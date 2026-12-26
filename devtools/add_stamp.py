@@ -2,12 +2,12 @@
 Run from a Git checkout: python devtools/add_stamp.py "ラトウィン" image.png
 Commit the two printed paths together after reviewing git diff.
 """
-import argparse, base64, hashlib, io, json, os, tempfile
+import argparse, base64, hashlib, io, json, os, tempfile, sys, unicodedata, re
 from pathlib import Path
 from PIL import Image, ImageOps
 
-def register(root, name, source):
-    name = name.strip()
+def _register(root, name, source, dry_run=False):
+    name = unicodedata.normalize('NFC', name.strip())
     if not 1 <= len(name) <= 80 or any(ord(c)<32 for c in name):
         raise ValueError("Invalid stamp name")
     if source.stat().st_size > 30*1024*1024:
@@ -32,15 +32,19 @@ def register(root, name, source):
         raise ValueError("Invalid registry")
     for e in reg["items"]:
         path=e["path"]
-        if Path(path).name!=path or not path.endswith(".json"):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+\.json", path):
             raise ValueError("Invalid registry path")
         existing=json.loads((folder/path).read_text(encoding="utf-8"))
-        if e["id"]==ident or existing.get("name")==name:
+        if existing.get("id")!=e["id"] or existing.get("type")!="stamp":
+            raise ValueError("Registry mismatch")
+        if e["id"]==ident or unicodedata.normalize("NFC",existing.get("name","").strip())==name:
             raise ValueError("Duplicate stamp name or ID")
     dest=folder/(ident+".json")
     data=dict(formatVersion=1,id=ident,type="stamp",name=name,durationMs=1500,preset="pop",image=uri,layers=[dict(type="image",src=uri,height=78,y=48,preset="pop")])
     reg["items"].append(dict(id=ident,path=dest.name))
     def encode(x): return (json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+    if dest.exists(): raise ValueError("Destination already exists")
+    if dry_run: return {"id":ident,"name":name,"image_bytes":len(raw),"width":im.width,"height":im.height,"files":[str(dest),str(registry)]}
     fd,tmp=tempfile.mkstemp(dir=folder,prefix=".stamp-reg-")
     created=False
     try:
@@ -57,12 +61,33 @@ def register(root, name, source):
         Path(tmp).unlink(missing_ok=True)
     return dest,registry
 
+def register(root, name, source, dry_run=False):
+    lock=root/"stamps"/".add_stamp.lock"
+    fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+    try:
+        os.close(fd)
+        return _register(root,name,source,dry_run)
+    finally:
+        lock.unlink(missing_ok=True)
+
+def register_base64(root,name,payload,dry_run=False):
+    if len(payload)>42*1024*1024: raise ValueError("Base64 input too large")
+    raw=base64.b64decode(payload,validate=True)
+    with tempfile.TemporaryDirectory() as td:
+        source=Path(td)/"attachment"
+        source.write_bytes(raw)
+        return register(root,name,source,dry_run)
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("name")
-    p.add_argument("image",type=Path)
+    p.add_argument("image",type=Path,nargs="?")
+    p.add_argument("--base64-stdin",action="store_true")
+    p.add_argument("--dry-run",action="store_true")
     p.add_argument("--root",type=Path,default=Path(__file__).resolve().parent.parent)
     a=p.parse_args()
     try:
-        for path in register(a.root,a.name,a.image): print(path)
+        if bool(a.image)==a.base64_stdin: raise ValueError("Specify image OR --base64-stdin")
+        result=register_base64(a.root,a.name,sys.stdin.read(42*1024*1024+1).strip(),a.dry_run) if a.base64_stdin else register(a.root,a.name,a.image,a.dry_run)
+        print(json.dumps(result,ensure_ascii=False,default=str))
     except Exception as e: p.exit(1,"ERROR: "+str(e)+"\n")
