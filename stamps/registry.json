@@ -8,6 +8,10 @@
     {
       "id": "stamp_surprise",
       "path": "surprise.json"
+    },
+    {
+      "id": "stamp_ratwin",
+      "path": "ratwin.json"
     }
   ]
 }
