@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "issues": [
+    {
+      "id": "D01",
+      "status": "open",
+      "issue": "巨大HTMLと埋め込み画像",
+      "target": "DEV-07"
+    },
+    {
+      "id": "D02",
+      "status": "open",
+      "issue": "全文置換APIの安全な差分適用",
+      "target": "DEV-05"
+    },
+    {
+      "id": "D03",
+      "status": "open",
+      "issue": "既存テスト基盤と工程13の実動作未確認",
+      "target": "DEV-06"
+    },
+    {
+      "id": "D04",
+      "status": "open",
+      "issue": "全ファイル構成・関数索引未取得",
+      "target": "DEV-03"
+    },
+    {
+      "id": "D05",
+      "status": "open",
+      "issue": "会話実トークン消費は取得不能または未確認",
+      "target": "DEV-10"
+    }
+  ]
+}
