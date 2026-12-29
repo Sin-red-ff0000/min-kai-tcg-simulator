@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-06",
+  "active": "DEV-07",
   "featureResume": "14",
   "steps": [
     {
@@ -31,7 +31,7 @@
     {
       "id": "DEV-06",
       "title": "自動テスト・ログ要約",
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "DEV-07",
