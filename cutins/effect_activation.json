@@ -1,72 +1,95 @@
 {
   "formatVersion": 1,
   "id": "cutin_effect_activation",
-  "revision": 1,
+  "revision": 2,
   "type": "cutin",
   "name": "効果発動",
-  "durationMs": 1280,
+  "durationMs": 1500,
   "preset": "phase",
   "layers": [
     {
       "type": "band",
-      "color": "#103D70",
-      "height": 46,
-      "opacity": 0.9,
-      "preset": "phase"
+      "color": "#123b72",
+      "height": 48,
+      "opacity": 0.94,
+      "preset": "phase",
+      "zIndex": 0
     },
     {
       "type": "effect",
-      "effect": "circuit",
-      "color": "#8FDDFF",
-      "height": 46,
-      "opacity": 0.72,
-      "preset": "phase"
+      "effect": "particles",
+      "color": "#8edcff",
+      "height": 48,
+      "opacity": 0.55,
+      "preset": "expand_fade",
+      "zIndex": 1,
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "magic_circle",
+      "color": "#8edcff",
+      "height": 82,
+      "width": 80,
+      "opacity": 0.62,
+      "preset": "spin_reveal",
+      "zIndex": 2,
+      "startMs": 60,
+      "endMs": 1420,
+      "blend": "screen",
+      "optional": true
     },
     {
       "type": "effect",
       "effect": "frame",
-      "color": "#8FDDFF",
-      "height": 46,
-      "opacity": 0.9,
-      "preset": "phase"
+      "color": "#8edcff",
+      "height": 48,
+      "opacity": 0.8,
+      "preset": "phase",
+      "zIndex": 3
     },
     {
-      "type": "effect",
-      "effect": "rings",
-      "color": "#8FDDFF",
-      "height": 46,
-      "opacity": 0.32,
-      "preset": "phase"
+      "type": "text",
+      "text": "EFFECT ACTIVATION",
+      "color": "#ffffff",
+      "light": "#8edcff",
+      "height": 28,
+      "y": 44,
+      "font": "sans",
+      "fontSize": 22,
+      "outline": true,
+      "preset": "phase",
+      "zIndex": 4,
+      "startMs": 70,
+      "endMs": 1460
     },
     {
       "type": "text",
       "text": "効果発動",
-      "color": "#FFFFFF",
-      "light": "#8FDDFF",
-      "height": 46,
+      "color": "#8edcff",
+      "light": "#8edcff",
+      "height": 15,
+      "y": 62,
       "font": "sans",
-      "fontSize": 30,
+      "fontSize": 9,
       "spacing": "wide",
       "outline": true,
-      "preset": "phase"
+      "preset": "phase",
+      "zIndex": 5,
+      "startMs": 140,
+      "endMs": 1460
     },
     {
       "type": "effect",
       "effect": "shine",
-      "color": "#8FDDFF",
-      "height": 46,
+      "color": "#8edcff",
+      "height": 48,
+      "opacity": 0.28,
       "preset": "sweep",
-      "delay": 204,
-      "opacity": 0.28
-    },
-    {
-      "type": "effect",
-      "effect": "flash",
-      "color": "#8FDDFF",
-      "height": 46,
-      "preset": "blink",
-      "delay": 179,
-      "opacity": 0.16
+      "startMs": 375,
+      "endMs": 1200,
+      "zIndex": 6,
+      "optional": true
     }
   ]
 }
