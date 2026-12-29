@@ -1,0 +1,54 @@
+name: Board UI followup
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/ui-fix.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = b46911a03da741892e2387df5daddb29533e1588
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html');s=p.read_bytes().decode()
+          def rep(a,b):
+            global s
+            assert s.count(a)==1,a
+            s=s.replace(a,b)
+          rep("head.append(b);","var list=head.querySelector('[data-zone-view]');if(list)list.after(b);else head.append(b);")
+          rep("var z=parts[1],id=zonePrefs[z]","var z=parts[1];if(['grave','banish'].includes(z))return;var id=zonePrefs[z]")
+          rep("dlg.append(saveBtn,zoneButton('閉じる',function(){dlg.close()}));","var actions=document.createElement('div');actions.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px';var closeBtn=zoneButton('閉じる',function(){dlg.close()});[saveBtn,closeBtn].forEach(function(b){b.classList.remove('mk-zone-cutin');b.style.cssText='position:static;min-width:0;width:100%;min-height:36px;margin:0;transform:none'});actions.append(saveBtn,closeBtn);dlg.append(actions);")
+          rep("var title=document.createElement('p');title.textContent='ゾーンのカットイン設定'","dlg.style.boxSizing='border-box';var title=document.createElement('p');title.textContent='ゾーンのカットイン設定'")
+          css='<style id="mk-hand-mini-followup">.dropzone[data-hand-scroll]>.pile,#online-duel-main .dropzone[data-hand-scroll]>.pile{width:48px!important;min-width:48px!important;max-width:48px!important;height:68px!important;min-height:68px!important;max-height:68px!important;flex:0 0 48px!important}.dropzone.hand-wrap-six[data-hand-scroll]{grid-template-columns:repeat(6,48px)!important;justify-content:start!important}.dropzone[data-hand-scroll]{min-height:76px!important}.zone-head .mk-zone-cutin{position:static!important;float:none!important;margin:0!important;transform:none!important}</style>'
+          rep('</body></html>',css+'</body></html>')
+          p.write_bytes(s.encode())
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          rep("if(z==='hand'){if(!onlineOpponentReadOnly(pi))","if(['grave','banish'].includes(z)&&!onlineOpponentReadOnly(pi))controls+=`<button class=\"btn small\" data-zone-return-bottom=\"\${pi}|\${z}\" \${rawN?'':'disabled'}>戻す</button>`;if(z==='hand'){if(!onlineOpponentReadOnly(pi))".replace('\\$','$'))
+          rep("function openZoneReturnAll(pi,z,query=''){","function openZoneReturnAll(pi,z,query='',bottomOnly=false){")
+          rep("if(!area||!count)return;","if(!area||!count)return;\n if(bottomOnly&&onlineServerDeckMutationBlocked(pi,'deck'))return;")
+          rep("$('#zone-return-cancel').onclick=()=>openZoneViewer(pi,z,query);","if(bottomOnly){const select=$('#zone-return-target');select.value='deckBottom';select.disabled=true;}\n $('#zone-return-cancel').onclick=()=>bottomOnly?closeBoardMoveModalHard():openZoneViewer(pi,z,query);")
+          rep("function bindBoard(){","function bindBoard(){\n $$('[data-zone-return-bottom]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [pi,z]=b.dataset.zoneReturnBottom.split('|');openZoneReturnAll(Number(pi),z,'',true)});")
+          p.write_bytes(s.encode())
+          PY
+          node --check dev07-core.js
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js']){
+            const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),f=inv.files.find(x=>x.path===p),groups={},lines=s.split('\n');
+            for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}
+            const idx=JSON.stringify({path:p,sha,method:'regex candidates; not AST; duplicates retained',groups});fs.writeFileSync(f.indexPath,idx);Object.assign(f,{sha,chars:s.length,lines:lines.length,symbolCount:Object.values(groups).flat().length,indexChars:idx.length});
+          }
+          fs.writeFileSync(ip,JSON.stringify(inv));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js .ai-dev
+          git commit -m 'Fix compact hand and zone action layout'
+          git push origin HEAD:main
