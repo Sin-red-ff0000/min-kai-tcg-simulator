@@ -24,6 +24,11 @@
       "name": "DEV-03 索引JSON・SHA・件数・行範囲",
       "status": "pass",
       "evidence": "1904 candidates; 5 files"
+    },
+    {
+      "name": "DEV-04 部分取得・検索・出力制限",
+      "status": "pass",
+      "evidence": "実データ5ケース、保存後検索、模擬SHA不一致、無効budget拒否。先頭40行481072→5009文字(JSON)"
     }
   ]
 }
