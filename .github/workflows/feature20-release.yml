@@ -1,0 +1,31 @@
+name: Feature 20 release candidate
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/feature20-release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Record release candidate
+        run: |
+          test "$(git rev-parse HEAD)" = ed1a9fb9526b95405b379320fd7da70629c16ba6
+          node <<'JS'
+          const fs=require('fs'),p='.ai-dev/ROADMAP.json',r=JSON.parse(fs.readFileSync(p));
+          r.active='20';r.featureResume='20';r.feature.releaseCandidate='v51.42-rc1';r.feature.releaseStatus='candidate';r.feature.runtimeVerified=false;
+          fs.writeFileSync(p,JSON.stringify(r,null,2)+'\n');
+          fs.writeFileSync('.ai-dev/HANDOVER.md','# 開発引き継ぎ（最初に読む）\n更新: 2026-12-30 / 機能20 RC1\n次工程: 正式リリース前の機能検証。v51.42-rc1 は機能17まで実装、18〜19のブラウザ起動検査3/3合格（run 52622633813）。\n未検証: 実機操作、対戦同期、保存互換性、カード加工、実際のドラッグ操作、DEV-08全ツリー監査。正式版の判定は保留。\n開始時はROADMAP.jsonと最新コミットを確認。部分取得・SHA照合・静的検査を使用し、全文・Base64は出力しない。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .ai-dev
+          git diff --cached --check
+          git commit -m '20: record v51.42 release candidate and verification limits'
+          git tag -a v51.42-rc1 -m 'Browser smoke verified release candidate; functional verification pending'
+          git push --atomic origin HEAD:main refs/tags/v51.42-rc1
