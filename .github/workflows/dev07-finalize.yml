@@ -1,0 +1,57 @@
+name: DEV-07 finalize candidate
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/dev07-finalize.yml']
+permissions:
+  contents: write
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Refresh index and handover
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = 27d1b3c39373a72e19068294b7c4608e05eb720f
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process');
+          const dir='.ai-dev/', file=dir+'FILE_INDEX.json';
+          const inv=JSON.parse(fs.readFileSync(file));
+          const paths=[...new Set([...inv.files.map(f=>f.path),'dev07-core.js','dev07-board-motion.js'])];
+          for(const p of paths){
+            if(!/\.(html|js)$/.test(p))continue;
+            const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim();
+            const lines=s.split('\n'),groups={};
+            for(let i=0;i<lines.length;i++){
+              const l=lines[i];if(l.length>100000)continue;
+              const re=/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g;
+              for(const m of l.matchAll(re)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}
+            }
+            const indexPath=dir+'index/'+p.replaceAll('/','_')+'.json',idx=JSON.stringify({path:p,sha,method:'regex candidates; not AST; duplicates retained',groups});
+            fs.writeFileSync(indexPath,idx);
+            const entry={path:p,sha,chars:s.length,lines:lines.length,symbolCount:Object.values(groups).flat().length,indexPath,indexChars:idx.length};
+            const i=inv.files.findIndex(f=>f.path===p);if(i<0)inv.files.push(entry);else inv.files[i]=entry;
+          }
+          fs.writeFileSync(file,JSON.stringify(inv));
+          const road=JSON.parse(fs.readFileSync(dir+'ROADMAP.json'));const step=road.steps.find(x=>x.id==='DEV-07');step.status='staged';step.note='Features 14-16 integrated; index refreshed; runtime unverified';delete step.commit;fs.writeFileSync(dir+'ROADMAP.json',JSON.stringify(road,null,2)+'\n');
+          fs.writeFileSync(dir+'HANDOVER.md','# 開発引き継ぎ（最初に読む）\n更新: 2026-12-30 / DEV-07\n次工程: 機能17（タッチ操作改善）。構造改善候補に機能14〜16統合済み。静的検査済み、実動作未検証。\n開始時はROADMAP.jsonと最新コミットを確認。read-context.jsで部分取得、patch-context.jsでSHA照合、run-checks.jsで静的検査。全文・Base64は出力しない。\nDEV-08全ツリー監査とブラウザ実動作検証は未完了。\n');
+          JS
+      - name: Validate candidate
+        run: |
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto');
+          const runChecks=new Function(fs.readFileSync('.ai-dev/run-checks.js','utf8')+'\nreturn runChecks')();
+          const tools={mcp__GitHub__fetch_file:async({path})=>{const b=fs.readFileSync(path);return {result:{content:b.toString('utf8'),sha:crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')}}}};
+          runChecks(tools,{ref:'candidate'}).then(r=>{console.log(JSON.stringify({status:r.status,counts:r.counts,failures:r.failures}));if(r.counts.fail)process.exitCode=1}).catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          git diff --check
+      - name: Commit candidate
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .ai-dev
+          git commit -m 'DEV-07: refresh split source indexes and handover'
+          git push origin HEAD:dev07-structure
