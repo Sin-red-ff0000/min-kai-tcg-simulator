@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "active": "18",
-  "featureResume": "18",
+  "active": "20",
+  "featureResume": "20",
   "steps": [
     {
       "id": "DEV-01",
@@ -38,7 +38,7 @@
       "title": "画像外部化・HTML分割",
       "status": "done",
       "branch": "dev07-structure",
-      "note": "Structure integrated; static checks passed; browser runtime unverified"
+      "note": "Integrated; static and desktop/mobile browser smoke checks passed; functional tests outstanding"
     },
     {
       "id": "DEV-08",
@@ -55,12 +55,14 @@
       "id": "DEV-10",
       "title": "総合検証・再計測",
       "status": "partial",
-      "note": "integration preview and static tests passed; runtime and full tree outstanding"
+      "note": "Static and browser smoke checks passed; full tree and functional tests outstanding"
     }
   ],
   "feature": {
-    "lastCommitConfirmed": 17,
+    "lastCommitConfirmed": 19,
     "runtimeVerified": false,
-    "remainingDetails": "16手札表示（横スクロール／6枚折返し）、17タッチ改善、18総合テスト、19修正、20リリース"
+    "remainingDetails": "16手札表示（横スクロール／6枚折返し）、17タッチ改善、18総合テスト、19修正、20リリース",
+    "browserSmokeVerified": true,
+    "browserRun": 52622633813
   }
 }
