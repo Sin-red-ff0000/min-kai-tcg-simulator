@@ -62,6 +62,11 @@
         "not_run": 5
       },
       "evidence": "core/motion/image exact match; cache paths present; runtime not run"
+    },
+    {
+      "name": "DEV-08 asset audit",
+      "status": "pass",
+      "evidence": "main 7 / candidate 10; no duplicate or unreferenced candidates; synthetic duplicate and unreferenced detected; full tree not run"
     }
   ]
 }
