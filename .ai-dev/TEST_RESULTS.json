@@ -51,6 +51,17 @@
         "card processing regression"
       ],
       "evidence": "saved runner re-executed; simulated syntax and missing reference detected"
+    },
+    {
+      "name": "DEV-07 staged extraction",
+      "status": "pass",
+      "ref": "dev07-structure",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "core/motion/image exact match; cache paths present; runtime not run"
     }
   ]
 }
