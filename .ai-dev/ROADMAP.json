@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-08",
+  "active": "DEV-09",
   "featureResume": "14",
   "steps": [
     {
@@ -43,7 +43,8 @@
     {
       "id": "DEV-08",
       "title": "不要・重複検出",
-      "status": "pending"
+      "status": "partial",
+      "note": "known files audited; full tree unavailable"
     },
     {
       "id": "DEV-09",
