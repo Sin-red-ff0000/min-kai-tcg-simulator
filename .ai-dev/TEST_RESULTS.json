@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "baseline": "43f5401160afdffca39e5643becabfbf41f241b0",
+  "checks": [
+    {
+      "name": "GitHub読み書き",
+      "status": "pass",
+      "evidence": "DEV-01 commit be85f6c1"
+    },
+    {
+      "name": "行範囲取得",
+      "status": "pass",
+      "evidence": "末尾40行2161文字"
+    },
+    {
+      "name": "工程13ブラウザ動作",
+      "status": "not_run"
+    },
+    {
+      "name": "回帰テスト",
+      "status": "not_run"
+    }
+  ]
+}
