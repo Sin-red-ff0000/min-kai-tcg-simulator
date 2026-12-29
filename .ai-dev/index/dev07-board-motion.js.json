@@ -1,0 +1,1 @@
+{"path":"dev07-board-motion.js","sha":"f8fb5ab9c646305798841b4cca95388f392674c2","method":"regex candidates","groups":{"r":[["reduced",7],["rect",8]],"o":[["onScreen",9]],"c":[["capture",10]],"f":[["fly",18]],"d":[["done",27],["done",37]],"p":[["pulse",29]],"s":[["signal",39],["stop",70]],"b":[["before",43]],"a":[["after",44]]}}
