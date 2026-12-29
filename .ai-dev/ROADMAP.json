@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "active": "17",
-  "featureResume": "17",
+  "active": "18",
+  "featureResume": "18",
   "steps": [
     {
       "id": "DEV-01",
@@ -59,8 +59,8 @@
     }
   ],
   "feature": {
-    "lastCommitConfirmed": 16,
+    "lastCommitConfirmed": 17,
     "runtimeVerified": false,
-    "remainingDetails": "16手札表示（横スクロール／6枚折返し）、17タッチ改善、18総合テスト、19修正、20リリース"
+    "remainingDetails": "18総合テスト、19修正、20リリース。機能17は候補ブランチのみ、タッチ対応PCのマウス操作は未対応"
   }
 }
