@@ -1,55 +1,95 @@
 {
   "formatVersion": 1,
   "id": "cutin_battle_phase",
-  "revision": 1,
+  "revision": 2,
   "type": "cutin",
   "name": "バトルフェイズ",
-  "durationMs": 1320,
+  "durationMs": 1300,
   "preset": "phase",
   "layers": [
     {
       "type": "band",
-      "color": "#653411",
-      "height": 46,
-      "opacity": 0.95,
-      "preset": "phase"
+      "color": "#672d12",
+      "height": 48,
+      "opacity": 0.94,
+      "preset": "phase",
+      "zIndex": 0
     },
     {
       "type": "effect",
       "effect": "chevron",
-      "color": "#FFCA81",
-      "height": 46,
-      "opacity": 0.72,
-      "preset": "phase"
+      "color": "#ffc16d",
+      "height": 48,
+      "opacity": 0.55,
+      "preset": "swift",
+      "zIndex": 1,
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "burst",
+      "color": "#ffc16d",
+      "height": 82,
+      "width": 80,
+      "opacity": 0.62,
+      "preset": "expand_fade",
+      "zIndex": 2,
+      "startMs": 60,
+      "endMs": 1220,
+      "blend": "screen",
+      "optional": true
     },
     {
       "type": "effect",
       "effect": "frame",
-      "color": "#FFCA81",
-      "height": 46,
-      "opacity": 0.9,
-      "preset": "phase"
+      "color": "#ffc16d",
+      "height": 48,
+      "opacity": 0.8,
+      "preset": "phase",
+      "zIndex": 3
+    },
+    {
+      "type": "text",
+      "text": "BATTLE PHASE",
+      "color": "#ffffff",
+      "light": "#ffc16d",
+      "height": 28,
+      "y": 44,
+      "font": "sans",
+      "fontSize": 22,
+      "outline": true,
+      "preset": "phase",
+      "zIndex": 4,
+      "startMs": 70,
+      "endMs": 1260
     },
     {
       "type": "text",
       "text": "バトルフェイズ",
-      "color": "#FFFFFF",
-      "light": "#FFCA81",
-      "height": 46,
+      "color": "#ffc16d",
+      "light": "#ffc16d",
+      "height": 15,
+      "y": 62,
       "font": "sans",
-      "fontSize": 30,
-      "spacing": "normal",
+      "fontSize": 9,
+      "spacing": "wide",
       "outline": true,
-      "preset": "phase"
+      "preset": "phase",
+      "zIndex": 5,
+      "startMs": 140,
+      "endMs": 1260
     },
     {
       "type": "effect",
       "effect": "shine",
-      "color": "#FFCA81",
-      "height": 46,
+      "color": "#ffc16d",
+      "height": 48,
+      "opacity": 0.28,
       "preset": "sweep",
-      "delay": 211,
-      "opacity": 0.28
+      "startMs": 325,
+      "endMs": 1040,
+      "zIndex": 6,
+      "optional": true
     }
   ]
 }
