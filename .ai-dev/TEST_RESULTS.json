@@ -34,6 +34,23 @@
       "name": "DEV-05 差分更新",
       "status": "pass",
       "evidence": "index.html preview 82 chars; ambiguous/missing/overlap/stale rejected; live fixture 632f0e18f844876e40fc961926aff30f7f96b556"
+    },
+    {
+      "name": "DEV-06 static checks",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "skipped": [
+        "browser runtime",
+        "multiplayer synchronization",
+        "mobile UI",
+        "offline cache runtime",
+        "card processing regression"
+      ],
+      "evidence": "saved runner re-executed; simulated syntax and missing reference detected"
     }
   ]
 }
