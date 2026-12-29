@@ -1,0 +1,52 @@
+name: DEV-07 integration check
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/dev07-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply feature changes by unique anchors
+        shell: bash
+        run: |
+          git fetch origin main
+          python3 - <<'PY'
+          import subprocess,re,pathlib
+          base='25832de58c31d632910b3380d2e59307d29c8187'
+          diff=subprocess.check_output(['git','diff','--no-ext-diff','--unified=3',base,'origin/main','--','index.html'],text=True)
+          paths=[pathlib.Path(x) for x in ['index.html','dev07-core.js','dev07-board-motion.js']]
+          data={p:p.read_text() for p in paths}
+          for h in re.split(r'^@@ .*?@@[^\n]*\n',diff,flags=re.M)[1:]:
+              lines=h.splitlines(keepends=True)
+              old=''.join(l[1:] for l in lines if l.startswith((' ','-')))
+              new=''.join(l[1:] for l in lines if l.startswith((' ','+')))
+              hits=[p for p,s in data.items() if s.count(old)==1]
+              if len(hits)!=1: raise SystemExit('Missing or ambiguous patch anchor')
+              p=hits[0]
+              data[p]=data[p].replace(old,new,1)
+              print('Applied hunk:',p)
+          for p,s in data.items(): p.write_text(s)
+          PY
+      - name: Run existing static checks with local file adapter
+        shell: bash
+        run: |
+          node <<'JS'
+          const fs=require('fs'), crypto=require('crypto');
+          const runChecks=new Function(fs.readFileSync('.ai-dev/run-checks.js','utf8')+'\nreturn runChecks')();
+          const tools={mcp__GitHub__fetch_file:async({path})=>{const b=fs.readFileSync(path);return {result:{content:b.toString('utf8'),sha:crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')}}}};
+          runChecks(tools,{ref:'candidate'}).then(r=>{console.log(JSON.stringify({status:r.status,counts:r.counts,failures:r.failures,skipped:r.skipped}));if(r.counts.fail)process.exitCode=1}).catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          git diff --check
+      - name: Save validated patch
+        run: git diff -- index.html dev07-core.js dev07-board-motion.js > dev07-validated.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev07-validated-patch
+          path: dev07-validated.patch
