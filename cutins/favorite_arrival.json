@@ -1,82 +1,95 @@
 {
   "formatVersion": 1,
   "id": "cutin_favorite_arrival",
-  "revision": 1,
+  "revision": 2,
   "type": "cutin",
   "name": "最推し降臨",
-  "durationMs": 1820,
+  "durationMs": 1800,
   "preset": "regal",
   "layers": [
     {
       "type": "band",
-      "color": "#66400F",
-      "height": 55,
-      "opacity": 0.98,
-      "preset": "regal"
-    },
-    {
-      "type": "effect",
-      "effect": "radiance",
-      "color": "#FFE4A3",
-      "height": 55,
-      "opacity": 0.72,
-      "preset": "regal"
-    },
-    {
-      "type": "effect",
-      "effect": "frame",
-      "color": "#FFE4A3",
-      "height": 55,
-      "opacity": 0.9,
-      "preset": "regal"
+      "color": "#745019",
+      "height": 48,
+      "opacity": 0.94,
+      "preset": "regal",
+      "zIndex": 0
     },
     {
       "type": "effect",
       "effect": "ornament",
-      "color": "#FFE4A3",
+      "color": "#ffe2a0",
       "height": 48,
-      "opacity": 0.78,
-      "preset": "regal"
+      "opacity": 0.55,
+      "preset": "regal",
+      "zIndex": 1,
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "radiance",
+      "color": "#ffe2a0",
+      "height": 82,
+      "width": 80,
+      "opacity": 0.62,
+      "preset": "spin_reveal",
+      "zIndex": 2,
+      "startMs": 60,
+      "endMs": 1720,
+      "blend": "screen",
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#ffe2a0",
+      "height": 48,
+      "opacity": 0.8,
+      "preset": "regal",
+      "zIndex": 3
+    },
+    {
+      "type": "text",
+      "text": "FAVORITE ARRIVAL",
+      "color": "#ffffff",
+      "light": "#ffe2a0",
+      "height": 28,
+      "y": 44,
+      "font": "sans",
+      "fontSize": 22,
+      "outline": true,
+      "preset": "regal",
+      "zIndex": 4,
+      "startMs": 70,
+      "endMs": 1760
     },
     {
       "type": "text",
       "text": "最推し降臨",
-      "color": "#FFE4A3",
-      "height": 55,
-      "font": "serif",
-      "fontSize": 30,
-      "preset": "ghost",
-      "opacity": 0.45
-    },
-    {
-      "type": "text",
-      "text": "最推し降臨",
-      "color": "#FFF3CF",
-      "light": "#FFE4A3",
-      "height": 55,
-      "font": "serif",
-      "fontSize": 30,
+      "color": "#ffe2a0",
+      "light": "#ffe2a0",
+      "height": 15,
+      "y": 62,
+      "font": "sans",
+      "fontSize": 9,
       "spacing": "wide",
       "outline": true,
-      "preset": "regal"
+      "preset": "regal",
+      "zIndex": 5,
+      "startMs": 140,
+      "endMs": 1760
     },
     {
       "type": "effect",
       "effect": "shine",
-      "color": "#FFE4A3",
-      "height": 55,
+      "color": "#ffe2a0",
+      "height": 48,
+      "opacity": 0.28,
       "preset": "sweep",
-      "delay": 291,
-      "opacity": 0.5
-    },
-    {
-      "type": "effect",
-      "effect": "flash",
-      "color": "#FFE4A3",
-      "height": 55,
-      "preset": "blink",
-      "delay": 254,
-      "opacity": 0.27
+      "startMs": 450,
+      "endMs": 1440,
+      "zIndex": 6,
+      "optional": true
     }
   ]
 }
