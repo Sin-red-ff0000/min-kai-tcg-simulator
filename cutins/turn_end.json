@@ -1,46 +1,95 @@
 {
   "formatVersion": 1,
   "id": "cutin_turn_end",
-  "revision": 1,
+  "revision": 2,
   "type": "cutin",
   "name": "ターンエンド",
-  "durationMs": 1050,
+  "durationMs": 1400,
   "preset": "calm",
   "layers": [
     {
       "type": "band",
-      "color": "#234B53",
-      "height": 38,
-      "opacity": 0.78,
-      "preset": "calm"
+      "color": "#234554",
+      "height": 48,
+      "opacity": 0.94,
+      "preset": "calm",
+      "zIndex": 0
+    },
+    {
+      "type": "effect",
+      "effect": "glow",
+      "color": "#a5dcd8",
+      "height": 48,
+      "opacity": 0.55,
+      "preset": "pulse_glow",
+      "zIndex": 1,
+      "optional": true
     },
     {
       "type": "effect",
       "effect": "horizon",
-      "color": "#B7E5DF",
-      "height": 38,
-      "opacity": 0.72,
-      "preset": "calm"
+      "color": "#a5dcd8",
+      "height": 82,
+      "width": 80,
+      "opacity": 0.62,
+      "preset": "calm",
+      "zIndex": 2,
+      "startMs": 60,
+      "endMs": 1320,
+      "blend": "screen",
+      "optional": true
     },
     {
       "type": "effect",
       "effect": "frame",
-      "color": "#B7E5DF",
-      "height": 38,
-      "opacity": 0.9,
-      "preset": "calm"
+      "color": "#a5dcd8",
+      "height": 48,
+      "opacity": 0.8,
+      "preset": "calm",
+      "zIndex": 3
+    },
+    {
+      "type": "text",
+      "text": "TURN END",
+      "color": "#ffffff",
+      "light": "#a5dcd8",
+      "height": 28,
+      "y": 44,
+      "font": "sans",
+      "fontSize": 22,
+      "outline": true,
+      "preset": "calm",
+      "zIndex": 4,
+      "startMs": 70,
+      "endMs": 1360
     },
     {
       "type": "text",
       "text": "ターンエンド",
-      "color": "#FFFFFF",
-      "light": "#B7E5DF",
-      "height": 38,
+      "color": "#a5dcd8",
+      "light": "#a5dcd8",
+      "height": 15,
+      "y": 62,
       "font": "sans",
-      "fontSize": 23,
-      "spacing": "normal",
+      "fontSize": 9,
+      "spacing": "wide",
       "outline": true,
-      "preset": "calm"
+      "preset": "calm",
+      "zIndex": 5,
+      "startMs": 140,
+      "endMs": 1360
+    },
+    {
+      "type": "effect",
+      "effect": "shine",
+      "color": "#a5dcd8",
+      "height": 48,
+      "opacity": 0.28,
+      "preset": "sweep",
+      "startMs": 350,
+      "endMs": 1120,
+      "zIndex": 6,
+      "optional": true
     }
   ]
 }
