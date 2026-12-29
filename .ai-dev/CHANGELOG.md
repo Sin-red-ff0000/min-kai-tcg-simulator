@@ -16,3 +16,5 @@
 - DEV-08: audit-files.js、DEV-08.json追加。既知7/10ファイル監査、模擬重複検出成功。全ツリー未取得、削除なし。
 
 - DEV-09: 進捗4ファイルの一括記録・競合防止。DEV-07本番未反映、DEV-08全体走査待ち。 / done / 224cd33d; preview and two rejection tests
+
+- DEV-10: 統合preview・静的検査成功、候補索引再生成。機能14へ復帰可能。実動作・全ツリー未確認。

@@ -78,6 +78,11 @@
         "not_run": 1
       },
       "evidence": "224cd33d; preview and two rejection tests"
+    },
+    {
+      "name": "DEV-10 integration",
+      "status": "pass",
+      "evidence": "search 133, range 1615, patch preview 84, static summary 1105 chars; main/candidate 31 pass each; candidate index regenerated; runtime not run"
     }
   ]
 }

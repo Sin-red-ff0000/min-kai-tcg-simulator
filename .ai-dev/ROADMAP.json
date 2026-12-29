@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-10",
+  "active": "14",
   "featureResume": "14",
   "steps": [
     {
@@ -38,7 +38,7 @@
       "title": "画像外部化・HTML分割",
       "status": "staged",
       "branch": "dev07-structure",
-      "commit": "4c58151adb1f2d58050ababb532f6aa9bc9e587e"
+      "commit": "cbe67d8ac9ae0ab449965350a4e55afaffcbf5b9"
     },
     {
       "id": "DEV-08",
@@ -54,7 +54,8 @@
     {
       "id": "DEV-10",
       "title": "総合検証・再計測",
-      "status": "pending"
+      "status": "partial",
+      "note": "integration preview and static tests passed; runtime and full tree outstanding"
     }
   ],
   "feature": {
