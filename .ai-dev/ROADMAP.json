@@ -36,9 +36,9 @@
     {
       "id": "DEV-07",
       "title": "画像外部化・HTML分割",
-      "status": "staged",
+      "status": "done",
       "branch": "dev07-structure",
-      "commit": "cbe67d8ac9ae0ab449965350a4e55afaffcbf5b9"
+      "note": "Structure integrated; static checks passed; browser runtime unverified"
     },
     {
       "id": "DEV-08",
