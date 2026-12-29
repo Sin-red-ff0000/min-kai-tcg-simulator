@@ -67,6 +67,17 @@
       "name": "DEV-08 asset audit",
       "status": "pass",
       "evidence": "main 7 / candidate 10; no duplicate or unreferenced candidates; synthetic duplicate and unreferenced detected; full tree not run"
+    },
+    {
+      "name": "DEV-09 進捗4ファイルの一括記録・競合防止。DEV-07本番未反映、DEV-08全体走査待ち。",
+      "recordKey": "DEV-09 224cd33d; preview and two rejection tests",
+      "status": "pass",
+      "counts": {
+        "pass": 3,
+        "fail": 0,
+        "not_run": 1
+      },
+      "evidence": "224cd33d; preview and two rejection tests"
     }
   ]
 }

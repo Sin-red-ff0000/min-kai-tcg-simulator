@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-09",
+  "active": "DEV-10",
   "featureResume": "14",
   "steps": [
     {
@@ -49,7 +49,7 @@
     {
       "id": "DEV-09",
       "title": "進捗自動記録",
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "DEV-10",

@@ -14,3 +14,5 @@
 - DEV-07: dev07-structure候補作成、画像と2スクリプト外部化、HTML52.73%減。静的31成功、実動作未検証、main未反映。
 
 - DEV-08: audit-files.js、DEV-08.json追加。既知7/10ファイル監査、模擬重複検出成功。全ツリー未取得、削除なし。
+
+- DEV-09: 進捗4ファイルの一括記録・競合防止。DEV-07本番未反映、DEV-08全体走査待ち。 / done / 224cd33d; preview and two rejection tests
