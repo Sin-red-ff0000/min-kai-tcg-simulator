@@ -37915,6 +37915,7 @@ function onlineRenderDuelBoard(options={}){
       ${renderPlayer(board.players[0],0,false)}
     </section>`;
 
+    try{window.MKBoardMotion?.before(host,String(onlineSessionState.joinCode||''))}catch(_){}
     host.innerHTML=p2+'<div class="divider">──────── オンライン対戦ライン ────────</div>'+p1;
 
     const selfTestLocal=onlineSelfTestState?.active&&onlineSelfTestState.mode==='local';
@@ -38015,6 +38016,7 @@ function onlineRenderDuelBoard(options={}){
     onlineLastRenderedDuelSignature=onlineDuelRenderSignature(room);
     restoreBoardScroll();
     onlineRestoreScrollStable(onlineScrollSnapshot||onlineStoredScrollSnapshot());
+    try{window.MKBoardMotion?.after(host,String(onlineSessionState.joinCode||''))}catch(_){}
     return true;
   }finally{
     onlineBoardRenderInProgress=false;
@@ -44780,6 +44782,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      if(tab==='cutin'){
        button('カットイン：'+(api?.enabled?'ON':'OFF'),function(){api?.setEnabled(!api.enabled);paintPresentationPalette()},true);
        if(api){
+         button('盤面演出：'+(window.MKBoardMotion?.enabled?'ON':'OFF'),function(){window.MKBoardMotion?.setEnabled(!window.MKBoardMotion.enabled);paintPresentationPalette()},true);
          button('ゾーン別登録',function(){var st=fxState(),pi=Number(st?.playerSlot)-1;if(![0,1].includes(pi))return;var zones=[...document.querySelectorAll('#online-duel-main [data-zone-head],#online-duel-main [data-zone] > h4')].map(h=>h.dataset.zoneHead||h.parentElement.dataset.zone).filter(k=>k?.startsWith(pi+'|'));openZoneConfig('',[...api.catalog.values()].filter(d=>d.type==='cutin'),[...new Set(zones.map(k=>k.split('|')[1]))])},true);
          var scope=button('表示：'+(api.displayScope==='fullscreen'?'全体':'盤面'),function(){api.setDisplayScope(api.displayScope==='fullscreen'?'board':'fullscreen');paintPresentationPalette()},true);
          var q=document.createElement('select');q.setAttribute('aria-label','描画品質');q.style.cssText='grid-column:1/-1;width:100%;min-height:34px';
@@ -45046,7 +45049,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var mySlot=st?Number(st.playerSlot||0):0;
    var showBase=dv&&state.enabled;
    if(stampBtn)stampBtn.classList.toggle('show',!!dv);
-   if(!dv&&stampPal){stampPal.classList.remove('open');window.MKPresentation?.stopAll()}
+   if(!dv&&stampPal){stampPal.classList.remove('open');window.MKPresentation?.stopAll();window.MKBoardMotion?.stop()}
    // 自分の窓（観戦者は無し）
    if(showBase&&(mySlot===1||mySlot===2)){
      ensureAssets(function(){var w=makeWin('own','自分','#7ee2a8',{right:'16px',bottom:'16px'});setMedia(w,state.preset,mediaDataFor('own'));w.el.classList.toggle('show',!closed.own)});
@@ -45203,5 +45206,64 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  addEventListener('resize',function(){clampWin('own');clampWin('opp')});
 })();
 
+</script>
+
+<script id="mk-board-motion-12">
+(function(){
+'use strict';
+const active=new Set(), snapshots=new WeakMap();
+let enabled=true;
+try{enabled=localStorage.getItem('mk-board-motion')!=='0'}catch(_){}
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rect=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
+const onScreen=r=>r&&r.w>0&&r.h>0&&r.x<innerWidth&&r.y<innerHeight&&r.x+r.w>0&&r.y+r.h>0;
+function capture(host,context){
+ const cards=new Map(),zones=new Map(),counts=new Map();
+ if(!host||!host.getClientRects().length)return null;
+ host.querySelectorAll('[data-zone]').forEach(el=>{const k=el.dataset.zone;if(!zones.has(k))zones.set(k,rect(el))});
+ host.querySelectorAll('[data-zone-head]').forEach(el=>{const k=el.dataset.zoneHead;if(!zones.has(k))zones.set(k,rect(el));const n=parseInt(el.querySelector('.count')?.textContent,10);if(Number.isFinite(n))counts.set(k,n)});
+ host.querySelectorAll('[data-pile][data-online-anchor]').forEach(el=>{const [p,z]=el.dataset.pile.split('|'),id=el.dataset.onlineAnchor;if(!id)return;const key=p+'|'+id;if(cards.has(key)){cards.set(key,null);return}cards.set(key,{el,z,p,r:rect(el)})});
+ return {context,cards,zones,counts};
+}
+function fly(from,to,kind){
+ if(!enabled||reduced()||!onScreen(from)||!onScreen(to)||active.size>=8||!document.body.animate)return;
+ const el=document.createElement('div');
+ el.setAttribute('aria-hidden','true');
+ const w=Math.min(84,Math.max(24,to.w)),h=Math.min(112,Math.max(32,to.h));
+ const x=from.x+from.w/2-w/2,y=from.y+from.h/2-h/2,dx=to.x+to.w/2-w/2-x,dy=to.y+to.h/2-h/2-y;
+ Object.assign(el.style,{position:'fixed',left:x+'px',top:y+'px',width:w+'px',height:h+'px',pointerEvents:'none',zIndex:'9987',borderRadius:'6px',boxSizing:'border-box',border:'2px solid '+(kind==='summon'?'#ffe2a0':'#a9d8ff'),background:'linear-gradient(135deg,#203956e8,#7599b9c9,#203956e8)',boxShadow:'0 0 12px #8bcaff88'});
+ document.body.append(el);
+ const anim=el.animate([{transform:'translate(0,0) scale(.78)',opacity:.8},{transform:'translate('+dx*.55+'px,'+dy*.55+'px) scale(1)',opacity:.9,offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.95)',opacity:0}],{duration:kind==='summon'?340:260,easing:'cubic-bezier(.2,.7,.3,1)'});
+ const entry={el,anim};active.add(entry);const done=()=>{active.delete(entry);el.remove()};anim.onfinish=done;anim.oncancel=done;
+}
+function before(host,context){snapshots.set(host,capture(host,context))}
+function after(host,context){
+ const prev=snapshots.get(host);snapshots.delete(host);
+ if(!prev||prev.context!==context||!enabled||reduced())return;
+ const next=capture(host,context);if(!next)return;
+ let budget=6;
+ const drawn=new Set();
+ for(const [id,c] of next.cards){
+   if(!c||budget<=0)continue;
+   const old=prev.cards.get(id);
+   if(old&&old.z!==c.z){
+     if(['grave','banish'].includes(c.z))continue;
+     fly(old.r,c.r,c.z==='character'?'summon':'move');budget--;
+   }else if(!prev.cards.has(id)&&c.z==='hand'){
+     const k=c.p+'|hand',n=next.counts.get(k),o=prev.counts.get(k);
+     if(Number.isFinite(n)&&Number.isFinite(o)&&n>o&&!drawn.has(k)){fly(prev.zones.get(c.p+'|deck'),c.r,'draw');drawn.add(k);budget--}
+   }
+ }
+ for(const [k,n] of next.counts){
+   if(budget<=0||!k.endsWith('|hand')||drawn.has(k)||!(n>prev.counts.get(k)))continue;
+   const p=k.split('|')[0];
+   if([...next.cards.values()].some(c=>c&&c.p===p&&c.z==='hand'))continue;
+   fly(prev.zones.get(p+'|deck'),next.zones.get(k),'draw');budget--;
+ }
+}
+function stop(){for(const a of [...active]){a.anim.cancel();a.el.remove()}active.clear()}
+window.MKBoardMotion={before,after,stop,get enabled(){return enabled},setEnabled(v){enabled=!!v;if(!enabled)stop();try{localStorage.setItem('mk-board-motion',enabled?'1':'0')}catch(_){}}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+})();
 </script>
 </body></html>
