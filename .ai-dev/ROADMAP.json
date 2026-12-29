@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-07",
+  "active": "DEV-08",
   "featureResume": "14",
   "steps": [
     {
@@ -36,7 +36,9 @@
     {
       "id": "DEV-07",
       "title": "画像外部化・HTML分割",
-      "status": "pending"
+      "status": "staged",
+      "branch": "dev07-structure",
+      "commit": "4c58151adb1f2d58050ababb532f6aa9bc9e587e"
     },
     {
       "id": "DEV-08",
