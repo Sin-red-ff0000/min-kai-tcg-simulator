@@ -34,3 +34,36 @@ Object.assign(fx.frames,{swift:slide(.16,.73,3,1),heavy:slide(.24,.78,1,1.1),reg
 // Engine loads after this file, including the new presets.
 })(globalThis);
 Object.assign(globalThis.PresentationEffects.frames,{stamp_shake:[{offset:0,transform:'scale(.6)',opacity:0},{offset:.18,transform:'scale(1.1) rotate(-9deg)',opacity:1},{offset:.30,transform:'scale(1) rotate(9deg)',opacity:1},{offset:.43,transform:'rotate(-5deg)',opacity:1},{offset:.55,transform:'rotate(0deg)',opacity:1},{offset:.85,opacity:1},{offset:1,transform:'scale(.95)',opacity:0}]});
+
+/* E05: procedural effects shared by cut-ins, board and UI. */
+(function(root){'use strict';
+const fx=root.PresentationEffects;
+const svg=(host,color,draw)=>{
+ const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');
+ s.setAttribute('viewBox','0 0 100 100');s.setAttribute('preserveAspectRatio','xMidYMid meet');
+ Object.assign(s.style,{width:'100%',height:'100%',overflow:'visible',color});
+ const node=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));s.append(n);return n;};
+ draw(node);host.append(s);
+};
+const line=(n,d,w=2,o=1)=>n('path',{d,fill:'none',stroke:'currentColor','stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',opacity:o});
+const ring=(n,r,w=1,o=1)=>n('circle',{cx:50,cy:50,r,fill:'none',stroke:'currentColor','stroke-width':w,opacity:o});
+Object.assign(fx.effects,{
+ blade:(e,c)=>svg(e,c,n=>{n('path',{d:'M3 83 Q47 14 97 12 Q52 35 3 83Z',fill:'currentColor',opacity:.8});line(n,'M3 83 Q47 14 97 12',2);line(n,'M14 89 Q48 48 91 28',1,.5);}),
+ shockwave:(e,c)=>svg(e,c,n=>{ring(n,46,2,.35);ring(n,38,4,.8);ring(n,30,1,.5);}),
+ particles:(e,c)=>svg(e,c,n=>{for(let i=0;i<24;i++){const a=i*2.39996,r=8+(i*17%39);n('circle',{cx:50+Math.cos(a)*r,cy:50+Math.sin(a)*r,r:1+i%3*.6,fill:'currentColor',opacity:.35+i%5*.13});}}),
+ magic_circle:(e,c)=>svg(e,c,n=>{ring(n,46,1.5);ring(n,40);ring(n,27,1,.65);for(let i=0;i<6;i++){const a=i*Math.PI/3;line(n,'M'+(50+Math.cos(a)*40)+' '+(50+Math.sin(a)*40)+' L'+(50+Math.cos(a+2*Math.PI/3)*40)+' '+(50+Math.sin(a+2*Math.PI/3)*40),1,.75);}for(let i=0;i<12;i++){const a=i*Math.PI/6;n('circle',{cx:50+Math.cos(a)*43,cy:50+Math.sin(a)*43,r:1.2,fill:'currentColor'});}}),
+ lightning:(e,c)=>svg(e,c,n=>{const d='M58 2 L32 28 L53 35 L24 63 L47 66 L36 98 L79 51 L57 48 L76 20 L53 23 Z';n('path',{d,fill:'currentColor',opacity:.85});line(n,'M35 29 L15 42 L24 48 L4 67',1.5,.6);line(n,'M67 52 L89 64 L80 73 L98 84',1.5,.6);}),
+ flame:(e,c)=>svg(e,c,n=>{n('path',{d:'M50 4 Q76 29 68 48 Q85 39 89 65 Q94 94 50 98 Q8 95 12 65 Q15 45 33 32 Q29 58 43 55 Q56 35 50 4Z',fill:'currentColor',opacity:.8});n('path',{d:'M49 50 Q69 72 59 94 Q34 100 32 82 Q32 69 49 50Z',fill:'white',opacity:.55});}),
+ smoke:(e,c)=>svg(e,c,n=>{for(let i=0;i<9;i++)n('circle',{cx:22+i*7,cy:55+Math.sin(i*2)*13,r:12+i%3*5,fill:'currentColor',opacity:.09+i%3*.04});}),
+ afterimage:(e,c)=>{for(let i=0;i<4;i++){const d=document.createElement('div');Object.assign(d.style,{position:'absolute',inset:'15% '+(8+i*12)+'% 15% '+(i*12)+'%',border:'2px solid '+c,transform:'skewX(-18deg)',opacity:String(.12+i*.12)});e.append(d);}},
+ burst:(e,c)=>svg(e,c,n=>{for(let i=0;i<16;i++){const a=i*Math.PI/8;line(n,'M'+(50+Math.cos(a)*12)+' '+(50+Math.sin(a)*12)+' L'+(50+Math.cos(a)*48)+' '+(50+Math.sin(a)*48),i%2?1:3,.65);}}),
+ glow:(e,c)=>{e.style.background='radial-gradient(ellipse at center,'+c+',transparent 70%)';}
+});
+Object.assign(fx.frames,{
+ expand_fade:[{offset:0,transform:'scale(.25)',opacity:0},{offset:.18,opacity:1},{offset:1,transform:'scale(1.5)',opacity:0}],
+ spin_reveal:[{offset:0,transform:'rotate(-90deg) scale(.65)',opacity:0},{offset:.25,opacity:1},{offset:.75,opacity:1},{offset:1,transform:'rotate(90deg) scale(1.1)',opacity:0}],
+ strike:[{offset:0,transform:'translate(-35%,25%) scale(.7)',opacity:0},{offset:.25,transform:'translate(0,0) scale(1)',opacity:1},{offset:1,transform:'translate(35%,-25%) scale(1.15)',opacity:0}],
+ rise_fade:[{offset:0,transform:'translateY(20%) scale(.8)',opacity:0},{offset:.2,opacity:1},{offset:1,transform:'translateY(-35%) scale(1.2)',opacity:0}],
+ pulse_glow:[{offset:0,opacity:0},{offset:.3,opacity:1},{offset:.65,opacity:.65},{offset:1,opacity:0}]
+});
+})(globalThis);
