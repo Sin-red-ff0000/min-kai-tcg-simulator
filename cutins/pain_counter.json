@@ -1,74 +1,95 @@
 {
   "formatVersion": 1,
   "id": "cutin_pain_counter",
-  "revision": 1,
+  "revision": 2,
   "type": "cutin",
   "name": "ペインカウンター発動",
-  "durationMs": 1550,
+  "durationMs": 1600,
   "preset": "heavy",
   "layers": [
     {
       "type": "band",
-      "color": "#451963",
-      "height": 54,
-      "opacity": 0.92,
-      "preset": "heavy"
+      "color": "#36154f",
+      "height": 48,
+      "opacity": 0.94,
+      "preset": "heavy",
+      "zIndex": 0
     },
     {
       "type": "effect",
       "effect": "fracture",
-      "color": "#E8BCFF",
-      "height": 54,
-      "opacity": 0.72,
-      "preset": "heavy"
+      "color": "#d7a0ff",
+      "height": 48,
+      "opacity": 0.55,
+      "preset": "heavy",
+      "zIndex": 1,
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "shockwave",
+      "color": "#d7a0ff",
+      "height": 82,
+      "width": 80,
+      "opacity": 0.62,
+      "preset": "expand_fade",
+      "zIndex": 2,
+      "startMs": 60,
+      "endMs": 1520,
+      "blend": "screen",
+      "optional": true
     },
     {
       "type": "effect",
       "effect": "frame",
-      "color": "#E8BCFF",
-      "height": 54,
-      "opacity": 0.9,
-      "preset": "heavy"
+      "color": "#d7a0ff",
+      "height": 48,
+      "opacity": 0.8,
+      "preset": "heavy",
+      "zIndex": 3
     },
     {
       "type": "text",
-      "text": "ペインカウンター発動",
-      "color": "#E8BCFF",
-      "height": 54,
+      "text": "PAIN COUNTER",
+      "color": "#ffffff",
+      "light": "#d7a0ff",
+      "height": 28,
+      "y": 44,
       "font": "sans",
-      "fontSize": 30,
-      "preset": "ghost",
-      "opacity": 0.45
-    },
-    {
-      "type": "text",
-      "text": "ペインカウンター発動",
-      "color": "#FFFFFF",
-      "light": "#E8BCFF",
-      "height": 54,
-      "font": "sans",
-      "fontSize": 30,
-      "spacing": "normal",
+      "fontSize": 22,
       "outline": true,
-      "preset": "heavy"
+      "preset": "heavy",
+      "zIndex": 4,
+      "startMs": 70,
+      "endMs": 1560
+    },
+    {
+      "type": "text",
+      "text": "ペインカウンター発動",
+      "color": "#d7a0ff",
+      "light": "#d7a0ff",
+      "height": 15,
+      "y": 62,
+      "font": "sans",
+      "fontSize": 9,
+      "spacing": "wide",
+      "outline": true,
+      "preset": "heavy",
+      "zIndex": 5,
+      "startMs": 140,
+      "endMs": 1560
     },
     {
       "type": "effect",
       "effect": "shine",
-      "color": "#E8BCFF",
-      "height": 54,
+      "color": "#d7a0ff",
+      "height": 48,
+      "opacity": 0.28,
       "preset": "sweep",
-      "delay": 248,
-      "opacity": 0.28
-    },
-    {
-      "type": "effect",
-      "effect": "flash",
-      "color": "#E8BCFF",
-      "height": 54,
-      "preset": "blink",
-      "delay": 217,
-      "opacity": 0.16
+      "startMs": 400,
+      "endMs": 1280,
+      "zIndex": 6,
+      "optional": true
     }
   ]
 }
