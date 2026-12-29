@@ -44565,7 +44565,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="fx523-parent-fullscreen">#fx-trial-shell.fx523-fullscreen{z-index:2147483000!important;inset:0!important;padding:0!important;background:#070a11!important}#fx-trial-shell.fx523-fullscreen #fx-trial-box{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}#fx-trial-shell.fx523-fullscreen #fx-trial-bar{display:none!important}#fx-trial-shell.fx523-fullscreen #fx-trial-frame{width:100%!important;height:100dvh!important;max-height:none!important;border:0!important}</style><script id="fx523-parent-fullscreen-script">window.addEventListener('message',function(e){const f=document.getElementById('fx-trial-frame');if(!f||e.source!==f.contentWindow||e.data?.channel!=='fx523-fullscreen')return;document.getElementById('fx-trial-shell')?.classList.toggle('fx523-fullscreen',!!e.data.open)});</script>
 <script src="presentation_effects.js"></script>
 <script src="presentation_engine.js"></script>
-<script src="presentation_online.js?v=51.42"></script>
+<script src="presentation_online.js?v=51.43"></script>
 <script>
 /* Ver51.38: キャラクターウィンド＋スタンプ・カットイン＋カード発光（オンライン対戦） */
 (function(){
@@ -44779,10 +44779,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      button('カットイン',function(){tab='cutin';paintPresentationPalette()});
      if(tab==='cutin'){
        button('カットイン：'+(api?.enabled?'ON':'OFF'),function(){api?.setEnabled(!api.enabled);paintPresentationPalette()},true);
+       if(api){
+         var scope=button('表示：'+(api.displayScope==='fullscreen'?'全体':'盤面'),function(){api.setDisplayScope(api.displayScope==='fullscreen'?'board':'fullscreen');paintPresentationPalette()},true);
+         var q=document.createElement('select');q.setAttribute('aria-label','描画品質');q.style.cssText='grid-column:1/-1;width:100%;min-height:34px';
+         [['auto','描画品質：自動'],['high','描画品質：高品質'],['low','描画品質：軽量']].forEach(function(pair){var o=document.createElement('option');o.value=pair[0];o.textContent=pair[1];q.append(o)});q.value=api.qualityMode||'auto';q.onchange=function(){api.setQuality(q.value)};stampPal.append(q);
+       }
      }else STAMPS.forEach(function(d){var b=button(d.text,function(){stampPal.classList.remove('open');sendStamp(d.id)});b.style.background=d.color});
-     if(api)for(var d of api.catalog.values())if(d.type===tab){
+     if(api)for(var d of [...api.catalog.values()].filter(x=>x.type===tab).sort((a,b)=>tab==='cutin'?Number(api.isFavorite(b.id))-Number(api.isFavorite(a.id)):0)){
        let item=d;var b=button(d.name,function(){if(api.send(item.id,sendRaw))stampPal.classList.remove('open')});
-       if(tab==='cutin')b.disabled=!api.enabled;
+       if(tab==='cutin'){
+         b.disabled=!api.enabled;
+         var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:3px;min-width:0;align-items:stretch';b.replaceWith(wrap);b.style.flex='1';b.style.minWidth='0';wrap.append(b);
+         var star=document.createElement('button');star.type='button';star.textContent=api.isFavorite(item.id)?'★':'☆';star.setAttribute('aria-label',item.name+'のお気に入り切替');star.setAttribute('aria-pressed',String(api.isFavorite(item.id)));star.style.cssText='min-width:34px;padding:4px;color:#f4d17b;background:#263b58';star.onclick=function(){api.toggleFavorite(item.id);paintPresentationPalette()};wrap.append(star);
+       }
        if(tab==='stamp'&&d.image){var im=document.createElement('img');im.src=d.image;im.alt=d.name;im.style.cssText='width:52px;height:52px;object-fit:contain;display:block;margin:auto';b.prepend(im)}
      }
    }
