@@ -83,6 +83,16 @@
       "name": "DEV-10 integration",
       "status": "pass",
       "evidence": "search 133, range 1615, patch preview 84, static summary 1105 chars; main/candidate 31 pass each; candidate index regenerated; runtime not run"
+    },
+    {
+      "name": "feature 14",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "1492047d; numeric zone/PW feedback, selection click, modal opening; browser not run"
     }
   ]
 }

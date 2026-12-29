@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "active": "14",
-  "featureResume": "14",
+  "active": "15",
+  "featureResume": "15",
   "steps": [
     {
       "id": "DEV-01",
@@ -59,7 +59,7 @@
     }
   ],
   "feature": {
-    "lastCommitConfirmed": 13,
+    "lastCommitConfirmed": 14,
     "runtimeVerified": false,
     "remainingDetails": "14以降の詳細は要確認"
   }
