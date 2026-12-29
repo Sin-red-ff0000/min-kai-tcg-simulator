@@ -103,6 +103,16 @@
         "not_run": 5
       },
       "evidence": "d4659781; bulk return hand/deck top/bottom; server deck blocked; runtime not run"
+    },
+    {
+      "name": "feature 16",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "4f3aacc2; local hand layout; browser not run"
     }
   ]
 }

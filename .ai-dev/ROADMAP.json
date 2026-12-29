@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "active": "16",
-  "featureResume": "16",
+  "active": "17",
+  "featureResume": "17",
   "steps": [
     {
       "id": "DEV-01",
@@ -59,7 +59,7 @@
     }
   ],
   "feature": {
-    "lastCommitConfirmed": 15,
+    "lastCommitConfirmed": 16,
     "runtimeVerified": false,
     "remainingDetails": "16手札表示（横スクロール／6枚折返し）、17タッチ改善、18総合テスト、19修正、20リリース"
   }
