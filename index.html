@@ -44780,7 +44780,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      if(tab==='cutin'){
        button('カットイン：'+(api?.enabled?'ON':'OFF'),function(){api?.setEnabled(!api.enabled);paintPresentationPalette()},true);
        if(api){
-         button('ゾーン別登録',function(){var st=fxState(),pi=Number(st?.playerSlot)-1;if(![0,1].includes(pi))return;var zones=[...document.querySelectorAll('#online-duel-main [data-zone-head],#online-duel-main [data-zone] > h4')].map(h=>h.dataset.zoneHead||h.parentElement.dataset.zone).filter(k=>k?.startsWith(pi+'|'));var z=prompt('設定するゾーン：'+[...new Set(zones.map(k=>k.split('|')[1]))].join(' / '));if(z&&zones.includes(pi+'|'+z))openZoneConfig(z,[...api.catalog.values()].filter(d=>d.type==='cutin'))},true);
+         button('ゾーン別登録',function(){var st=fxState(),pi=Number(st?.playerSlot)-1;if(![0,1].includes(pi))return;var zones=[...document.querySelectorAll('#online-duel-main [data-zone-head],#online-duel-main [data-zone] > h4')].map(h=>h.dataset.zoneHead||h.parentElement.dataset.zone).filter(k=>k?.startsWith(pi+'|'));openZoneConfig('',[...api.catalog.values()].filter(d=>d.type==='cutin'),[...new Set(zones.map(k=>k.split('|')[1]))])},true);
          var scope=button('表示：'+(api.displayScope==='fullscreen'?'全体':'盤面'),function(){api.setDisplayScope(api.displayScope==='fullscreen'?'board':'fullscreen');paintPresentationPalette()},true);
          var q=document.createElement('select');q.setAttribute('aria-label','描画品質');q.style.cssText='grid-column:1/-1;width:100%;min-height:34px';
          [['auto','描画品質：自動'],['high','描画品質：高品質'],['low','描画品質：軽量']].forEach(function(pair){var o=document.createElement('option');o.value=pair[0];o.textContent=pair[1];q.append(o)});q.value=api.qualityMode||'auto';q.onchange=function(){api.setQuality(q.value)};stampPal.append(q);
@@ -44826,13 +44826,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
        head.append(b);
      });
    }
-   function openZoneConfig(z,items){
+   function openZoneConfig(z,items,zones){
      var old=document.getElementById('mk-zone-cutin-config');if(old)old.remove();
      var dlg=document.createElement('dialog');dlg.id='mk-zone-cutin-config';dlg.style.cssText='max-width:90vw;width:320px;background:#17243a;color:white;border:1px solid #8295b4;border-radius:12px;padding:16px;z-index:10000';
      var title=document.createElement('p');title.textContent='ゾーンのカットイン設定';dlg.append(title);
      var sel=document.createElement('select');sel.style.cssText='width:100%;min-height:40px';
      [{id:'',name:'登録なし'}].concat(items).forEach(function(d){var o=document.createElement('option');o.value=d.id;o.textContent=d.name;sel.append(o)});sel.value=zonePrefs[z]||'';dlg.append(sel);
-     var saveBtn=zoneButton('保存',function(){if(sel.value)zonePrefs[z]=sel.value;else delete zonePrefs[z];try{localStorage.setItem('mk-cutin-zone-shortcuts',JSON.stringify(zonePrefs))}catch(e){}dlg.close();scheduleZonePaint()});
+     if(zones){var zs=document.createElement('select');zs.style.cssText='width:100%;min-height:40px;margin-bottom:8px';zones.forEach(function(key){var o=document.createElement('option');o.value=key;o.textContent=({home:'ホーム',hand:'手札',grave:'墓地',banish:'消失領域',deck:'デッキ',otherDeck:'その他デッキ',pain:'ペインカウント'})[key]||key;zs.append(o)});dlg.insertBefore(zs,sel);zs.onchange=function(){z=zs.value;sel.value=zonePrefs[z]||''};zs.onchange()}
+     var saveBtn=zoneButton('保存',function(){if(!z)return;if(sel.value)zonePrefs[z]=sel.value;else delete zonePrefs[z];try{localStorage.setItem('mk-cutin-zone-shortcuts',JSON.stringify(zonePrefs))}catch(e){}dlg.close();scheduleZonePaint()});
      dlg.append(saveBtn,zoneButton('閉じる',function(){dlg.close()}));dlg.addEventListener('close',function(){dlg.remove()});document.body.append(dlg);dlg.showModal();
    }
    function scheduleZonePaint(){if(!zoneFrame)zoneFrame=requestAnimationFrame(function(){zoneFrame=0;paintZoneShortcuts()})}
