@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "active": "DEV-03",
+  "featureResume": "14",
+  "steps": [
+    {
+      "id": "DEV-01",
+      "title": "開発経路調査",
+      "status": "done"
+    },
+    {
+      "id": "DEV-02",
+      "title": "管理・引き継ぎ資料",
+      "status": "done"
+    },
+    {
+      "id": "DEV-03",
+      "title": "検索索引",
+      "status": "pending"
+    },
+    {
+      "id": "DEV-04",
+      "title": "部分取得・出力量制限",
+      "status": "pending"
+    },
+    {
+      "id": "DEV-05",
+      "title": "差分適用・安全更新",
+      "status": "pending"
+    },
+    {
+      "id": "DEV-06",
+      "title": "自動テスト・ログ要約",
+      "status": "pending"
+    },
+    {
+      "id": "DEV-07",
+      "title": "画像外部化・HTML分割",
+      "status": "pending"
+    },
+    {
+      "id": "DEV-08",
+      "title": "不要・重複検出",
+      "status": "pending"
+    },
+    {
+      "id": "DEV-09",
+      "title": "進捗自動記録",
+      "status": "pending"
+    },
+    {
+      "id": "DEV-10",
+      "title": "総合検証・再計測",
+      "status": "pending"
+    }
+  ],
+  "feature": {
+    "lastCommitConfirmed": 13,
+    "runtimeVerified": false,
+    "remainingDetails": "14以降の詳細は要確認"
+  }
+}
