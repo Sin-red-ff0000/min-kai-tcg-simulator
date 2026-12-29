@@ -35351,9 +35351,30 @@ function openZoneViewerMove(pi,z,instanceId,query=''){
    setTimeout(()=>{renderBoard();openZoneViewer(pi,z,query)},0);
  };
 }
+function openZoneReturnAll(pi,z,query=''){
+ if(!['grave','banish'].includes(z)||onlineOpponentReadOnly(pi))return;
+ const area=board?.players?.[pi]?.[z],count=collectZoneViewerItems(pi,z).length;
+ if(!area||!count)return;
+ const deckAllowed=!onlineServerDeckMutationBlocked(pi,'deck',false);
+ openModal('<div class="modal-head"><h3>'+ZONE_LABELS[z]+'：全て戻す</h3><button class="btn" id="zone-return-cancel">戻る</button></div><p>'+count+'枚すべてが対象です。検索条件は適用されません。</p><label>戻す先<select id="zone-return-target"><option value="hand">手札</option>'+(deckAllowed?'<option value="deckTop">デッキ上</option><option value="deckBottom">デッキ下</option>':'')+'</select></label>'+(deckAllowed?'':'<p class="muted">サーバー管理デッキへの一括移動は未対応です。</p>')+'<button class="btn primary" id="zone-return-confirm">全て戻す（'+count+'枚）</button>');
+ $('#zone-return-cancel').onclick=()=>openZoneViewer(pi,z,query);
+ $('#zone-return-confirm').onclick=()=>{
+ if(onlineOpponentReadOnly(pi)||board?.players?.[pi]?.[z]!==area)return;
+ const dest=$('#zone-return-target').value;
+ if(!['hand','deckTop','deckBottom'].includes(dest))return;
+ const target=dest==='hand'?'hand':'deck';
+ if(onlineServerDeckMutationBlocked(pi,z)||onlineServerDeckMutationBlocked(pi,target))return;
+ if(collectZoneViewerItems(pi,z).length!==count){toast('枚数が変化しました。再確認してください');openZoneViewer(pi,z,query);return}
+ const cards=[];while(area.length){if(!area[0]?.cards?.length){area.shift();continue}cards.push(removeCardAt(pi,z,0,0))}
+ if(dest==='deckTop')cards.reverse();
+ for(const c of cards)addAsPile(pi,target,c,{position:dest==='deckBottom'?'bottom':undefined});
+ setBoardHistoryAction(ZONE_LABELS[z]+'：'+count+'枚を'+(dest==='hand'?'手札':dest==='deckTop'?'デッキ上':'デッキ下')+'へ戻す');
+ closeBoardMoveModalHard();renderBoard();toast(count+'枚を戻しました');
+ };
+}
 function openZoneViewer(pi,z,initialQuery=''){
  const player=board.players[pi],readOnly=onlineOpponentReadOnly(pi);
- openModal(`<div class="modal-head"><h3>${esc(player.name)} / ${ZONE_LABELS[z]} 一覧</h3><span class="pill" id="zone-view-count">0枚</span><button class="btn" id="zone-view-close">閉じる</button></div>
+ openModal(`<div class="modal-head"><h3>${esc(player.name)} / ${ZONE_LABELS[z]} 一覧</h3><span class="pill" id="zone-view-count">0枚</span>${!readOnly&&['grave','banish'].includes(z)?'<button class="btn small" id="zone-return-all">全て戻す</button>':''}<button class="btn" id="zone-view-close">閉じる</button></div>
    <p class="muted">${readOnly?'公開領域を閲覧しています。カードの移動・変更はできません。':'盤面を動かさず中身を確認できます。詳細確認、ショートカット移動、「移動先」から任意ゾーンへの移動が可能です。'}</p>
    <label>カード名検索<input id="zone-card-search" type="search" placeholder="カード名の一部を入力" value="${esc(initialQuery)}" autocomplete="off"></label>
    <div class="board-zone-list" id="zone-view-grid" style="margin-top:10px"></div>`);
@@ -35375,6 +35396,7 @@ function openZoneViewer(pi,z,initialQuery=''){
  function renderZoneViewer(){
    const {items,shown}=currentItems(),q=(search.value||'').trim();
    count.textContent=q?`${shown.length}/${items.length}枚`:`${items.length}枚`;
+   const all=$('#zone-return-all');if(all){all.disabled=!items.length;all.onclick=()=>openZoneReturnAll(pi,z,search.value||'')}
    grid.innerHTML=shown.map(x=>{
      const c=x.c,info=[c.type||'',c.level?`Lv ${c.level}`:'',c.power?`POWER ${c.power}`:''].filter(Boolean).map(esc).join(' / ');
      return `<div class="board-zone-list-card">
