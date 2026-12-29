@@ -1,82 +1,95 @@
 {
   "formatVersion": 1,
   "id": "cutin_attack",
-  "revision": 1,
+  "revision": 2,
   "type": "cutin",
   "name": "攻撃",
-  "durationMs": 1000,
+  "durationMs": 1100,
   "preset": "swift",
   "layers": [
     {
       "type": "band",
-      "color": "#881D27",
-      "height": 44,
-      "opacity": 0.96,
-      "preset": "swift"
+      "color": "#881d27",
+      "height": 48,
+      "opacity": 0.94,
+      "preset": "swift",
+      "zIndex": 0
     },
     {
       "type": "effect",
-      "effect": "slash",
-      "color": "#FFAD83",
-      "height": 44,
-      "opacity": 0.72,
-      "preset": "swift"
+      "effect": "afterimage",
+      "color": "#ffad83",
+      "height": 48,
+      "opacity": 0.55,
+      "preset": "swift",
+      "zIndex": 1,
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "blade",
+      "color": "#ffad83",
+      "height": 82,
+      "width": 80,
+      "opacity": 0.62,
+      "preset": "strike",
+      "zIndex": 2,
+      "startMs": 60,
+      "endMs": 1020,
+      "blend": "screen",
+      "optional": true
     },
     {
       "type": "effect",
       "effect": "frame",
-      "color": "#FFAD83",
-      "height": 44,
-      "opacity": 0.9,
-      "preset": "swift"
+      "color": "#ffad83",
+      "height": 48,
+      "opacity": 0.8,
+      "preset": "swift",
+      "zIndex": 3
     },
     {
-      "type": "effect",
-      "effect": "streaks",
-      "color": "#FFAD83",
-      "height": 44,
-      "opacity": 0.6,
-      "preset": "swift"
+      "type": "text",
+      "text": "ATTACK",
+      "color": "#ffffff",
+      "light": "#ffad83",
+      "height": 28,
+      "y": 44,
+      "font": "sans",
+      "fontSize": 22,
+      "outline": true,
+      "preset": "swift",
+      "zIndex": 4,
+      "startMs": 70,
+      "endMs": 1060
     },
     {
       "type": "text",
       "text": "攻撃",
-      "color": "#FFAD83",
-      "height": 44,
+      "color": "#ffad83",
+      "light": "#ffad83",
+      "height": 15,
+      "y": 62,
       "font": "sans",
-      "fontSize": 30,
-      "preset": "ghost",
-      "opacity": 0.45
-    },
-    {
-      "type": "text",
-      "text": "攻撃",
-      "color": "#FFFFFF",
-      "light": "#FFAD83",
-      "height": 44,
-      "font": "sans",
-      "fontSize": 30,
+      "fontSize": 9,
       "spacing": "wide",
       "outline": true,
-      "preset": "swift"
+      "preset": "swift",
+      "zIndex": 5,
+      "startMs": 140,
+      "endMs": 1060
     },
     {
       "type": "effect",
       "effect": "shine",
-      "color": "#FFAD83",
-      "height": 44,
+      "color": "#ffad83",
+      "height": 48,
+      "opacity": 0.28,
       "preset": "sweep",
-      "delay": 160,
-      "opacity": 0.28
-    },
-    {
-      "type": "effect",
-      "effect": "flash",
-      "color": "#FFAD83",
-      "height": 44,
-      "preset": "blink",
-      "delay": 140,
-      "opacity": 0.16
+      "startMs": 275,
+      "endMs": 880,
+      "zIndex": 6,
+      "optional": true
     }
   ]
 }
