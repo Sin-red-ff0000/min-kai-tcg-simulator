@@ -30,10 +30,17 @@ jobs:
                 const ctx=await browser.newContext(opts),page=await ctx.newPage(),errors=[],localFailures=[];
                 page.on('pageerror',e=>errors.push(e.message));
                 page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:8765/')&&r.status()>=400)localFailures.push({status:r.status(),url:r.url().slice(0,180)})});
+                await page.route('**/dev07-core.js',async route=>{
+                  const response=await route.fetch(),source=await response.text();
+                  const anchor='function cancelBoardCardTouch(){';
+                  if(source.split(anchor).length!==2)throw Error('test hook anchor mismatch');
+                  const body=source.replace(anchor,'window.__testBoard={renderBoard,bindBoard,cancelBoardCardTouch};'+anchor);
+                  await route.fulfill({response,body});
+                });
                 await page.goto('http://127.0.0.1:8765/',{waitUntil:'load',timeout:60000});
                 await page.waitForTimeout(1500);
-                const state=await page.evaluate(()=>({title:document.title,body:document.body.innerText.length,renderBoard:typeof renderBoard,bindBoard:typeof bindBoard,cancelTouch:typeof cancelBoardCardTouch,buttons:document.querySelectorAll('button').length,overflow:document.documentElement.scrollWidth>innerWidth+2}));
-                const cancel=await page.evaluate(()=>{if(typeof cancelBoardCardTouch!=='function')return 'unavailable';try{cancelBoardCardTouch();return 'pass'}catch(e){return e.message}});
+                const state=await page.evaluate(()=>({title:document.title,body:document.body.innerText.length,renderBoard:typeof window.__testBoard?.renderBoard,bindBoard:typeof window.__testBoard?.bindBoard,cancelTouch:typeof window.__testBoard?.cancelBoardCardTouch,buttons:document.querySelectorAll('button').length,overflow:document.documentElement.scrollWidth>innerWidth+2}));
+                const cancel=await page.evaluate(()=>{if(typeof window.__testBoard?.cancelBoardCardTouch!=='function')return 'unavailable';try{window.__testBoard.cancelBoardCardTouch();return 'pass'}catch(e){return e.message}});
                 await page.screenshot({path:name+'.png'});
                 results.push({name,state,cancel,errors,localFailures,pass:state.body>0&&state.buttons>0&&state.renderBoard==='function'&&cancel==='pass'&&!errors.length&&!localFailures.length});
               }catch(e){results.push({name,pass:false,error:e.message})}finally{await browser.close()}
