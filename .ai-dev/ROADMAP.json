@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-05",
+  "active": "DEV-06",
   "featureResume": "14",
   "steps": [
     {
@@ -26,7 +26,7 @@
     {
       "id": "DEV-05",
       "title": "差分適用・安全更新",
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "DEV-06",
