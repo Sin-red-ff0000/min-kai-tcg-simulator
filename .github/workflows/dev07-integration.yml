@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/dev07-integration.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   integrate:
     runs-on: ubuntu-latest
@@ -17,6 +17,7 @@ jobs:
         shell: bash
         run: |
           git fetch origin main
+          test "$(git rev-parse origin/main)" = 27d1b3c39373a72e19068294b7c4608e05eb720f
           python3 - <<'PY'
           import subprocess,re,pathlib
           base='25832de58c31d632910b3380d2e59307d29c8187'
@@ -44,8 +45,17 @@ jobs:
           runChecks(tools,{ref:'candidate'}).then(r=>{console.log(JSON.stringify({status:r.status,counts:r.counts,failures:r.failures,skipped:r.skipped}));if(r.counts.fail)process.exitCode=1}).catch(e=>{console.error(e.message);process.exitCode=1});
           JS
           git diff --check
+      - name: Integrate main metadata and commit candidate
+        shell: bash
+        run: |
+          git checkout origin/main -- .ai-dev
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html dev07-core.js dev07-board-motion.js .ai-dev
+          git commit -m "DEV-07: integrate features 14-16 into split candidate"
+          git push origin HEAD:dev07-structure
       - name: Save validated patch
-        run: git diff -- index.html dev07-core.js dev07-board-motion.js > dev07-validated.patch
+        run: git show HEAD -- index.html dev07-core.js dev07-board-motion.js > dev07-validated.patch
       - uses: actions/upload-artifact@v4
         with:
           name: dev07-validated-patch
