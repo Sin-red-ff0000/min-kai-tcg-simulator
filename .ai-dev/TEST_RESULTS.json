@@ -29,6 +29,11 @@
       "name": "DEV-04 部分取得・検索・出力制限",
       "status": "pass",
       "evidence": "実データ5ケース、保存後検索、模擬SHA不一致、無効budget拒否。先頭40行481072→5009文字(JSON)"
+    },
+    {
+      "name": "DEV-05 差分更新",
+      "status": "pass",
+      "evidence": "index.html preview 82 chars; ambiguous/missing/overlap/stale rejected; live fixture 632f0e18f844876e40fc961926aff30f7f96b556"
     }
   ]
 }
