@@ -19,6 +19,11 @@
     {
       "name": "回帰テスト",
       "status": "not_run"
+    },
+    {
+      "name": "DEV-03 索引JSON・SHA・件数・行範囲",
+      "status": "pass",
+      "evidence": "1904 candidates; 5 files"
     }
   ]
 }
