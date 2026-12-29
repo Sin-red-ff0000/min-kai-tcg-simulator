@@ -63,6 +63,8 @@
     "runtimeVerified": false,
     "remainingDetails": "16手札表示（横スクロール／6枚折返し）、17タッチ改善、18総合テスト、19修正、20リリース",
     "browserSmokeVerified": true,
-    "browserRun": 52622633813
+    "browserRun": 52622633813,
+    "releaseCandidate": "v51.42-rc1",
+    "releaseStatus": "candidate"
   }
 }
