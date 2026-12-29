@@ -10010,7 +10010,7 @@ function onlineZoneDisplayCount(pi,z,fallback){
  }
  return fallback;
 }
-function zoneHeader(pi,z){const p=board.players[pi], rawN=FIXED.includes(z)?p[z].length:((z==='deck'||z==='otherDeck')?physicalCount(p[z]):p[z].reduce((a,x)=>a+x.cards.length,0));let n=onlineZoneDisplayCount(pi,z,rawN);if(onlineDuelActive&&z==='hand')n=onlineVisibleHandCount(pi,n);const collapsed=COLLAPSIBLE.includes(z)&&p.collapsed?.[z];let controls='';if(COLLAPSIBLE.includes(z))controls+=`<button class="btn small zone-toggle" data-zone-toggle="${pi}|${z}" title="${collapsed?'展開':'折りたたむ'}">${collapsed?'▸':'▾'}</button>`;if(FIXED.includes(z))controls+=`<button class="btn small" data-slot-minus="${pi}|${z}">−</button><button class="btn small" data-slot-plus="${pi}|${z}">＋</button><button class="btn small" data-zone-view="${pi}|${z}">一覧</button>`;else if(['hand','grave','banish'].includes(z))controls+=`<button class="btn small" data-zone-view="${pi}|${z}">一覧</button>`;if(z==='hand'){if(!onlineOpponentReadOnly(pi)){const layout=handLayoutPrefs[pi];controls+=`<span class="hand-layout-controls"><button class="btn small ${layout==='scroll'?'active':''}" data-hand-layout="${pi}|scroll" aria-pressed="${layout==='scroll'}">横一列</button><button class="btn small ${layout==='wrap'?'active':''}" data-hand-layout="${pi}|wrap" aria-pressed="${layout==='wrap'}">6枚折返し</button></span>`}const mode=p.handMode==='operation'?'operation':'scroll';controls+=`<span class="hand-mode-controls"><button class="btn small ${mode==='scroll'?'active':''}" data-hand-mode="${pi}|scroll">スクロール</button><button class="btn small ${mode==='operation'?'active':''}" data-hand-mode="${pi}|operation">操作</button></span>`}return `<div class="zone-head" data-zone-head="${pi}|${z}"><strong>${ZONE_LABELS[z]}</strong>${controls}<span class="count">${n}${FIXED.includes(z)?'枠':''}</span></div>`}
+function zoneHeader(pi,z){const p=board.players[pi], rawN=FIXED.includes(z)?p[z].length:((z==='deck'||z==='otherDeck')?physicalCount(p[z]):p[z].reduce((a,x)=>a+x.cards.length,0));let n=onlineZoneDisplayCount(pi,z,rawN);if(onlineDuelActive&&z==='hand')n=onlineVisibleHandCount(pi,n);const collapsed=COLLAPSIBLE.includes(z)&&p.collapsed?.[z];let controls='';if(COLLAPSIBLE.includes(z))controls+=`<button class="btn small zone-toggle" data-zone-toggle="${pi}|${z}" title="${collapsed?'展開':'折りたたむ'}">${collapsed?'▸':'▾'}</button>`;if(FIXED.includes(z))controls+=`<button class="btn small" data-slot-minus="${pi}|${z}">−</button><button class="btn small" data-slot-plus="${pi}|${z}">＋</button><button class="btn small" data-zone-view="${pi}|${z}">一覧</button>`;else if(['hand','grave','banish'].includes(z))controls+=`<button class="btn small" data-zone-view="${pi}|${z}">一覧</button>`;if(['grave','banish'].includes(z)&&!onlineOpponentReadOnly(pi))controls+=`<button class="btn small" data-zone-return-bottom="${pi}|${z}" ${rawN?'':'disabled'}>戻す</button>`;if(z==='hand'){if(!onlineOpponentReadOnly(pi)){const layout=handLayoutPrefs[pi];controls+=`<span class="hand-layout-controls"><button class="btn small ${layout==='scroll'?'active':''}" data-hand-layout="${pi}|scroll" aria-pressed="${layout==='scroll'}">横一列</button><button class="btn small ${layout==='wrap'?'active':''}" data-hand-layout="${pi}|wrap" aria-pressed="${layout==='wrap'}">6枚折返し</button></span>`}const mode=p.handMode==='operation'?'operation':'scroll';controls+=`<span class="hand-mode-controls"><button class="btn small ${mode==='scroll'?'active':''}" data-hand-mode="${pi}|scroll">スクロール</button><button class="btn small ${mode==='operation'?'active':''}" data-hand-mode="${pi}|operation">操作</button></span>`}return `<div class="zone-head" data-zone-head="${pi}|${z}"><strong>${ZONE_LABELS[z]}</strong>${controls}<span class="count">${n}${FIXED.includes(z)?'枠':''}</span></div>`}
 
 function signedNumber(n){
  const v=Number(n)||0;
@@ -10767,6 +10767,7 @@ function endTouchCardDrag(e){
   finishTouchCardMove(s);
 }
 function bindBoard(){
+ $$('[data-zone-return-bottom]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [pi,z]=b.dataset.zoneReturnBottom.split('|');openZoneReturnAll(Number(pi),z,'',true)});
  $$('[data-slot-plus]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[pi,z]=b.dataset.slotPlus.split('|');if(onlineOpponentReadOnly(Number(pi)))return;board.players[pi][z].push(null);renderBoard()});
  $$('[data-slot-minus]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[pi,z]=b.dataset.slotMinus.split('|');if(onlineOpponentReadOnly(Number(pi)))return;const a=board.players[pi][z];if(a.length<=1)return;if(a[a.length-1]){toast('最後の枠にカードがあります');return}a.pop();renderBoard()});
  const touchLike=window.matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
@@ -11022,13 +11023,15 @@ function openZoneViewerMove(pi,z,instanceId,query=''){
    setTimeout(()=>{renderBoard();openZoneViewer(pi,z,query)},0);
  };
 }
-function openZoneReturnAll(pi,z,query=''){
+function openZoneReturnAll(pi,z,query='',bottomOnly=false){
  if(!['grave','banish'].includes(z)||onlineOpponentReadOnly(pi))return;
  const area=board?.players?.[pi]?.[z],count=collectZoneViewerItems(pi,z).length;
  if(!area||!count)return;
+ if(bottomOnly&&onlineServerDeckMutationBlocked(pi,'deck'))return;
  const deckAllowed=!onlineServerDeckMutationBlocked(pi,'deck',false);
  openModal('<div class="modal-head"><h3>'+ZONE_LABELS[z]+'：全て戻す</h3><button class="btn" id="zone-return-cancel">戻る</button></div><p>'+count+'枚すべてが対象です。検索条件は適用されません。</p><label>戻す先<select id="zone-return-target"><option value="hand">手札</option>'+(deckAllowed?'<option value="deckTop">デッキ上</option><option value="deckBottom">デッキ下</option>':'')+'</select></label>'+(deckAllowed?'':'<p class="muted">サーバー管理デッキへの一括移動は未対応です。</p>')+'<button class="btn primary" id="zone-return-confirm">全て戻す（'+count+'枚）</button>');
- $('#zone-return-cancel').onclick=()=>openZoneViewer(pi,z,query);
+ if(bottomOnly){const select=$('#zone-return-target');select.value='deckBottom';select.disabled=true;}
+ $('#zone-return-cancel').onclick=()=>bottomOnly?closeBoardMoveModalHard():openZoneViewer(pi,z,query);
  $('#zone-return-confirm').onclick=()=>{
  if(onlineOpponentReadOnly(pi)||board?.players?.[pi]?.[z]!==area)return;
  const dest=$('#zone-return-target').value;

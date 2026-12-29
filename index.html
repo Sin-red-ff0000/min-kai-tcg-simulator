@@ -26758,7 +26758,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      zoneRoot.querySelectorAll('[data-zone-head],[data-zone] > h4').forEach(function(head){
        var key=head.dataset.zoneHead||head.parentElement.dataset.zone||'',parts=key.split('|');
        if(parts.length!==2||parts[0]!==String(pi))return;
-       var z=parts[1],id=zonePrefs[z],item=items.find(function(d){return d.id===id});
+       var z=parts[1];if(['grave','banish'].includes(z))return;var id=zonePrefs[z],item=items.find(function(d){return d.id===id});
        var old=head.querySelector('.mk-zone-cutin'),label=item?item.name:'演出＋';
        if(old&&old.dataset.cutin===String(item?.id||'')&&old.disabled===!!(item&&!api.enabled))return;
        if(old)old.remove();
@@ -26768,18 +26768,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
        });
        b.dataset.owner=String(pi);b.dataset.cutin=item?.id||'';b.disabled=!!(item&&!api.enabled);
        b.title=item?'カットイン発動':'カットイン登録';
-       head.append(b);
+       var list=head.querySelector('[data-zone-view]');if(list)list.after(b);else head.append(b);
      });
    }
    function openZoneConfig(z,items,zones){
      var old=document.getElementById('mk-zone-cutin-config');if(old)old.remove();
      var dlg=document.createElement('dialog');dlg.id='mk-zone-cutin-config';dlg.style.cssText='max-width:90vw;width:320px;background:#17243a;color:white;border:1px solid #8295b4;border-radius:12px;padding:16px;z-index:10000';
-     var title=document.createElement('p');title.textContent='ゾーンのカットイン設定';dlg.append(title);
+     dlg.style.boxSizing='border-box';var title=document.createElement('p');title.textContent='ゾーンのカットイン設定';dlg.append(title);
      var sel=document.createElement('select');sel.style.cssText='width:100%;min-height:40px';
      [{id:'',name:'登録なし'}].concat(items).forEach(function(d){var o=document.createElement('option');o.value=d.id;o.textContent=d.name;sel.append(o)});sel.value=zonePrefs[z]||'';dlg.append(sel);
      if(zones){var zs=document.createElement('select');zs.style.cssText='width:100%;min-height:40px;margin-bottom:8px';zones.forEach(function(key){var o=document.createElement('option');o.value=key;o.textContent=({home:'ホーム',hand:'手札',grave:'墓地',banish:'消失領域',deck:'デッキ',otherDeck:'その他デッキ',pain:'ペインカウント'})[key]||key;zs.append(o)});dlg.insertBefore(zs,sel);zs.onchange=function(){z=zs.value;sel.value=zonePrefs[z]||''};zs.onchange()}
      var saveBtn=zoneButton('保存',function(){if(!z)return;if(sel.value)zonePrefs[z]=sel.value;else delete zonePrefs[z];try{localStorage.setItem('mk-cutin-zone-shortcuts',JSON.stringify(zonePrefs))}catch(e){}dlg.close();scheduleZonePaint()});
-     dlg.append(saveBtn,zoneButton('閉じる',function(){dlg.close()}));dlg.addEventListener('close',function(){dlg.remove()});document.body.append(dlg);dlg.showModal();
+     var actions=document.createElement('div');actions.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px';var closeBtn=zoneButton('閉じる',function(){dlg.close()});[saveBtn,closeBtn].forEach(function(b){b.classList.remove('mk-zone-cutin');b.style.cssText='position:static;min-width:0;width:100%;min-height:36px;margin:0;transform:none'});actions.append(saveBtn,closeBtn);dlg.append(actions);dlg.addEventListener('close',function(){dlg.remove()});document.body.append(dlg);dlg.showModal();
    }
    function scheduleZonePaint(){if(!zoneFrame)zoneFrame=requestAnimationFrame(function(){zoneFrame=0;paintZoneShortcuts()})}
    if(zoneRoot)new MutationObserver(function(records){if(records.some(function(r){return [...r.addedNodes,...r.removedNodes].some(function(n){return n.nodeType===1&&!n.classList.contains('mk-zone-cutin')})}))scheduleZonePaint()}).observe(zoneRoot,{childList:true,subtree:true});
@@ -27152,4 +27152,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <script id="mk-board-motion-13" src="./dev07-board-motion.js"></script>
-</body></html>
+<style id="mk-hand-mini-followup">.dropzone[data-hand-scroll]>.pile,#online-duel-main .dropzone[data-hand-scroll]>.pile{width:48px!important;min-width:48px!important;max-width:48px!important;height:68px!important;min-height:68px!important;max-height:68px!important;flex:0 0 48px!important}.dropzone.hand-wrap-six[data-hand-scroll]{grid-template-columns:repeat(6,48px)!important;justify-content:start!important}.dropzone[data-hand-scroll]{min-height:76px!important}.zone-head .mk-zone-cutin{position:static!important;float:none!important;margin:0!important;transform:none!important}</style></body></html>
