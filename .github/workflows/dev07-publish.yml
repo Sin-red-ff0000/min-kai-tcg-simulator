@@ -19,6 +19,21 @@ jobs:
           candidate=$(git rev-parse HEAD)
           git checkout -b publish-dev07 origin/main
           git checkout "$candidate" -- index.html dev07-core.js dev07-board-motion.js sw.js assets/dev07-card-background.jpg .ai-dev
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js')
+          b=p.read_bytes().splitlines(keepends=True)
+          for i in (888,6423):
+              assert not b[i].strip(), 'Expected whitespace-only line'
+              b[i]=b'\r\n' if b[i].endswith(b'\r\n') else b'\n'
+          p.write_bytes(b''.join(b))
+          PY
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),p='dev07-core.js',s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim();
+          const invPath='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(invPath)),f=inv.files.find(x=>x.path===p),idx=JSON.parse(fs.readFileSync(f.indexPath));
+          idx.sha=sha;const encoded=JSON.stringify(idx);fs.writeFileSync(f.indexPath,encoded);f.sha=sha;f.chars=s.length;f.indexChars=encoded.length;fs.writeFileSync(invPath,JSON.stringify(inv));
+          JS
+          git add dev07-core.js
           node <<'JS'
           const fs=require('fs'),p='.ai-dev/ROADMAP.json',r=JSON.parse(fs.readFileSync(p));
           const s=r.steps.find(x=>x.id==='DEV-07');s.status='done';s.note='Structure integrated; static checks passed; browser runtime unverified';
