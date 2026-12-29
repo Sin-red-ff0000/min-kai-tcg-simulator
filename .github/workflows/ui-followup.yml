@@ -1,0 +1,21 @@
+name: Locate board UI followup anchors
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/ui-followup.yml']
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b46911a03da741892e2387df5daddb29533e1588
+      - run: |
+          python3 - <<'PY'
+          import re
+          for p in ['index.html','dev07-core.js','dev07-board-motion.js']:
+            print(p)
+            for i,l in enumerate(open(p),1):
+              if re.search(r'演出\\+|演出＋|演出</button>|hand-wrap-six|hand-mini|data-hand-scroll.*pile|zone-head.*演出',l):
+                print(i,l[:1800].rstrip())
+          PY
