@@ -1,0 +1,66 @@
+name: Feature 17 touch handling
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/feature17.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply touch fixes and refresh index
+        run: |
+          test "$(git rev-parse HEAD)" = ea08ae59a45cfaac0fb0c48febd0f3bec1a66979
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),p='dev07-core.js';
+          let s=fs.readFileSync(p,'utf8');
+          function replace(a,b){if(s.split(a).length!==2)throw Error('anchor mismatch');s=s.replace(a,b)}
+          replace('function beginTouchCardDrag(e,el){',`function cancelBoardCardTouch(){
+            const s=touchDragState;
+            if(!s)return;
+            touchDragState=null;
+            cancelTouchLongPress(s);
+            if(s.ghost)s.ghost.remove();
+            if(s.sourceEl)s.sourceEl.classList.remove('touch-drag-source');
+            document.body.classList.remove('touch-card-dragging');
+            clearTouchDropHighlight();
+            touchClickBlockUntil=Date.now()+350;
+          }
+          function beginTouchCardDrag(e,el){`);
+          for(const name of ['endHandScrollCardTouch','endZoneScrollCardTouch','endTouchCardDrag']){
+            replace("el.addEventListener('touchcancel',"+name+",{passive:false});","el.addEventListener('touchcancel',cancelBoardCardTouch,{passive:true});");
+          }
+          for(const name of ['beginTouchCardDrag','beginHandScrollCardTouch','beginZoneScrollCardTouch']){
+            replace('function '+name+'(e,el){\n  if(!e.touches||e.touches.length!==1)return;', 'function '+name+'(e,el){\n  if(!e.touches||e.touches.length!==1){cancelBoardCardTouch();return;}');
+          }
+          replace('if(!s.moved&&Math.hypot(s.x-s.startX,s.y-s.startY)>=5)', 'if(!s.moved&&Math.hypot(s.x-s.startX,s.y-s.startY)>=9)');
+          fs.writeFileSync(p,s);
+          const sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip)),f=inv.files.find(x=>x.path===p),groups={};
+          const lines=s.split('\n');
+          for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}
+          const idx=JSON.stringify({path:p,sha,method:'regex candidates; not AST; duplicates retained',groups});fs.writeFileSync(f.indexPath,idx);Object.assign(f,{sha,chars:s.length,lines:lines.length,symbolCount:Object.values(groups).flat().length,indexChars:idx.length});fs.writeFileSync(ip,JSON.stringify(inv));
+          JS
+      - name: Static checks
+        run: |
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto');
+          const runChecks=new Function(fs.readFileSync('.ai-dev/run-checks.js','utf8')+'\nreturn runChecks')();
+          const tools={mcp__GitHub__fetch_file:async({path})=>{const b=fs.readFileSync(path);return {result:{content:b.toString('utf8'),sha:crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')}}}};
+          runChecks(tools,{ref:'17'}).then(r=>{console.log(JSON.stringify({status:r.status,counts:r.counts,failures:r.failures}));if(r.counts.fail)process.exitCode=1}).catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          git diff --check
+      - name: Record and publish
+        run: |
+          node <<'JS'
+          const fs=require('fs'),p='.ai-dev/ROADMAP.json',r=JSON.parse(fs.readFileSync(p));r.active='18';r.featureResume='18';r.feature.lastCommitConfirmed=17;r.feature.runtimeVerified=false;fs.writeFileSync(p,JSON.stringify(r,null,2)+'\n');
+          const h='.ai-dev/HANDOVER.md';fs.writeFileSync(h,fs.readFileSync(h,'utf8').replace(/^次工程:.*$/m,'次工程: 機能18（総合動作テスト）。機能17タッチキャンセル対策・誤ドラッグ軽減を実装、静的検査済み、実動作未検証。'));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dev07-core.js .ai-dev
+          git commit -m '17: prevent cancelled touch drops and accidental drags'
+          git push origin HEAD:main
