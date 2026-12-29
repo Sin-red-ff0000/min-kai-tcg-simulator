@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-04",
+  "active": "DEV-05",
   "featureResume": "14",
   "steps": [
     {
@@ -21,7 +21,7 @@
     {
       "id": "DEV-04",
       "title": "部分取得・出力量制限",
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "DEV-05",
