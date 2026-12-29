@@ -10614,8 +10614,19 @@ function finishTouchCardMove(s){
     moveTopByDrag(Number(a[0]),a[1],Number(a[2]),Number(d[0]),d[1],null);
   }
 }
+function cancelBoardCardTouch(){
+  const s=touchDragState;
+  if(!s)return;
+  touchDragState=null;
+  cancelTouchLongPress(s);
+  if(s.ghost)s.ghost.remove();
+  if(s.sourceEl)s.sourceEl.classList.remove('touch-drag-source');
+  document.body.classList.remove('touch-card-dragging');
+  clearTouchDropHighlight();
+  touchClickBlockUntil=Date.now()+350;
+}
 function beginTouchCardDrag(e,el){
-  if(!e.touches||e.touches.length!==1)return;
+  if(!e.touches||e.touches.length!==1){cancelBoardCardTouch();return;}
   e.preventDefault();
   const t=e.touches[0];
   touchDragState={
@@ -10628,7 +10639,7 @@ function beginTouchCardDrag(e,el){
   scheduleTouchLongPress(touchDragState);
 }
 function beginHandScrollCardTouch(e,el){
-  if(!e.touches||e.touches.length!==1)return;
+  if(!e.touches||e.touches.length!==1){cancelBoardCardTouch();return;}
   const t=e.touches[0];
   touchDragState={
     src:el.dataset.pile,
@@ -10682,7 +10693,7 @@ function endHandScrollCardTouch(e){
 }
 
 function beginZoneScrollCardTouch(e,el){
-  if(!e.touches||e.touches.length!==1)return;
+  if(!e.touches||e.touches.length!==1){cancelBoardCardTouch();return;}
   const t=e.touches[0];
   touchDragState={
     src:el.dataset.pile,
@@ -10730,7 +10741,7 @@ function moveTouchCardDrag(e){
   e.preventDefault();
   const t=e.touches[0],s=touchDragState;
   s.x=t.clientX;s.y=t.clientY;
-  if(!s.moved&&Math.hypot(s.x-s.startX,s.y-s.startY)>=5){
+  if(!s.moved&&Math.hypot(s.x-s.startX,s.y-s.startY)>=9){
     cancelTouchLongPress(s);
     s.moved=true;
     makeTouchDragGhost(s);
@@ -10792,17 +10803,17 @@ function bindBoard(){
        el.addEventListener('touchstart',e=>beginHandScrollCardTouch(e,el),{passive:true});
        el.addEventListener('touchmove',moveHandScrollCardTouch,{passive:false});
        el.addEventListener('touchend',endHandScrollCardTouch,{passive:false});
-       el.addEventListener('touchcancel',endHandScrollCardTouch,{passive:false});
+       el.addEventListener('touchcancel',cancelBoardCardTouch,{passive:true});
      }else if(zoneScroll){
        el.addEventListener('touchstart',e=>beginZoneScrollCardTouch(e,el),{passive:true});
        el.addEventListener('touchmove',moveZoneScrollCardTouch,{passive:false});
        el.addEventListener('touchend',endZoneScrollCardTouch,{passive:false});
-       el.addEventListener('touchcancel',endZoneScrollCardTouch,{passive:false});
+       el.addEventListener('touchcancel',cancelBoardCardTouch,{passive:true});
      }else{
        el.addEventListener('touchstart',e=>beginTouchCardDrag(e,el),{passive:false});
        el.addEventListener('touchmove',moveTouchCardDrag,{passive:false});
        el.addEventListener('touchend',endTouchCardDrag,{passive:false});
-       el.addEventListener('touchcancel',endTouchCardDrag,{passive:false});
+       el.addEventListener('touchcancel',cancelBoardCardTouch,{passive:true});
      }
    }else{
      el.draggable=true;
