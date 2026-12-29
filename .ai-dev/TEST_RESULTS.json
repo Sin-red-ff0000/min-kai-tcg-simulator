@@ -93,6 +93,16 @@
         "not_run": 5
       },
       "evidence": "1492047d; numeric zone/PW feedback, selection click, modal opening; browser not run"
+    },
+    {
+      "name": "feature 15",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "d4659781; bulk return hand/deck top/bottom; server deck blocked; runtime not run"
     }
   ]
 }
