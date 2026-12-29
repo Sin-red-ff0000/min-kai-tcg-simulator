@@ -1,0 +1,39 @@
+name: DEV-07 publish validated structure
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/dev07-publish.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Integrate validated tree onto main
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = 27d1b3c39373a72e19068294b7c4608e05eb720f
+          candidate=$(git rev-parse HEAD)
+          git checkout -b publish-dev07 origin/main
+          git checkout "$candidate" -- index.html dev07-core.js dev07-board-motion.js sw.js assets/dev07-card-background.jpg .ai-dev
+          node <<'JS'
+          const fs=require('fs'),p='.ai-dev/ROADMAP.json',r=JSON.parse(fs.readFileSync(p));
+          const s=r.steps.find(x=>x.id==='DEV-07');s.status='done';s.note='Structure integrated; static checks passed; browser runtime unverified';
+          fs.writeFileSync(p,JSON.stringify(r,null,2)+'\n');
+          const h='.ai-dev/HANDOVER.md';fs.writeFileSync(h,fs.readFileSync(h,'utf8').replace('構造改善候補に機能14〜16統合済み','mainに構造改善版と機能14〜16統合済み'));
+          JS
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto');
+          const runChecks=new Function(fs.readFileSync('.ai-dev/run-checks.js','utf8')+'\nreturn runChecks')();
+          const tools={mcp__GitHub__fetch_file:async({path})=>{const b=fs.readFileSync(path);return {result:{content:b.toString('utf8'),sha:crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')}}}};
+          runChecks(tools,{ref:'publish'}).then(r=>{console.log(JSON.stringify({status:r.status,counts:r.counts,failures:r.failures}));if(r.counts.fail)process.exitCode=1}).catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          git add .ai-dev
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'DEV-07: integrate validated split structure into main'
+          git push origin HEAD:main
