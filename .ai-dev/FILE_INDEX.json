@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "pending_full_index",
+  "target": "DEV-03",
+  "files": [
+    {
+      "path": "index.html",
+      "lines": 45286,
+      "chars": 3328484,
+      "blob": "4b3c7e2169b303d7fe5980740ee7aed239f95510",
+      "avoidLines": [
+        19
+      ]
+    },
+    {
+      "path": "battle_effects.js",
+      "status": "reference_only"
+    },
+    {
+      "path": "presentation_effects.js",
+      "status": "reference_only"
+    },
+    {
+      "path": "presentation_engine.js",
+      "status": "reference_only"
+    },
+    {
+      "path": "presentation_online.js",
+      "status": "reference_only"
+    }
+  ]
+}
