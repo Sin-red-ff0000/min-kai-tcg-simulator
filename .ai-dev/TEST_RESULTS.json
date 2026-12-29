@@ -113,6 +113,16 @@
         "not_run": 5
       },
       "evidence": "4f3aacc2; local hand layout; browser not run"
+    },
+    {
+      "name": "feature 17",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "dfae7af7; candidate feature17-touch-fix; 10 anchors; runtime not run"
     }
   ]
 }
