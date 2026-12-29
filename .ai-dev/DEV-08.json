@@ -1,0 +1,92 @@
+{
+  "candidate": {
+    "ref": "dev07-structure",
+    "coverage": "known paths only; not recursive",
+    "scanned": 10,
+    "errors": [],
+    "duplicates": [],
+    "unreferencedCandidates": [],
+    "embedded": [],
+    "large": [
+      {
+        "path": "index.html",
+        "sha": "0db39f4b979d668c40a122af1be4578a774d55f4",
+        "size": 1573455,
+        "unit": "chars"
+      },
+      {
+        "path": "dev07-core.js",
+        "sha": "27d5449c0f440656bf726c13b023df047b34bf32",
+        "size": 1272760,
+        "unit": "chars"
+      },
+      {
+        "path": "assets/dev07-card-background.jpg",
+        "sha": "070f4ccb30b455bdcd9a23d1c2d5aae747f4e1fe",
+        "size": 357394,
+        "unit": "bytes"
+      },
+      {
+        "path": "battle_effects.js",
+        "sha": "3f544517dd08c8bb387bf527923dc1044a31f317",
+        "size": 15263,
+        "unit": "chars"
+      },
+      {
+        "path": "presentation_effects.js",
+        "sha": "17e733ca813a32a12996ab398e0cc76c7456691f",
+        "size": 8785,
+        "unit": "chars"
+      },
+      {
+        "path": "presentation_engine.js",
+        "sha": "62ce670575c9f8e5735171301088a55c0c32b0ea",
+        "size": 8779,
+        "unit": "chars"
+      },
+      {
+        "path": "presentation_online.js",
+        "sha": "c8726a2bfacf6cf5124b21578b56b9fac847f0dd",
+        "size": 7999,
+        "unit": "chars"
+      },
+      {
+        "path": "dev07-board-motion.js",
+        "sha": "f8fb5ab9c646305798841b4cca95388f392674c2",
+        "size": 5804,
+        "unit": "chars"
+      },
+      {
+        "path": "sw.js",
+        "sha": "c5729f81c38ef7a558b18e1bcd37397252744ca4",
+        "size": 1963,
+        "unit": "chars"
+      },
+      {
+        "path": "manifest.webmanifest",
+        "sha": "2abca559447e20fa2888d6464a379e742d682382",
+        "size": 285,
+        "unit": "chars"
+      }
+    ],
+    "deletionAllowed": false
+  },
+  "synthetic": {
+    "duplicates": [
+      [
+        "a.js",
+        "b.js"
+      ]
+    ],
+    "candidates": [
+      "b.js"
+    ]
+  },
+  "main": {
+    "scanned": 7,
+    "duplicates": 0,
+    "unreferencedCandidates": 0,
+    "embeddedChars": 476528
+  },
+  "limitations": "no recursive tree API; git network DNS failed; no deletion"
+}

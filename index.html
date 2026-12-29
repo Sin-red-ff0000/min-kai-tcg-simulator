@@ -118,6 +118,8 @@ main{padding:16px;max-width:1500px;margin:auto}.screen{display:none}.screen.acti
 .hand-mode-controls .btn.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .hand-mode-controls .hand-follow.active{border-color:#7fc98b;box-shadow:inset 0 0 0 1px #7fc98b}
 .hand-scroll-zone{scroll-behavior:auto}
+.hand-layout-controls{display:inline-flex;gap:4px;margin-left:4px}.hand-layout-controls .btn{font-size:10px;padding:3px 7px}.hand-layout-controls .active{border-color:var(--accent)}
+.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start;align-items:start;overflow-x:hidden!important;height:auto!important;max-height:none!important;gap:4px}.hand-wrap-six>.pile,#online-duel-main .hand-wrap-six>.pile{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;aspect-ratio:2/3;box-sizing:border-box}.hand-wrap-six.hand-scroll-mode .pile{touch-action:pan-y!important}
 @media (pointer:coarse){
   .hand-mode-controls{display:flex}
   .hand-scroll-mode .pile{touch-action:pan-x pan-y}

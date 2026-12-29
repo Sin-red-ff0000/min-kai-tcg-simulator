@@ -51,6 +51,68 @@
         "card processing regression"
       ],
       "evidence": "saved runner re-executed; simulated syntax and missing reference detected"
+    },
+    {
+      "name": "DEV-07 staged extraction",
+      "status": "pass",
+      "ref": "dev07-structure",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "core/motion/image exact match; cache paths present; runtime not run"
+    },
+    {
+      "name": "DEV-08 asset audit",
+      "status": "pass",
+      "evidence": "main 7 / candidate 10; no duplicate or unreferenced candidates; synthetic duplicate and unreferenced detected; full tree not run"
+    },
+    {
+      "name": "DEV-09 進捗4ファイルの一括記録・競合防止。DEV-07本番未反映、DEV-08全体走査待ち。",
+      "recordKey": "DEV-09 224cd33d; preview and two rejection tests",
+      "status": "pass",
+      "counts": {
+        "pass": 3,
+        "fail": 0,
+        "not_run": 1
+      },
+      "evidence": "224cd33d; preview and two rejection tests"
+    },
+    {
+      "name": "DEV-10 integration",
+      "status": "pass",
+      "evidence": "search 133, range 1615, patch preview 84, static summary 1105 chars; main/candidate 31 pass each; candidate index regenerated; runtime not run"
+    },
+    {
+      "name": "feature 14",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "1492047d; numeric zone/PW feedback, selection click, modal opening; browser not run"
+    },
+    {
+      "name": "feature 15",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "d4659781; bulk return hand/deck top/bottom; server deck blocked; runtime not run"
+    },
+    {
+      "name": "feature 16",
+      "status": "pass",
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "not_run": 5
+      },
+      "evidence": "4f3aacc2; local hand layout; browser not run"
     }
   ]
 }

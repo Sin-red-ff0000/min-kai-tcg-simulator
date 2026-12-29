@@ -1,1 +1,1 @@
-{"path":"presentation_engine.js","sha":"62ce670575c9f8e5735171301088a55c0c32b0ea","method":"regex candidates","groups":{"f":[["finite",5]],"t":[["timeline",8],["tick",54]],"p":[["PresentationEngine",25]],"c":[["cleanup",40]]}}
+{"path":"presentation_engine.js","sha":"62ce670575c9f8e5735171301088a55c0c32b0ea","method":"regex candidates; not AST; duplicates retained","groups":{"f":[["finite",5]],"t":[["timeline",8],["tick",54]],"p":[["PresentationEngine",25]],"c":[["cleanup",40]]}}

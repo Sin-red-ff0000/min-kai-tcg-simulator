@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "active": "DEV-07",
-  "featureResume": "14",
+  "active": "17",
+  "featureResume": "17",
   "steps": [
     {
       "id": "DEV-01",
@@ -36,27 +36,31 @@
     {
       "id": "DEV-07",
       "title": "画像外部化・HTML分割",
-      "status": "pending"
+      "status": "staged",
+      "branch": "dev07-structure",
+      "commit": "cbe67d8ac9ae0ab449965350a4e55afaffcbf5b9"
     },
     {
       "id": "DEV-08",
       "title": "不要・重複検出",
-      "status": "pending"
+      "status": "partial",
+      "note": "known files audited; full tree unavailable"
     },
     {
       "id": "DEV-09",
       "title": "進捗自動記録",
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "DEV-10",
       "title": "総合検証・再計測",
-      "status": "pending"
+      "status": "partial",
+      "note": "integration preview and static tests passed; runtime and full tree outstanding"
     }
   ],
   "feature": {
-    "lastCommitConfirmed": 13,
+    "lastCommitConfirmed": 16,
     "runtimeVerified": false,
-    "remainingDetails": "14以降の詳細は要確認"
+    "remainingDetails": "16手札表示（横スクロール／6枚折返し）、17タッチ改善、18総合テスト、19修正、20リリース"
   }
 }
