@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "active": "DEV-03",
+  "active": "DEV-04",
   "featureResume": "14",
   "steps": [
     {
@@ -16,7 +16,7 @@
     {
       "id": "DEV-03",
       "title": "検索索引",
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "DEV-04",
