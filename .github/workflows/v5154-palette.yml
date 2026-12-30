@@ -1,0 +1,54 @@
+name: v51.54 compact presentation palette
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5154-palette.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 69e2525ba4a0da14009db171ee4006519d0831dc
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html');s=p.read_bytes().decode()
+          a=s.index("       button('カットイン：'")
+          b=s.index("         var q=document.createElement('select')",a)
+          part=s[a:b]
+          assert part.count('},true)')==4
+          s=s[:a]+part.replace('},true)','})')+s[b:]
+          p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.53','51.54');p.write_bytes(s.encode())
+
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          node --check dev07-board-motion.js
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const s=fs.readFileSync('dev07-core.js','utf8'),a=s.indexOf('window.MKTurnEndRest=function(pi)'),b=s.indexOf('\nfunction prepareCardForDestination',a);
+          for(const own of [0,1])for(const local of [false,true]){
+            const players=[0,1].map(()=>({character:[null,{cards:[{rested:true,power:3000},{rested:true,faceDown:true}]}],pain:[{cards:[{rested:true}]}]}));
+            const c={window:{},board:{players:[]},onlineDuelBoard:{players},currentScreenName:'online-duel',onlineDuelActive:!local,onlineSelfTestLocalEditable:()=>local,onlineOpponentReadOnly:p=>p!==own,setBoardHistoryAction:()=>{},renderBoard:()=>{}};
+            vm.createContext(c);vm.runInContext(s.slice(a,b),c);
+            assert.equal(c.window.MKTurnEndRest(1-own),false);assert(c.window.MKTurnEndRest(own));assert(!players[own].character[1].cards[0].rested);assert(!players[own].pain[0].cards[0].rested);assert(players[1-own].character[1].cards[0].rested);assert.equal(players[own].character[1].cards[0].power,3000);assert(players[own].character[1].cards[1].faceDown);
+          }
+          console.log('turn end P1/P2 and local/online passed');
+          const html=fs.readFileSync('index.html','utf8');for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc\s*=|type\s*=\s*["'](?:module|application\/json)/i.test(m[1]))new vm.Script(m[2]);}
+          JS
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js','dev07-board-motion.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.54\n演出設定を2列化。描画品質は全幅。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js dev07-board-motion.js .ai-dev
+          git commit -m 'v51.54: compact presentation settings'
+          git push origin HEAD:main
