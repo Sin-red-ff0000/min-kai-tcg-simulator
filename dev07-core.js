@@ -15415,7 +15415,19 @@ function onlinePublicBoardSyncSignature(publicBoard){
   return JSON.stringify(copy);
 }
 
+let mkSyncBusy=false,mkSyncPending=false,mkSyncRetry=0,mkSyncRetryTimer=0,mkSyncEpoch=0;
 async function onlineAutoSyncNow(){
+  if(mkSyncBusy){mkSyncPending=true;return}
+  if(!onlineDuelActive||!onlineSessionState.joinCode)return;
+  const epoch=mkSyncEpoch,code=onlineSessionState.joinCode;
+  mkSyncBusy=true;
+  try{await onlineAutoSyncInner(epoch)}
+  finally{
+    mkSyncBusy=false;
+    if(mkSyncPending){mkSyncPending=false;onlineScheduleAutoSync()}
+  }
+}
+async function onlineAutoSyncInner(epoch){
   if(homePlayMode!=='online'||!onlineDuelActive||!['host','guest'].includes(onlineSessionState.role))return;
   const code=onlineSessionState.joinCode;
   const rooms=onlineLoadRooms(),room=rooms[code];
@@ -15467,19 +15479,23 @@ async function onlineAutoSyncNow(){
         deckCount:Number(publicBoard?.meta?.deckCount ?? onlineCountPrivateInfo(slot).deckCount),
         revision:state.revision
       });
+      if(epoch!==mkSyncEpoch||code!==onlineSessionState.joinCode||!onlineDuelActive)return;
       if(data){
         onlineApplyRemoteRoomSnapshot(data,{skipDuelRender:true});
         const latest=onlineLoadRooms()[code];
         if(latest)onlineV281RefreshDeckCounts(latest);
       }
     }catch(err){
+      if(epoch!==mkSyncEpoch||code!==onlineSessionState.joinCode)return;
       console.warn('remote public sync failed',err);
+      if(mkSyncRetry<4&&!mkSyncRetryTimer){const delay=1000*2**mkSyncRetry++;mkSyncRetryTimer=setTimeout(()=>{mkSyncRetryTimer=0;if(epoch===mkSyncEpoch&&code===onlineSessionState.joinCode&&onlineDuelActive)onlineScheduleAutoSync()},delay)}
       const status=$('#online-duel-sync');
       if(status)status.textContent=`公開盤面送信失敗：${String(err?.message||err)}`;
       return;
     }
   }
 
+  mkSyncRetry=0;clearTimeout(mkSyncRetryTimer);mkSyncRetryTimer=0;
   onlineLastPublicSnapshot=snap;
   onlineBroadcast('public-board-update',{slot,revision:state.revision});
   onlineSignalRoomUpdate('public-board');
@@ -15502,6 +15518,7 @@ function onlineStartBoardMutationWatch(){
 }
 
 function onlineStopBoardMutationWatch(){
+  mkSyncEpoch++;mkSyncPending=false;mkSyncRetry=0;clearTimeout(mkSyncRetryTimer);mkSyncRetryTimer=0;
   if(onlineBoardMutationObserver){onlineBoardMutationObserver.disconnect();onlineBoardMutationObserver=null}
   if(onlineAutoSyncTimer){clearTimeout(onlineAutoSyncTimer);onlineAutoSyncTimer=0}
   onlineLastPublicSnapshot='';
