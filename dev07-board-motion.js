@@ -43,34 +43,35 @@ function signal(anchor){
 document.addEventListener('click',e=>{const el=e.target.closest?.('#online-duel-main [data-pile],#online-duel-main [data-zone-view],#online-duel-main [data-zone-toggle]');if(el)uiPulse(el,'select')},true);
 const menuLayer=document.getElementById('modal-layer');if(menuLayer){let open=menuLayer.classList.contains('open');new MutationObserver(()=>{const next=menuLayer.classList.contains('open');if(next&&!open&&document.getElementById('online-duel-main')?.getClientRects().length)uiPulse(document.getElementById('modal'),'menu');open=next}).observe(menuLayer,{attributes:true,attributeFilter:['class']})}
 function before(host,context){snapshots.set(host,capture(host,context))}
+function motionPrefs(){try{return {...{move:true,draw:true,attack:true,stats:true,ui:true},...JSON.parse(localStorage.getItem('mk-motion-types')||'{}')}}catch(e){return {move:true,draw:true,attack:true,stats:true,ui:true}}}
 function after(host,context){
  const prev=snapshots.get(host);snapshots.delete(host);
  if(!prev||prev.context!==context||!enabled||reduced())return;
  const next=capture(host,context);if(!next)return;
- let budget=6;
- for(const [k,v] of next.values){if(budget<=0)break;const old=prev.values.get(k);if(!old||old.text===v.text)continue;const n=Number(v.text.match(/-?\d+/)?.[0]),o=Number(old.text.match(/-?\d+/)?.[0]);if(Number.isFinite(n)&&Number.isFinite(o)&&n!==o){uiPulse(v.el,n>o?'up':'down');budget--}}
+ let budget=6;const prefs=motionPrefs();
+ for(const [k,v] of (prefs.stats?next.values:[])){if(budget<=0)break;const old=prev.values.get(k);if(!old||old.text===v.text)continue;const n=Number(v.text.match(/-?\d+/)?.[0]),o=Number(old.text.match(/-?\d+/)?.[0]);if(Number.isFinite(n)&&Number.isFinite(o)&&n!==o){uiPulse(v.el,n>o?'up':'down');budget--}}
  const drawn=new Set();
  for(const [id,c] of next.cards){
    if(!c||budget<=0)continue;
    const old=prev.cards.get(id);
-   if(old&&old.z!==c.z){
+   if(old&&old.z!==c.z&&prefs.move){
      if(['grave','banish'].includes(c.z)){pulse(old.r,c.z);budget--;continue;}
      fly(old.r,c.r,c.z==='character'?'summon':'move');budget--;
-   }else if(old&&old.z===c.z&&((c.attack&&!old.attack)||(c.used&&!old.used))){
+   }else if(prefs.attack&&old&&old.z===c.z&&((c.attack&&!old.attack)||(c.used&&!old.used))){
      pulse(c.r,c.attack&&!old.attack?'attack':'glow');budget--;
-   }else if(!prev.cards.has(id)&&c.z==='hand'){
+   }else if(prefs.draw&&!prev.cards.has(id)&&c.z==='hand'){
      const k=c.p+'|hand',n=next.counts.get(k),o=prev.counts.get(k);
      if(Number.isFinite(n)&&Number.isFinite(o)&&n>o&&!drawn.has(k)){fly(prev.zones.get(c.p+'|deck'),c.r,'draw');drawn.add(k);budget--}
    }
  }
- for(const [k,n] of next.counts){
+ for(const [k,n] of (prefs.draw?next.counts:[])){
    if(budget<=0||!k.endsWith('|hand')||drawn.has(k)||!(n>prev.counts.get(k)))continue;
    const p=k.split('|')[0];
    if([...next.cards.values()].some(c=>c&&c.p===p&&c.z==='hand'))continue;
    fly(prev.zones.get(p+'|deck'),next.zones.get(k),'draw');budget--;
  }
 }
-function uiPulse(el,kind){if(!enabled||reduced()||!el?.isConnected||!onScreen(rect(el))||active.size>=8||!el.animate)return;const frames=kind==='menu'?[{opacity:.65},{opacity:1}]:kind==='up'?[{filter:'brightness(1.65)',textShadow:'0 0 9px #8dffad'},{filter:'none',textShadow:'none'}]:kind==='down'?[{filter:'brightness(1.5)',textShadow:'0 0 9px #ff977d'},{filter:'none',textShadow:'none'}]:[{filter:'brightness(1.4)'},{filter:'none'}];const anim=el.animate(frames,{duration:kind==='menu'?150:260,easing:'ease-out'});const entry={anim,el:null};active.add(entry);const done=()=>active.delete(entry);anim.onfinish=done;anim.oncancel=done;}
+function uiPulse(el,kind){if(!motionPrefs()[kind==='up'||kind==='down'?'stats':'ui']||!enabled||reduced()||!el?.isConnected||!onScreen(rect(el))||active.size>=8||!el.animate)return;const frames=kind==='menu'?[{opacity:.65},{opacity:1}]:kind==='up'?[{filter:'brightness(1.65)',textShadow:'0 0 9px #8dffad'},{filter:'none',textShadow:'none'}]:kind==='down'?[{filter:'brightness(1.5)',textShadow:'0 0 9px #ff977d'},{filter:'none',textShadow:'none'}]:[{filter:'brightness(1.4)'},{filter:'none'}];const anim=el.animate(frames,{duration:kind==='menu'?150:260,easing:'ease-out'});const entry={anim,el:null};active.add(entry);const done=()=>active.delete(entry);anim.onfinish=done;anim.oncancel=done;}
 function stop(){for(const a of [...active]){a.anim.cancel();a.el?.remove()}active.clear()}
 window.MKBoardMotion={before,after,stop,signal,get enabled(){return enabled},setEnabled(v){enabled=!!v;if(!enabled)stop();try{localStorage.setItem('mk-board-motion',enabled?'1':'0')}catch(_){}}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});

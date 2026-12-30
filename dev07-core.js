@@ -9234,11 +9234,17 @@ function boardZoneHistoryLabel(z){return ({character:'キャラクター',pain:'
 function setBoardHistoryAction(label){boardHistoryPendingLabel=String(label||'盤面操作').slice(0,90)}
 function boardUndoLabel(){return boardHistoryUndoLabels.length?boardHistoryUndoLabels[boardHistoryUndoLabels.length-1]:'盤面操作'}
 function boardRedoLabel(){return boardHistoryRedoLabels.length?boardHistoryRedoLabels[boardHistoryRedoLabels.length-1]:'盤面操作'}
+function mkOpenHistoryLog(){
+  const labels=boardHistoryUndoLabels.slice().reverse();
+  openModal('<div class="modal-head"><h3>操作履歴</h3><button class="btn" id="mk-history-close">閉じる</button></div><p class="muted">現在の端末で元に戻せる操作（新しい順）</p><input id="mk-history-search" placeholder="操作を検索"><div id="mk-history-list" style="max-height:55vh;overflow:auto"></div>');
+  const paint=()=>{const q=$('#mk-history-search').value.trim();$('#mk-history-list').innerHTML=labels.map((v,i)=>({v,i})).filter(x=>x.v.includes(q)).map(x=>'<div style="padding:8px;border-bottom:1px solid #8885"><small>'+ (labels.length-x.i) +'</small> '+esc(x.v)+'</div>').join('')||'<p class="muted">該当する操作なし</p>'};
+  $('#mk-history-close').onclick=closeModal;$('#mk-history-search').oninput=paint;paint();
+}
 function updateBoardHistoryControls(){
  const undo=$('#board-undo'),redo=$('#board-redo'),last=$('#board-history-last'),undoLabel=boardUndoLabel(),redoLabel=boardRedoLabel();
  if(undo){undo.disabled=!board||!boardHistoryUndo.length;undo.title=boardHistoryUndo.length?`元に戻す：${undoLabel}（${boardHistoryUndo.length}件） Ctrl+Z`:'元に戻す Ctrl+Z'}
  if(redo){redo.disabled=!board||!boardHistoryRedo.length;redo.title=boardHistoryRedo.length?`やり直す：${redoLabel}（${boardHistoryRedo.length}件） Ctrl+Y`:'やり直す Ctrl+Y'}
- if(last)last.textContent=boardHistoryUndo.length?`直前：${undoLabel}`:'';
+ if(last){last.onclick=mkOpenHistoryLog;last.title='クリックで操作履歴';last.style.cursor='pointer';}if(last)last.textContent=boardHistoryUndo.length?`直前：${undoLabel}`:'';
 }
 function resetBoardHistory(){
  boardHistoryUndo=[];boardHistoryRedo=[];boardHistoryUndoLabels=[];boardHistoryRedoLabels=[];boardHistoryPendingLabel='';boardHistoryLast=boardHistoryStateJson();boardHistoryRestoring=false;updateBoardHistoryControls();
@@ -11996,11 +12002,16 @@ function openBoardSettings(){
        <div class="muted" style="margin-top:6px">どちらも普段は小さい操作ボタンだけを表示します。タップ後の展開方法だけを切り替えます。</div>
      </div>
    </div>
-   <div class="board-setting-group"><h4>盤面レイアウト（PC・スマホ別）</h4><label>手札の列数<select id="mk-layout-columns"><option value="0">自動</option><option value="2">2列</option><option value="3">3列</option><option value="4">4列</option><option value="5">5列</option><option value="6">6列</option><option value="7">7列</option><option value="8">8列</option></select></label><label>カード間隔<select id="mk-layout-gap"><option value="0">標準</option><option value="1">狭い</option><option value="2">広い</option></select></label><label>ゾーン操作ボタン<select id="mk-layout-buttons"><option value="normal">標準</option><option value="compact">小さめ</option></select></label><label>ゾーン見出しのボタン順<select id="mk-layout-headers"><option value="normal">標準</option><option value="reverse">演出を先に</option></select></label><button class="btn" id="mk-layout-reset">レイアウトを初期化</button></div>
+   <div class="board-setting-group"><h4>盤面アニメーション</h4><div id="mk-motion-options"></div><button class="btn" id="mk-history-open">操作履歴を見る</button></div><div class="board-setting-group"><h4>盤面レイアウト（PC・スマホ別）</h4><label>手札の列数<select id="mk-layout-columns"><option value="0">自動</option><option value="2">2列</option><option value="3">3列</option><option value="4">4列</option><option value="5">5列</option><option value="6">6列</option><option value="7">7列</option><option value="8">8列</option></select></label><label>カード間隔<select id="mk-layout-gap"><option value="0">標準</option><option value="1">狭い</option><option value="2">広い</option></select></label><label>ゾーン操作ボタン<select id="mk-layout-buttons"><option value="normal">標準</option><option value="compact">小さめ</option></select></label><label>ゾーン見出しのボタン順<select id="mk-layout-headers"><option value="normal">標準</option><option value="reverse">演出を先に</option></select></label><button class="btn" id="mk-layout-reset">レイアウトを初期化</button></div>
    <p class="muted board-setting-note">カード形状・カード名位置・個別カード画像の表示・手札追従・ペインカウント移動時の表裏設定・スワイプ重ね設定・スマートフォン盤面ツール表示方式は変更した時点で保存されます。カード名位置は横長と縦長で別々に記憶します。ズーム倍率は保存されず、新しく盤面を開くと100%から始まります。</p>
    <div class="actions"><button class="btn" id="board-display-reset">盤面設定を初期状態に戻す</button></div>
  </div>`);
 
+ const motionTypes={move:'カード移動・召喚',draw:'ドロー',attack:'攻撃・使用',stats:'数値変動',ui:'選択・メニュー'};
+ let motion={move:true,draw:true,attack:true,stats:true,ui:true};try{Object.assign(motion,JSON.parse(localStorage.getItem('mk-motion-types')||'{}'))}catch(e){}
+ $('#mk-motion-options').innerHTML=Object.keys(motionTypes).map(k=>'<label class="board-follow-row"><input type="checkbox" data-motion-type="'+k+'" '+(motion[k]?'checked':'')+'>'+motionTypes[k]+'</label>').join('');
+ $('#mk-motion-options').querySelectorAll('input').forEach(el=>el.onchange=()=>{motion[el.dataset.motionType]=el.checked;try{localStorage.setItem('mk-motion-types',JSON.stringify(motion))}catch(e){}});
+ $('#mk-history-open').onclick=mkOpenHistoryLog;
  const layoutKey='mk-board-layout-'+(matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?'mobile':'pc');
  const layoutFields=['columns','gap','buttons','headers'];
  function syncLayout(){const p=mkBoardLayoutPrefs();for(const k of layoutFields)$('#mk-layout-'+k).value=String(p[k]);mkApplyBoardLayout()}
