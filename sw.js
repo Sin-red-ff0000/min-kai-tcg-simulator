@@ -1,5 +1,5 @@
-const CACHE_NAME='minkai-tcg-v51.53-dev07';
-const APP_SHELL=['./index.html','./dev07-core.js','./dev07-board-motion.js','./assets/dev07-card-background.jpg','./manifest.webmanifest','./battle_effects.js','./presentation_effects.js','./presentation_engine.js','./presentation_online.js?v=51.53','./cutins/attack.json','./cutins/battle_phase.json','./cutins/favorite_arrival.json','./cutins/turn_end.json','./cutins/registry.json','./cutins/effect_activation.json','./cutins/pain_counter.json','./stamps/ok.json','./stamps/registry.json','./stamps/surprise.json','./stamps/ratwin.json'];
+const CACHE_NAME='minkai-tcg-v51.54-dev07';
+const APP_SHELL=['./index.html','./dev07-core.js','./dev07-board-motion.js','./assets/dev07-card-background.jpg','./manifest.webmanifest','./battle_effects.js','./presentation_effects.js','./presentation_engine.js','./presentation_online.js?v=51.54','./cutins/attack.json','./cutins/battle_phase.json','./cutins/favorite_arrival.json','./cutins/turn_end.json','./cutins/registry.json','./cutins/effect_activation.json','./cutins/pain_counter.json','./stamps/ok.json','./stamps/registry.json','./stamps/surprise.json','./stamps/ratwin.json'];
 self.addEventListener('install',event=>{event.waitUntil(
   caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())
 )});
