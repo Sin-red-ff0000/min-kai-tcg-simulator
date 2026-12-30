@@ -10546,7 +10546,19 @@ function queueBoardTouchTap(src){
  const now=Date.now();if(boardLastTouchTap.src===src&&now-boardLastTouchTap.at<330){clearTimeout(boardTouchTapTimer);boardTouchTapTimer=0;boardLastTouchTap={src:'',at:0};togglePileRestByKey(src);return}
  boardLastTouchTap={src,at:now};clearTimeout(boardTouchTapTimer);boardTouchTapTimer=setTimeout(()=>{if(boardLastTouchTap.src!==src)return;boardLastTouchTap={src:'',at:0};const[pi,z,i]=src.split('|');openDetail(Number(pi),z,Number(i),0)},300)
 }
+function isHandSwap(src,dst){
+ const a=String(src||'').split('|'),b=String(dst||'').split('|');
+ return a.length===3&&b.length===3&&a[0]===b[0]&&a[1]==='hand'&&b[1]==='hand'&&a[2]!==b[2];
+}
 function stackTopByDrag(spi,sz,si,dpi,dz,di){
+ if(sz==='hand'&&dz==='hand'&&spi===dpi){
+   if(onlineOpponentReadOnly(spi)||si===di)return false;
+   const hand=board?.players?.[spi]?.hand;
+   if(!hand?.[si]||!hand?.[di])return false;
+   [hand[si],hand[di]]=[hand[di],hand[si]];
+   setBoardHistoryAction('手札：位置入替');renderBoard();return true;
+ }
+ if(dz==='hand')return moveTopByDrag(spi,sz,si,dpi,dz,null),true;
  if(dz==='grave'||dz==='banish')return moveTopByDrag(spi,sz,si,dpi,dz,null),true;
  if(boardDisplayPrefs.swipeStackEnabled===false)return false;
  const src=getPile(spi,sz,si),targetBefore=getPile(dpi,dz,di);if(!src||!targetBefore||src===targetBefore)return false;
@@ -10563,6 +10575,7 @@ function clearTouchDropHighlight(){
 }
 function touchDropTarget(x,y,src=''){
   const at=document.elementFromPoint(x,y);if(!at)return null;
+  const handTarget=at.closest('[data-pile]');if(handTarget&&isHandSwap(src,handTarget.dataset.pile))return handTarget;
   if(boardDisplayPrefs.swipeStackEnabled!==false){const pile=at.closest('[data-pile]');if(pile&&pile.dataset.pile!==src){const zone=String(pile.dataset.pile).split('|')[1];if(zone!=='grave'&&zone!=='banish')return pile}}
   return at.closest('[data-slot],[data-zone]')||at.closest('[data-pile]')?.closest('[data-zone]');
 }
@@ -10790,9 +10803,9 @@ function bindBoard(){
    el.onclick=e=>{if(Date.now()<touchClickBlockUntil||touchLike)return;queueBoardMouseClick(el)};
    el.ondblclick=e=>{if(touchLike)return;e.preventDefault();e.stopPropagation();clearTimeout(boardCardClickTimer);togglePileRestByKey(el.dataset.pile)};
    el.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();if(!touchLike)openBoardCardContextMenu(el.dataset.pile,e.clientX,e.clientY)};
-   el.ondragover=e=>{if(boardDesktopToolDrag){e.preventDefault();e.stopPropagation();el.classList.add('tool-drop-target');e.dataTransfer.dropEffect='copy';return}if(boardDisplayPrefs.swipeStackEnabled!==false&&onlineZRaw!=='grave'&&onlineZRaw!=='banish'){const src=boardDesktopCardDragSrc||e.dataTransfer?.getData('text/plain');if(src&&src!==el.dataset.pile){e.preventDefault();e.stopPropagation();el.classList.add('stack-drop-target');e.dataTransfer.dropEffect='move'}}};
+   el.ondragover=e=>{if(boardDesktopToolDrag){e.preventDefault();e.stopPropagation();el.classList.add('tool-drop-target');e.dataTransfer.dropEffect='copy';return}{const src=boardDesktopCardDragSrc||e.dataTransfer?.getData('text/plain');if(!isHandSwap(src,el.dataset.pile)&&(boardDisplayPrefs.swipeStackEnabled===false||onlineZRaw==='grave'||onlineZRaw==='banish'))return;if(src&&src!==el.dataset.pile){e.preventDefault();e.stopPropagation();el.classList.add('stack-drop-target');e.dataTransfer.dropEffect='move'}}};
    el.ondragleave=e=>{e.stopPropagation();el.classList.remove('tool-drop-target','stack-drop-target')};
-   el.ondrop=e=>{if(boardDesktopToolDrag){e.preventDefault();e.stopPropagation();el.classList.remove('tool-drop-target','stack-drop-target');const tool=boardDesktopToolDrag;boardDesktopToolDrag=null;applyBoardToolToPile(tool,el.dataset.pile);return}const src=boardDesktopCardDragSrc||e.dataTransfer?.getData('text/plain');if(boardDisplayPrefs.swipeStackEnabled!==false&&onlineZRaw!=='grave'&&onlineZRaw!=='banish'&&src&&src!==el.dataset.pile){e.preventDefault();e.stopPropagation();el.classList.remove('stack-drop-target');const a=src.split('|'),d=el.dataset.pile.split('|');stackTopByDrag(Number(a[0]),a[1],Number(a[2]),Number(d[0]),d[1],Number(d[2]))}};
+   el.ondrop=e=>{if(boardDesktopToolDrag){e.preventDefault();e.stopPropagation();el.classList.remove('tool-drop-target','stack-drop-target');const tool=boardDesktopToolDrag;boardDesktopToolDrag=null;applyBoardToolToPile(tool,el.dataset.pile);return}const src=boardDesktopCardDragSrc||e.dataTransfer?.getData('text/plain');if((isHandSwap(src,el.dataset.pile)||(boardDisplayPrefs.swipeStackEnabled!==false&&onlineZRaw!=='grave'&&onlineZRaw!=='banish'))&&src&&src!==el.dataset.pile){e.preventDefault();e.stopPropagation();el.classList.remove('stack-drop-target');const a=src.split('|'),d=el.dataset.pile.split('|');stackTopByDrag(Number(a[0]),a[1],Number(a[2]),Number(d[0]),d[1],Number(d[2]))}};
    if(touchLike){
      el.draggable=false;
      el.removeAttribute('draggable');
