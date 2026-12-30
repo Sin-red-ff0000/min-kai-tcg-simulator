@@ -1,0 +1,52 @@
+name: v51.46 version and regression verification
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5146-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 7eb441973dd9745ed08d49f605a6327a6843213f
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode()
+            for m in list(re.finditer(r'51[.]4[0-5]',s))[:25]:
+              print(p,repr(s[max(0,m.start()-65):m.end()+65]))
+            s=re.sub(r'51[.]4[2-5](?![0-9])','51.46',s)
+            p.write_bytes(s.encode())
+          p=Path('sw.js');s=p.read_bytes().decode()
+          print('SW cache declarations:',[l[:250] for l in s.splitlines() if 'CACHE' in l][:12])
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          git diff --check
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8765 >/tmp/server.log 2>&1 &
+          node <<'JS'
+          const {chromium,webkit,devices}=require('playwright'),assert=require('assert');
+          (async()=>{for(const [engine,opts] of [[chromium,{viewport:{width:1280,height:800}}],[chromium,devices['Pixel 7']],[webkit,devices['iPhone 13']]]){
+          const browser=await engine.launch(),page=await browser.newPage(opts),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});await page.waitForTimeout(1800);const result=await page.evaluate(()=>({title:document.title,text:document.body.innerText.slice(0,1500),version:document.body.innerText.includes('v51.46')}));console.log(JSON.stringify({result,errors}));assert(result.version,'Visible version not updated');assert.equal(errors.length,0);await browser.close();
+          }})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim();if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath));idx.sha=sha;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;}Object.assign(f,{sha,chars:s.length,lines:s.split('\n').length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.46 / 25\n画面Ver表記のPC・Android・iPhone相当ブラウザ検査合格。実際のオンライン対戦同期は未検証。次は26。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js .ai-dev
+          git commit -m 'v51.46: verify visible version across desktop and mobile'
+          git push origin HEAD:main
