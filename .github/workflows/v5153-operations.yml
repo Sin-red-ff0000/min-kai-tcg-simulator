@@ -1,0 +1,50 @@
+name: 31E operation and sync regression
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5153-operations.yml']
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const s=fs.readFileSync('dev07-core.js','utf8');
+          const a=s.indexOf('let mkSyncBusy='),b=s.indexOf('async function onlineAutoSyncInner',a);
+          assert(a>=0&&b>a);
+          const ctx={onlineDuelActive:true,onlineSessionState:{joinCode:'test'},scheduled:0,active:0,peak:0,calls:0,onlineScheduleAutoSync(){ctx.scheduled++}};
+          vm.createContext(ctx);
+          vm.runInContext(s.slice(a,b)+';async function onlineAutoSyncInner(){calls++;active++;peak=Math.max(peak,active);await new Promise(r=>release=r);active--}',ctx);
+          (async()=>{const first=vm.runInContext('onlineAutoSyncNow()',ctx);for(let i=0;i<100;i++)await vm.runInContext('onlineAutoSyncNow()',ctx);assert.equal(ctx.calls,1);assert.equal(ctx.peak,1);ctx.release();await first;assert.equal(ctx.scheduled,1);console.log('100 overlapping requests: one active, one queued');ctx.onlineDuelActive=false;await vm.runInContext('onlineAutoSyncNow()',ctx);assert.equal(ctx.calls,1);console.log('inactive session blocked');})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/server.log 2>&1 &
+          node <<'JS'
+          const {chromium,devices}=require('playwright'),assert=require('assert'),fs=require('fs');
+          (async()=>{for(const [name,opts] of [['desktop',{viewport:{width:1280,height:800}}],['mobile',devices['Pixel 7']]]){
+          const browser=await chromium.launch(),page=await browser.newPage(opts),errors=[];
+          page.on('pageerror',e=>errors.push(e.message));
+          const start=Date.now();await page.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});await page.waitForTimeout(1000);
+          const stats=await page.evaluate(()=>({domNodes:document.querySelectorAll('*').length,resources:performance.getEntriesByType('resource').length,transferBytes:performance.getEntriesByType('resource').reduce((a,b)=>a+b.transferSize,0),motion:!!window.MKBoardMotion}));
+          assert(stats.motion);assert.equal(errors.length,0);
+          await page.evaluate(()=>{window.MKBoardMotion.setEnabled(false)});assert.equal(await page.evaluate(()=>window.MKBoardMotion.enabled),false);
+          await page.reload();assert.equal(await page.evaluate(()=>window.MKBoardMotion.enabled),false);
+          console.log(JSON.stringify({name,elapsedMs:Date.now()-start,...stats,errors}));
+          await browser.close();
+          }})().catch(e=>{console.error(e);process.exit(1)});
+          JS
