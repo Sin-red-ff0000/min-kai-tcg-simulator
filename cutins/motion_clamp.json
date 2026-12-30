@@ -1,0 +1,278 @@
+{
+  "formatVersion": 1,
+  "id": "motion_clamp",
+  "revision": 1,
+  "type": "cutin",
+  "name": "上下挟撃",
+  "durationMs": 1650,
+  "layers": [
+    {
+      "type": "band",
+      "color": "#25203e",
+      "height": 48,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "rail32",
+      "color": "#c9c9ff",
+      "height": 16,
+      "y": 28,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "translateY(-350%)",
+          "opacity": 0
+        },
+        {
+          "offset": 0.18,
+          "transform": "translateY(0)",
+          "opacity": 1
+        },
+        {
+          "offset": 0.78,
+          "transform": "translateY(0)",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "translateY(-350%)",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "rail32",
+      "color": "#c9c9ff",
+      "height": 16,
+      "y": 72,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "translateY(350%) rotate(180deg)",
+          "opacity": 0
+        },
+        {
+          "offset": 0.18,
+          "transform": "translateY(0) rotate(180deg)",
+          "opacity": 1
+        },
+        {
+          "offset": 0.78,
+          "transform": "translateY(0) rotate(180deg)",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "translateY(350%) rotate(180deg)",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "circuit",
+      "color": "#c9c9ff",
+      "height": 50,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ],
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#c9c9ff",
+      "height": 42,
+      "startMs": 310,
+      "endMs": 1500,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "ornament",
+      "color": "#c9c9ff",
+      "height": 42,
+      "startMs": 310,
+      "endMs": 1500,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ],
+      "optional": true
+    },
+    {
+      "type": "text",
+      "text": "ACTIVATE",
+      "color": "#c9c9ff",
+      "light": "#c9c9ff",
+      "y": 36,
+      "height": 22,
+      "fontSize": 6,
+      "outline": true,
+      "material": "metal",
+      "startMs": 330,
+      "endMs": 1470,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ],
+      "font": "sans"
+    },
+    {
+      "type": "text",
+      "text": "上下挟撃",
+      "color": "#f3efff",
+      "light": "#f3efff",
+      "y": 54,
+      "height": 22,
+      "fontSize": 22,
+      "outline": true,
+      "material": "metal",
+      "startMs": 330,
+      "endMs": 1490,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "gloss32",
+      "color": "#c9c9ff",
+      "height": 48,
+      "startMs": 480,
+      "endMs": 1250,
+      "preset": "sweep",
+      "optional": true,
+      "blend": "screen"
+    },
+    {
+      "type": "effect",
+      "effect": "particles",
+      "color": "#c9c9ff",
+      "height": 85,
+      "width": 85,
+      "startMs": 310,
+      "endMs": 850,
+      "preset": "expand_fade",
+      "optional": true
+    }
+  ]
+}

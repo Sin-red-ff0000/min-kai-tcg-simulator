@@ -67,3 +67,14 @@ Object.assign(fx.frames,{
  pulse_glow:[{offset:0,opacity:0},{offset:.3,opacity:1},{offset:.65,opacity:.65},{offset:1,opacity:0}]
 });
 })(globalThis);
+
+/* 32A: lightweight procedural finishes, independent of card iframe. */
+Object.assign(globalThis.PresentationEffects.effects,{
+  metal32:(e,c)=>{e.style.background='repeating-linear-gradient(103deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(0deg,#080910 0%, '+c+' 25%,#ffffffb0 48%,'+c+' 53%,#10121a 100%)';e.style.borderBlock='2px solid '+c;},
+  damascus32:(e,c)=>{e.style.background='repeating-radial-gradient(ellipse at 15% 150%,transparent 0 5px,'+c+'66 6px 7px,transparent 8px 13px)';},
+  prism32:(e,c)=>{e.style.background='linear-gradient(115deg,transparent 20%,#86eaff55 38%,#fff9 48%,#e79aff77 57%,transparent 75%)';},
+  gunmetal32:(e,c)=>{e.style.background='repeating-linear-gradient(135deg,#ffffff15 0 1px,transparent 1px 5px),linear-gradient(90deg,#111521,'+c+',#111521)';e.style.clipPath='polygon(0 0,100% 50%,0 100%)';},
+  rail32:(e,c)=>{e.style.background='linear-gradient(0deg,#101323,'+c+',#ffffff88,'+c+',#101323)';e.style.clipPath='polygon(0 0,100% 0,90% 100%,10% 100%)';e.style.borderBlock='2px solid #ffffffaa';},
+  blade32:(e,c)=>{e.style.background='linear-gradient(0deg,transparent 0%,#10121a 18%,'+c+' 42%,#fff 52%,'+c+' 60%,transparent 100%)';e.style.clipPath='polygon(0 50%,12% 18%,100% 45%,88% 75%)';},
+  gloss32:(e,c)=>{e.style.background='linear-gradient(110deg,transparent 35%,#ffffffbb 49%,transparent 58%)';}
+});

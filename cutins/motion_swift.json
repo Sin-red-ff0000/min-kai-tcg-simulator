@@ -1,0 +1,206 @@
+{
+  "formatVersion": 1,
+  "id": "motion_swift",
+  "revision": 1,
+  "type": "cutin",
+  "name": "高速横断",
+  "durationMs": 1300,
+  "layers": [
+    {
+      "type": "effect",
+      "effect": "streaks",
+      "color": "#d64a50",
+      "height": 80,
+      "preset": "sweep",
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "metal32",
+      "color": "#d64a50",
+      "height": 48,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "translateX(120%) skewY(-5deg)",
+          "opacity": 0
+        },
+        {
+          "offset": 0.18,
+          "transform": "translateX(0) skewY(-5deg)",
+          "opacity": 1
+        },
+        {
+          "offset": 0.78,
+          "transform": "translateX(0) skewY(-5deg)",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "translateX(-120%) skewY(-5deg)",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "frame",
+      "color": "#d64a50",
+      "height": 48,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "translateX(120%) skewY(-5deg)",
+          "opacity": 0
+        },
+        {
+          "offset": 0.18,
+          "transform": "translateX(0) skewY(-5deg)",
+          "opacity": 1
+        },
+        {
+          "offset": 0.78,
+          "transform": "translateX(0) skewY(-5deg)",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "translateX(-120%) skewY(-5deg)",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "afterimage",
+      "color": "#d64a50",
+      "height": 48,
+      "preset": "swift",
+      "optional": true
+    },
+    {
+      "type": "effect",
+      "effect": "blade32",
+      "color": "#ffd0b8",
+      "height": 23,
+      "y": 50,
+      "startMs": 70,
+      "endMs": 310,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "translateX(-110%) rotate(-8deg)",
+          "opacity": 0
+        },
+        {
+          "offset": 0.18,
+          "transform": "translateX(0) rotate(-8deg)",
+          "opacity": 1
+        },
+        {
+          "offset": 0.65,
+          "transform": "translateX(0) rotate(-8deg)",
+          "opacity": 0.9
+        },
+        {
+          "offset": 1,
+          "transform": "translateX(110%) rotate(-8deg)",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "SWIFT ATTACK",
+      "color": "#ffe4d7",
+      "light": "#ffe4d7",
+      "y": 36,
+      "height": 22,
+      "fontSize": 6,
+      "outline": true,
+      "material": "metal",
+      "startMs": 180,
+      "endMs": 1080,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ],
+      "font": "sans"
+    },
+    {
+      "type": "text",
+      "text": "高速横断",
+      "color": "#fff1df",
+      "light": "#fff1df",
+      "y": 53,
+      "height": 22,
+      "fontSize": 22,
+      "outline": true,
+      "material": "metal",
+      "startMs": 180,
+      "endMs": 1130,
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none",
+          "opacity": 0
+        },
+        {
+          "offset": 0.12,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 0.82,
+          "transform": "none",
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "transform": "none",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "gloss32",
+      "color": "#d64a50",
+      "height": 48,
+      "startMs": 320,
+      "endMs": 950,
+      "preset": "sweep",
+      "optional": true,
+      "blend": "screen"
+    },
+    {
+      "type": "effect",
+      "effect": "particles",
+      "color": "#d64a50",
+      "height": 85,
+      "width": 85,
+      "startMs": 130,
+      "endMs": 600,
+      "preset": "expand_fade",
+      "optional": true
+    }
+  ]
+}

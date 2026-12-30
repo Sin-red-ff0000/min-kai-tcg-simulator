@@ -41,3 +41,6 @@ PC・Android・iPhone相当の起動、Ver、横溢れ、演出API、列数設�
 
 ## v51.54
 演出設定を2列化。描画品質は全幅。
+
+## v51.55
+32A-2: five cutins and lightweight finishes. Browser visual verification pending.

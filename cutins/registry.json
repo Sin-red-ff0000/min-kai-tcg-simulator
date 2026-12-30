@@ -30,6 +30,31 @@
       "id": "cutin_turn_end",
       "name": "ターンエンド",
       "path": "turn_end.json"
+    },
+    {
+      "id": "motion_swift",
+      "name": "高速横断",
+      "path": "motion_swift.json"
+    },
+    {
+      "id": "motion_double",
+      "name": "二重斬撃",
+      "path": "motion_double.json"
+    },
+    {
+      "id": "motion_cross",
+      "name": "交差斬撃",
+      "path": "motion_cross.json"
+    },
+    {
+      "id": "motion_clash",
+      "name": "左右衝突",
+      "path": "motion_clash.json"
+    },
+    {
+      "id": "motion_clamp",
+      "name": "上下挟撃",
+      "path": "motion_clamp.json"
     }
   ]
 }
