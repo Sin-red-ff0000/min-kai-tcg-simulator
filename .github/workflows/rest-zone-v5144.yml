@@ -1,0 +1,54 @@
+name: v51.44 zone rest reset
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/rest-zone-v5144.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 70121e44240898fd45a18789be1c39e676b108ae
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          a=' const srcZone=moveSourceZones.get(card);\n moveSourceZones.delete(card);'
+          assert s.count(a)==1
+          s=s.replace(a,a+'\n if(srcZone!=null&&srcZone!==destZone)card.rested=false;')
+          p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode()
+            s=s.replace('51.43','51.44')
+            p.write_bytes(s.encode())
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert'),s=fs.readFileSync('dev07-core.js','utf8');
+          const start=s.indexOf('function prepareCardForDestination('),end=s.indexOf('\nfunction getPile(',start);
+          const ctx={moveSourceZones:new WeakMap(),boardDisplayPrefs:{},onlineRepairOwnMaskedPainCard:()=>{}};vm.createContext(ctx);vm.runInContext(s.slice(start,end),ctx);
+          const zones=['character','pain','room','rulePlus','hand','grave','banish','deck','otherDeck'];
+          for(const a of zones)for(const b of zones){const c={rested:true,faceDown:false,powerMod:1000,counters:[{value:2}]};ctx.moveSourceZones.set(c,a);ctx.prepareCardForDestination(c,b);assert.equal(c.rested,a===b);assert.equal(c.powerMod,1000);assert.equal(c.counters[0].value,2);assert.equal(ctx.moveSourceZones.has(c),false);}
+          const c={rested:true};ctx.prepareCardForDestination(c,'hand');assert.equal(c.rested,true);console.log('82 rest transition checks passed');
+          JS
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js']){
+            const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');
+            if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath));idx.sha=sha;if(p==='dev07-core.js')for(const g of Object.values(idx.groups))for(const item of g)if(item[1]>10886)item[1]++;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;}
+            Object.assign(f,{sha,chars:s.length,lines:lines.length});
+          }
+          fs.writeFileSync(ip,JSON.stringify(inv));
+          fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.44\nゾーン間移動時にレスト解除。同一ゾーン内は維持。共通移動処理の82ケース検査合格。実機・オンライン未検証。次はターンエンド連動。今後本体更新ごとにVer更新。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js .ai-dev
+          git commit -m 'v51.44: clear rest state on zone changes'
+          git push origin HEAD:main
