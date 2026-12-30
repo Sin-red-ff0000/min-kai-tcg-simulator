@@ -1,0 +1,75 @@
+name: v51.50 multi card selection
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5150-layout.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 2f74fa9a8858edaea08be110b8d15aeb2148e930
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          a=s.index('function openBoardSettings(){')
+          helper="""function mkBoardLayoutPrefs(){
+            const defaults={columns:0,gap:0,buttons:'normal',headers:'normal'};
+            try{return {...defaults,...JSON.parse(localStorage.getItem('mk-board-layout-'+(matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?'mobile':'pc'))||'{}')}}catch(e){return defaults}
+          }
+          function mkApplyBoardLayout(){
+            const p=mkBoardLayoutPrefs(),root=document.documentElement;
+            root.style.setProperty('--mk-hand-columns',String([2,3,4,5,6,7,8].includes(Number(p.columns))?Number(p.columns):matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?3:6));
+            root.style.setProperty('--mk-zone-gap',Number(p.gap)===1?'4px':Number(p.gap)===2?'12px':'');
+            root.classList.toggle('mk-board-compact-buttons',p.buttons==='compact');
+            root.classList.toggle('mk-board-reverse-headers',p.headers==='reverse');
+          }
+          if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mkApplyBoardLayout);else mkApplyBoardLayout();
+          window.addEventListener('resize',mkApplyBoardLayout);
+          """
+          s=s[:a]+helper+s[a:]
+          anchor='   <p class="muted board-setting-note">'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,'''   <div class="board-setting-group"><h4>盤面レイアウト（PC・スマホ別）</h4><label>手札の列数<select id="mk-layout-columns"><option value="0">自動</option><option value="2">2列</option><option value="3">3列</option><option value="4">4列</option><option value="5">5列</option><option value="6">6列</option><option value="7">7列</option><option value="8">8列</option></select></label><label>カード間隔<select id="mk-layout-gap"><option value="0">標準</option><option value="1">狭い</option><option value="2">広い</option></select></label><label>ゾーン操作ボタン<select id="mk-layout-buttons"><option value="normal">標準</option><option value="compact">小さめ</option></select></label><label>ゾーン見出しのボタン順<select id="mk-layout-headers"><option value="normal">標準</option><option value="reverse">演出を先に</option></select></label><button class="btn" id="mk-layout-reset">レイアウトを初期化</button></div>
+             <p class="muted board-setting-note">''')
+          anchor=' function syncSettingsUI(){'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,""" const layoutKey='mk-board-layout-'+(matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?'mobile':'pc');
+           const layoutFields=['columns','gap','buttons','headers'];
+           function syncLayout(){const p=mkBoardLayoutPrefs();for(const k of layoutFields)$('#mk-layout-'+k).value=String(p[k]);mkApplyBoardLayout()}
+           for(const k of layoutFields)$('#mk-layout-'+k).onchange=()=>{const p=mkBoardLayoutPrefs();p[k]=$('#mk-layout-'+k).value;try{localStorage.setItem(layoutKey,JSON.stringify(p))}catch(e){}mkApplyBoardLayout()};
+           $('#mk-layout-reset').onclick=()=>{try{localStorage.removeItem(layoutKey)}catch(e){}syncLayout()};syncLayout();
+           function syncSettingsUI(){""")
+          p.write_bytes(s.encode())
+          p=Path('index.html');s=p.read_bytes().decode()
+          import re
+          matches=list(re.finditer(r'grid-template-columns\s*:\s*repeat\((?:3|6),\s*minmax\(0,\s*1fr\)\)',s))
+          for m in matches:
+            print('grid candidate',s[max(0,m.start()-140):m.end()+30])
+          # Only alter the previously added hand wrapping rules.
+          pattern=r'([^{}]*\bhand[^{}]*\{[^{}]*?grid-template-columns\s*:\s*)repeat\((?:3|6),\s*minmax\(0,\s*1fr\)\)'
+          s,n=re.subn(pattern,r'\1repeat(var(--mk-hand-columns, 6), minmax(0,1fr))',s,flags=re.I)
+          assert n>0,'hand grid rule not found'
+          css='<style id="mk-layout-custom">[data-zone] {gap:var(--mk-zone-gap, revert-layer)} .mk-board-compact-buttons [data-zone-head] .btn,.mk-board-compact-buttons [data-zone] > h4 .btn{font-size:11px;padding:3px 5px;min-height:26px}.mk-board-reverse-headers .mk-zone-cutin{order:-1}</style>'
+          assert '</head>' in s;s=s.replace('</head>',css+'</head>',1);p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.49','51.50');p.write_bytes(s.encode())
+
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.50 / 26A\n盤面レイアウト設定。実機未検証。次は31B。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js .ai-dev
+          git commit -m 'v51.50: board layout preferences'
+          git push origin HEAD:main
