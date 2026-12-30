@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="みん会TCG" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>みん会TCG Simulator v51.46</title>
+<title>みん会TCG Simulator v51.48</title>
 <style>
 :root{
   --bg:#0f1115; --panel:#171a21; --panel2:#20242d; --line:#353b47; --text:#f3f5f7;
@@ -22164,7 +22164,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
   <div id="app-background-overlay"></div>
 </div>
 <header class="appbar">
-  <div class="brand">みん会TCG Simulator v51.46 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
+  <div class="brand">みん会TCG Simulator v51.48 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
   <button data-nav="home">ホーム</button>
   <button data-nav="cards">カード登録</button>
   <button data-nav="card-manager">カード管理</button>
@@ -26509,7 +26509,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="fx523-parent-fullscreen">#fx-trial-shell.fx523-fullscreen{z-index:2147483000!important;inset:0!important;padding:0!important;background:#070a11!important}#fx-trial-shell.fx523-fullscreen #fx-trial-box{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}#fx-trial-shell.fx523-fullscreen #fx-trial-bar{display:none!important}#fx-trial-shell.fx523-fullscreen #fx-trial-frame{width:100%!important;height:100dvh!important;max-height:none!important;border:0!important}</style><script id="fx523-parent-fullscreen-script">window.addEventListener('message',function(e){const f=document.getElementById('fx-trial-frame');if(!f||e.source!==f.contentWindow||e.data?.channel!=='fx523-fullscreen')return;document.getElementById('fx-trial-shell')?.classList.toggle('fx523-fullscreen',!!e.data.open)});</script>
 <script src="presentation_effects.js"></script>
 <script src="presentation_engine.js"></script>
-<script src="presentation_online.js?v=51.46"></script>
+<script src="presentation_online.js?v=51.48"></script>
 <script>
 /* Ver51.38: キャラクターウィンド＋スタンプ・カットイン＋カード発光（オンライン対戦） */
 (function(){
@@ -26760,14 +26760,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
        if(parts.length!==2||parts[0]!==String(pi))return;
        var z=parts[1];if(['grave','banish'].includes(z))return;var id=zoneDefault(z,items),item=items.find(function(d){return d.id===id});
        var old=head.querySelector('.mk-zone-cutin'),label=item?item.name:'演出＋';
-       if(old&&old.dataset.cutin===String(item?.id||'')&&old.disabled===!!(item&&!isTurnEnd(item)&&!api.enabled))return;
+       if(old&&old.dataset.cutin===String(item?.id||'')&&!old.disabled)return;
        if(old)old.remove();
        var b=zoneButton(label,function(){
          if(item){fireZoneItem(item,pi);return}
          openZoneConfig(z,items);
        });
-       b.dataset.owner=String(pi);b.dataset.cutin=item?.id||'';b.disabled=!!(item&&!isTurnEnd(item)&&!api.enabled);
-       b.title=item?'カットイン発動':'カットイン登録';
+       b.dataset.owner=String(pi);b.dataset.cutin=item?.id||'';b.disabled=false;
+var timer=0,held=false,x=0,y=0;
+function cancel(){clearTimeout(timer);timer=0}
+function config(e){if(e){e.preventDefault();e.stopPropagation()}cancel();held=true;openZoneConfig(z,items)}
+b.addEventListener('contextmenu',config);
+b.addEventListener('pointerdown',function(e){held=false;if(e.pointerType==='mouse')return;x=e.clientX;y=e.clientY;timer=setTimeout(function(){config()},500)});
+b.addEventListener('pointermove',function(e){if(Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){b.addEventListener(n,cancel)});
+b.addEventListener('click',function(e){if(held){e.preventDefault();e.stopImmediatePropagation();held=false}},true);
+       b.title='タップで発動・長押し／右クリックで設定';
        var list=head.querySelector('[data-zone-view]');if(list)list.after(b);else head.append(b);
      });
    }
