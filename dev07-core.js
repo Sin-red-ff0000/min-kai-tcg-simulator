@@ -10883,6 +10883,7 @@ function prepareCardForDestination(card,destZone){
  if(!card||typeof card!=='object')return card;
  const srcZone=moveSourceZones.get(card);
  moveSourceZones.delete(card);
+ if(srcZone!=null&&srcZone!==destZone)card.rested=false;
  if(srcZone==='pain'&&card.faceDown&&boardDisplayPrefs.painRevealOnMove!==false&&!['pain','deck','otherDeck'].includes(destZone)){
    // 自分のPCにある裏向きカードは、公開用の匿名化データではなく所有者専用情報へ戻してから表向きにする。
    onlineRepairOwnMaskedPainCard(card);
