@@ -14,6 +14,6 @@ jobs:
           curl -fsSL -D headers "$base/cutin_studio_r2.html?check=$GITHUB_RUN_ID" -o studio.html
           cat headers
           grep -o 'Cut-in Studio R[0-9]*' studio.html || true
-          curl -fsSL "$base/cutin_studio_drafts_r5.json?check=$GITHUB_RUN_ID" -o drafts.json
+          curl -fsSL "$base/cutin_studio_drafts_r6.json?check=$GITHUB_RUN_ID" -o drafts.json
           python3 -c 'import json; d=json.load(open("drafts.json")); print([x.get("effect") for x in d["motion_shatter"]["layers"]])'
-          grep -q 'Studio R5' studio.html
+          grep -q 'Studio R6' studio.html
