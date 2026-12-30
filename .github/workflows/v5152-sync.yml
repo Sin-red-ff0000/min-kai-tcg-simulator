@@ -1,0 +1,66 @@
+name: v51.52 multi card selection
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5152-sync.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = cd503a10cab58962394aae28fcbc35aa0cad17d9
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          a='async function onlineAutoSyncNow(){'
+          assert s.count(a)==1
+          s=s.replace(a,"""let mkSyncBusy=false,mkSyncPending=false,mkSyncRetry=0,mkSyncRetryTimer=0,mkSyncEpoch=0;
+          async function onlineAutoSyncNow(){
+            if(mkSyncBusy){mkSyncPending=true;return}
+            if(!onlineDuelActive||!onlineSessionState.joinCode)return;
+            const epoch=mkSyncEpoch,code=onlineSessionState.joinCode;
+            mkSyncBusy=true;
+            try{await onlineAutoSyncInner(epoch)}
+            finally{
+              mkSyncBusy=false;
+              if(mkSyncPending){mkSyncPending=false;onlineScheduleAutoSync()}
+            }
+          }
+          async function onlineAutoSyncInner(epoch){""")
+          a="      if(data){\n        onlineApplyRemoteRoomSnapshot(data,{skipDuelRender:true});"
+          assert s.count(a)==1
+          s=s.replace(a,"      if(epoch!==mkSyncEpoch||code!==onlineSessionState.joinCode||!onlineDuelActive)return;\n      if(data){\n        onlineApplyRemoteRoomSnapshot(data,{skipDuelRender:true});")
+          a="      console.warn('remote public sync failed',err);"
+          assert s.count(a)==1
+          s=s.replace(a,"""      if(epoch!==mkSyncEpoch||code!==onlineSessionState.joinCode)return;
+                console.warn('remote public sync failed',err);
+                if(mkSyncRetry<4&&!mkSyncRetryTimer){const delay=1000*2**mkSyncRetry++;mkSyncRetryTimer=setTimeout(()=>{mkSyncRetryTimer=0;if(epoch===mkSyncEpoch&&code===onlineSessionState.joinCode&&onlineDuelActive)onlineScheduleAutoSync()},delay)}""")
+          a='  onlineLastPublicSnapshot=snap;'
+          assert s.count(a)==1
+          s=s.replace(a,"  mkSyncRetry=0;clearTimeout(mkSyncRetryTimer);mkSyncRetryTimer=0;\n  onlineLastPublicSnapshot=snap;")
+          a='function onlineStopBoardMutationWatch(){'
+          assert s.count(a)==1
+          s=s.replace(a,"function onlineStopBoardMutationWatch(){\n  mkSyncEpoch++;mkSyncPending=false;mkSyncRetry=0;clearTimeout(mkSyncRetryTimer);mkSyncRetryTimer=0;")
+          p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.51','51.52');p.write_bytes(s.encode())
+
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          node --check dev07-board-motion.js
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js','dev07-board-motion.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.52 / 26A\n公開盤面同期の直列化・失敗時再試行・旧セッション応答破棄。実通信未検証。次は31D。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js dev07-board-motion.js .ai-dev
+          git commit -m 'v51.52: serialize public sync and retry failed sends'
+          git push origin HEAD:main
