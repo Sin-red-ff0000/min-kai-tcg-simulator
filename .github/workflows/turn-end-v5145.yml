@@ -1,0 +1,58 @@
+name: v51.45 turn end shortcuts
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/turn-end-v5145.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = c36656192c8eae660b8681e0531db11188a2b8c3
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          a='function prepareCardForDestination(card,destZone){'
+          assert s.count(a)==1
+          s=s.replace(a,"window.MKTurnEndRest=function(pi){if(!board||!onlineDuelActive||currentScreenName!=='online-duel'||onlineOpponentReadOnly(pi))return false;const p=board.players?.[pi];if(!p)return false;let changed=0;for(const z of ['character','pain','room','rulePlus','hand','grave','banish','deck','otherDeck'])for(const pile of p[z]||[])for(const c of pile?.cards||[])if(c?.rested){c.rested=false;changed++}if(changed){setBoardHistoryAction('ターンエンド：レスト解除 '+changed+'枚');renderBoard()}return true};\n"+a)
+          p.write_bytes(s.encode())
+          p=Path('index.html');s=p.read_bytes().decode()
+          def rep(a,b):
+            global s
+            assert s.count(a)==1,a
+            s=s.replace(a,b)
+          rep("var zoneRoot=document.getElementById('online-duel-main'),zoneFrame=0;","var zoneRoot=document.getElementById('online-duel-main'),zoneFrame=0,lastTurnEnd=0;function zoneDefault(z,items){if(Object.prototype.hasOwnProperty.call(zonePrefs,z))return zonePrefs[z];var name=z==='deck'?'バトルフェイズ':z==='otherDeck'?'ターンエンド':'';return items.find(d=>d.name===name)?.id||''}function isTurnEnd(item){return item?.name==='ターンエンド'}function fireZoneItem(item,pi){if(isTurnEnd(item)){if(Date.now()-lastTurnEnd<1200)return;lastTurnEnd=Date.now();if(!window.MKTurnEndRest?.(pi))return}if(window.MKPresentation?.enabled)window.MKPresentation.send(item.id,sendRaw)}")
+          rep("var id=zonePrefs[z],item=items.find","var id=zoneDefault(z,items),item=items.find")
+          rep("if(item){api.send(item.id,sendRaw);return}","if(item){fireZoneItem(item,pi);return}")
+          assert s.count('!!(item&&!api.enabled)')==2
+          s=s.replace('!!(item&&!api.enabled)','!!(item&&!isTurnEnd(item)&&!api.enabled)')
+          rep("sel.value=zonePrefs[z]||'';dlg.append(sel)","sel.value=zoneDefault(z,items);dlg.append(sel)")
+          rep("sel.value=zonePrefs[z]||''};zs.onchange()","sel.value=zoneDefault(z,items)};zs.onchange()")
+          rep("if(sel.value)zonePrefs[z]=sel.value;else delete zonePrefs[z];","zonePrefs[z]=sel.value;")
+          rep("zones.forEach(function(key){var o=document.createElement('option');","zones.filter(key=>!['grave','banish'].includes(key)).forEach(function(key){var o=document.createElement('option');")
+          p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.44','51.45');p.write_bytes(s.encode())
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert'),s=fs.readFileSync('dev07-core.js','utf8'),a=s.indexOf('window.MKTurnEndRest='),b=s.indexOf('\nfunction prepareCardForDestination',a);
+          const own={rested:true,powerMod:500},opp={rested:true},ctx={window:{},board:{players:[{character:[{cards:[own]}]},{character:[{cards:[opp]}]}]},onlineDuelActive:true,currentScreenName:'online-duel',onlineOpponentReadOnly:p=>p!==0,setBoardHistoryAction:()=>{},renderBoard:()=>{}};vm.createContext(ctx);vm.runInContext(s.slice(a,b),ctx);assert.equal(ctx.window.MKTurnEndRest(1),false);assert.equal(ctx.window.MKTurnEndRest(0),true);assert.equal(own.rested,false);assert.equal(own.powerMod,500);assert.equal(opp.rested,true);
+          const html=fs.readFileSync('index.html','utf8');for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc=|type=["'](?:application\/json|module)/i.test(m[1]))new vm.Script(m[2]);}
+          JS
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath));idx.sha=sha;if(p==='dev07-core.js')for(const g of Object.values(idx.groups))for(const item of g)if(item[1]>=10882)item[1]++;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.45\nデッキにバトルフェイズ、その他デッキにターンエンドを初期登録。ゾーン別変更可。ターンエンドで自分のレスト解除、演出OFFでも処理。オンライン実機未検証。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js .ai-dev
+          git commit -m 'v51.45: default battle and turn end shortcuts with rest reset'
+          git push origin HEAD:main
