@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="みん会TCG" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>みん会TCG Simulator v51.44</title>
+<title>みん会TCG Simulator v51.45</title>
 <style>
 :root{
   --bg:#0f1115; --panel:#171a21; --panel2:#20242d; --line:#353b47; --text:#f3f5f7;
@@ -22164,7 +22164,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
   <div id="app-background-overlay"></div>
 </div>
 <header class="appbar">
-  <div class="brand">みん会TCG Simulator v51.44 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
+  <div class="brand">みん会TCG Simulator v51.45 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
   <button data-nav="home">ホーム</button>
   <button data-nav="cards">カード登録</button>
   <button data-nav="card-manager">カード管理</button>
@@ -26509,7 +26509,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="fx523-parent-fullscreen">#fx-trial-shell.fx523-fullscreen{z-index:2147483000!important;inset:0!important;padding:0!important;background:#070a11!important}#fx-trial-shell.fx523-fullscreen #fx-trial-box{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}#fx-trial-shell.fx523-fullscreen #fx-trial-bar{display:none!important}#fx-trial-shell.fx523-fullscreen #fx-trial-frame{width:100%!important;height:100dvh!important;max-height:none!important;border:0!important}</style><script id="fx523-parent-fullscreen-script">window.addEventListener('message',function(e){const f=document.getElementById('fx-trial-frame');if(!f||e.source!==f.contentWindow||e.data?.channel!=='fx523-fullscreen')return;document.getElementById('fx-trial-shell')?.classList.toggle('fx523-fullscreen',!!e.data.open)});</script>
 <script src="presentation_effects.js"></script>
 <script src="presentation_engine.js"></script>
-<script src="presentation_online.js?v=51.44"></script>
+<script src="presentation_online.js?v=51.45"></script>
 <script>
 /* Ver51.38: キャラクターウィンド＋スタンプ・カットイン＋カード発光（オンライン対戦） */
 (function(){
@@ -26746,7 +26746,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    // 11: 自分のゾーンに登録したカットインを直接発動する。
    var zonePrefs={};
    try{var saved=JSON.parse(localStorage.getItem('mk-cutin-zone-shortcuts')||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))zonePrefs=Object.assign(Object.create(null),saved)}catch(e){}
-   var zoneRoot=document.getElementById('online-duel-main'),zoneFrame=0;
+   var zoneRoot=document.getElementById('online-duel-main'),zoneFrame=0,lastTurnEnd=0;function zoneDefault(z,items){if(Object.prototype.hasOwnProperty.call(zonePrefs,z))return zonePrefs[z];var name=z==='deck'?'バトルフェイズ':z==='otherDeck'?'ターンエンド':'';return items.find(d=>d.name===name)?.id||''}function isTurnEnd(item){return item?.name==='ターンエンド'}function fireZoneItem(item,pi){if(isTurnEnd(item)){if(Date.now()-lastTurnEnd<1200)return;lastTurnEnd=Date.now();if(!window.MKTurnEndRest?.(pi))return}if(window.MKPresentation?.enabled)window.MKPresentation.send(item.id,sendRaw)}
    function zoneButton(label,fn){var b=document.createElement('button');b.type='button';b.className='btn small mk-zone-cutin';b.textContent=label;b.style.cssText='min-height:30px;max-width:100%;white-space:normal;touch-action:manipulation';b.addEventListener('pointerdown',function(e){e.stopPropagation()});b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();fn()});return b}
    function paintZoneShortcuts(){
      var api=window.MKPresentation,st=fxState(),pi=Number(st?.playerSlot)-1;
@@ -26758,15 +26758,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      zoneRoot.querySelectorAll('[data-zone-head],[data-zone] > h4').forEach(function(head){
        var key=head.dataset.zoneHead||head.parentElement.dataset.zone||'',parts=key.split('|');
        if(parts.length!==2||parts[0]!==String(pi))return;
-       var z=parts[1];if(['grave','banish'].includes(z))return;var id=zonePrefs[z],item=items.find(function(d){return d.id===id});
+       var z=parts[1];if(['grave','banish'].includes(z))return;var id=zoneDefault(z,items),item=items.find(function(d){return d.id===id});
        var old=head.querySelector('.mk-zone-cutin'),label=item?item.name:'演出＋';
-       if(old&&old.dataset.cutin===String(item?.id||'')&&old.disabled===!!(item&&!api.enabled))return;
+       if(old&&old.dataset.cutin===String(item?.id||'')&&old.disabled===!!(item&&!isTurnEnd(item)&&!api.enabled))return;
        if(old)old.remove();
        var b=zoneButton(label,function(){
-         if(item){api.send(item.id,sendRaw);return}
+         if(item){fireZoneItem(item,pi);return}
          openZoneConfig(z,items);
        });
-       b.dataset.owner=String(pi);b.dataset.cutin=item?.id||'';b.disabled=!!(item&&!api.enabled);
+       b.dataset.owner=String(pi);b.dataset.cutin=item?.id||'';b.disabled=!!(item&&!isTurnEnd(item)&&!api.enabled);
        b.title=item?'カットイン発動':'カットイン登録';
        var list=head.querySelector('[data-zone-view]');if(list)list.after(b);else head.append(b);
      });
@@ -26776,9 +26776,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      var dlg=document.createElement('dialog');dlg.id='mk-zone-cutin-config';dlg.style.cssText='max-width:90vw;width:320px;background:#17243a;color:white;border:1px solid #8295b4;border-radius:12px;padding:16px;z-index:10000';
      dlg.style.boxSizing='border-box';var title=document.createElement('p');title.textContent='ゾーンのカットイン設定';dlg.append(title);
      var sel=document.createElement('select');sel.style.cssText='width:100%;min-height:40px';
-     [{id:'',name:'登録なし'}].concat(items).forEach(function(d){var o=document.createElement('option');o.value=d.id;o.textContent=d.name;sel.append(o)});sel.value=zonePrefs[z]||'';dlg.append(sel);
-     if(zones){var zs=document.createElement('select');zs.style.cssText='width:100%;min-height:40px;margin-bottom:8px';zones.forEach(function(key){var o=document.createElement('option');o.value=key;o.textContent=({home:'ホーム',hand:'手札',grave:'墓地',banish:'消失領域',deck:'デッキ',otherDeck:'その他デッキ',pain:'ペインカウント'})[key]||key;zs.append(o)});dlg.insertBefore(zs,sel);zs.onchange=function(){z=zs.value;sel.value=zonePrefs[z]||''};zs.onchange()}
-     var saveBtn=zoneButton('保存',function(){if(!z)return;if(sel.value)zonePrefs[z]=sel.value;else delete zonePrefs[z];try{localStorage.setItem('mk-cutin-zone-shortcuts',JSON.stringify(zonePrefs))}catch(e){}dlg.close();scheduleZonePaint()});
+     [{id:'',name:'登録なし'}].concat(items).forEach(function(d){var o=document.createElement('option');o.value=d.id;o.textContent=d.name;sel.append(o)});sel.value=zoneDefault(z,items);dlg.append(sel);
+     if(zones){var zs=document.createElement('select');zs.style.cssText='width:100%;min-height:40px;margin-bottom:8px';zones.filter(key=>!['grave','banish'].includes(key)).forEach(function(key){var o=document.createElement('option');o.value=key;o.textContent=({home:'ホーム',hand:'手札',grave:'墓地',banish:'消失領域',deck:'デッキ',otherDeck:'その他デッキ',pain:'ペインカウント'})[key]||key;zs.append(o)});dlg.insertBefore(zs,sel);zs.onchange=function(){z=zs.value;sel.value=zoneDefault(z,items)};zs.onchange()}
+     var saveBtn=zoneButton('保存',function(){if(!z)return;zonePrefs[z]=sel.value;try{localStorage.setItem('mk-cutin-zone-shortcuts',JSON.stringify(zonePrefs))}catch(e){}dlg.close();scheduleZonePaint()});
      var actions=document.createElement('div');actions.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px';var closeBtn=zoneButton('閉じる',function(){dlg.close()});[saveBtn,closeBtn].forEach(function(b){b.classList.remove('mk-zone-cutin');b.style.cssText='position:static;min-width:0;width:100%;min-height:36px;margin:0;transform:none'});actions.append(saveBtn,closeBtn);dlg.append(actions);dlg.addEventListener('close',function(){dlg.remove()});document.body.append(dlg);dlg.showModal();
    }
    function scheduleZonePaint(){if(!zoneFrame)zoneFrame=requestAnimationFrame(function(){zoneFrame=0;paintZoneShortcuts()})}

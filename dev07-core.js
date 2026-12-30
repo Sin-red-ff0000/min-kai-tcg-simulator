@@ -10879,6 +10879,7 @@ function onlineRepairOwnMaskedPainCard(card){
  }
  return card;
 }
+window.MKTurnEndRest=function(pi){if(!board||!onlineDuelActive||currentScreenName!=='online-duel'||onlineOpponentReadOnly(pi))return false;const p=board.players?.[pi];if(!p)return false;let changed=0;for(const z of ['character','pain','room','rulePlus','hand','grave','banish','deck','otherDeck'])for(const pile of p[z]||[])for(const c of pile?.cards||[])if(c?.rested){c.rested=false;changed++}if(changed){setBoardHistoryAction('ターンエンド：レスト解除 '+changed+'枚');renderBoard()}return true};
 function prepareCardForDestination(card,destZone){
  if(!card||typeof card!=='object')return card;
  const srcZone=moveSourceZones.get(card);
