@@ -1,0 +1,69 @@
+name: v51.57 responsive cutin band
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5157-band.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 141455c85ea276f9c91d272e982982dce6d99b23
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.56','51.57')
+            s=re.sub(r'(presentation_(?:effects|engine)\.js)(?:\?v=[0-9.]+)?',r'\1?v=51.57',s)
+            p.write_bytes(s.encode())
+          p=Path('sw.js');s=p.read_text().replace("url.pathname.endsWith('/presentation_online.js')","/\/presentation_(online|effects|engine)\.js$/.test(url.pathname)");p.write_text(s)
+          p=Path('presentation_engine.js');s=p.read_text()
+          s=s.replace("if(l.type==='effect'&&!Object.hasOwn(root.PresentationEffects?.effects||{},l.effect))throw Error('Invalid effect');","")
+          s=s.replace("root.PresentationEffects.effects[l.effect](el,l.color||'#fff');","const draw=root.PresentationEffects?.effects?.[l.effect];if(typeof draw==='function')draw(el,l.color||'#fff');else{console.warn('Unknown presentation effect',l.effect);el.style.background='transparent';}")
+          old="overlay.append(stage);"
+          assert old in s
+          s=s.replace(old,old+"""
+          if(data.type==='cutin'){Object.assign(stage.style,{inset:'auto 0',top:'50%',height:'min(100%, 44cqw)',transform:'translateY(-50%) rotate('+rotation+'deg)',overflow:'hidden'});overlay.style.containerType='size';}
+          """)
+          s=s.replace("0.085em #101018","0.035em #101018").replace("0 2px 0 #101018,0 3px 5px #000,0 0 2px #000","0 1px 2px #000,0 2px 4px #000")
+          s=s.replace("Math.min(16,86/Math.max","Math.min(12,86/Math.max")
+          p.write_text(s)
+          PY
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+          node <<'JS'
+          const {chromium,webkit,devices}=require('playwright'),fs=require('fs'),assert=require('assert');
+          (async()=>{for(const [name,b,opts] of [['desktop',chromium,{viewport:{width:800,height:500}}],['iphone',webkit,devices['iPhone 13']]]){const browser=await b.launch(),page=await browser.newPage(opts);await page.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><div id="host" style="position:relative;width:100%;height:'+(name==='iphone'?700:300)+'px"></div>');for(const path of ['presentation_effects.js','presentation_engine.js'])await page.addScriptTag({path});for(const q of ['high','low'])for(const x of JSON.parse(fs.readFileSync('cutins/registry.json')).items){const d=JSON.parse(fs.readFileSync('cutins/'+x.path));if(!x.id.startsWith('motion_'))continue;const result=await page.evaluate(async({d,q})=>{const e=new PresentationEngine(),h=document.querySelector('#host');e.setQuality(q);const missing=d.layers.filter(l=>l.type==='effect'&&!PresentationEffects.effects[l.effect]);if(missing.length)throw Error('missing effect');const p=e.play(h,d);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const animations=h.getAnimations({subtree:true});for(const a of animations){a.pause();a.currentTime=750;}await new Promise(r=>requestAnimationFrame(r));const t=[...h.querySelectorAll('div')].find(x=>x.textContent===d.name&&x.style.zIndex==='90');const opacity=t?Number(getComputedStyle(t).opacity):0;const stage=h.firstElementChild?.firstElementChild;const ratio=stage?stage.getBoundingClientRect().height/h.getBoundingClientRect().width:99;for(const a of animations)a.play();const status=await p;return {opacity,ratio,status:status.status,clean:h.children.length===0}}, {d,q});console.log(name,q,x.id,result);assert(result.opacity>.9);assert(result.ratio<=.45);assert.equal(result.status,'finished');assert(result.clean);}await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node --check dev07-core.js
+          node --check presentation_effects.js
+          node --check presentation_engine.js
+          node --check sw.js
+          node --check dev07-board-motion.js
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const s=fs.readFileSync('dev07-core.js','utf8'),a=s.indexOf('window.MKTurnEndRest=function(pi)'),b=s.indexOf('\nfunction prepareCardForDestination',a);
+          for(const own of [0,1])for(const local of [false,true]){
+            const players=[0,1].map(()=>({character:[null,{cards:[{rested:true,power:3000},{rested:true,faceDown:true}]}],pain:[{cards:[{rested:true}]}]}));
+            const c={window:{},board:{players:[]},onlineDuelBoard:{players},currentScreenName:'online-duel',onlineDuelActive:!local,onlineSelfTestLocalEditable:()=>local,onlineOpponentReadOnly:p=>p!==own,setBoardHistoryAction:()=>{},renderBoard:()=>{}};
+            vm.createContext(c);vm.runInContext(s.slice(a,b),c);
+            assert.equal(c.window.MKTurnEndRest(1-own),false);assert(c.window.MKTurnEndRest(own));assert(!players[own].character[1].cards[0].rested);assert(!players[own].pain[0].cards[0].rested);assert(players[1-own].character[1].cards[0].rested);assert.equal(players[own].character[1].cards[0].power,3000);assert(players[own].character[1].cards[1].faceDown);
+          }
+          console.log('turn end P1/P2 and local/online passed');
+          const html=fs.readFileSync('index.html','utf8');for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc\s*=|type\s*=\s*["'](?:module|application\/json)/i.test(m[1]))new vm.Script(m[2]);}
+          JS
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js','dev07-board-motion.js','presentation_effects.js','presentation_engine.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.57\nWidth-based clipped cutin stage, thinner text outline, versioned scripts and browser playback gate.\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js dev07-board-motion.js presentation_effects.js presentation_engine.js cutins .ai-dev
+          git commit -m 'v51.57: responsive cutin band'
+          git push origin HEAD:main
