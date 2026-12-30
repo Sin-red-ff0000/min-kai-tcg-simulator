@@ -11,9 +11,12 @@ jobs:
         run: |
           set -eu
           base=https://sin-red-ff0000.github.io/min-kai-tcg-simulator
-          curl -fsSL -D headers "$base/cutin_studio_r2.html?check=$GITHUB_RUN_ID" -o studio.html
+          for attempt in $(seq 1 20); do
+            if curl -fsSL -D headers "$base/cutin_studio_r2.html?check=$GITHUB_RUN_ID-$attempt" -o studio.html && grep -q 'Studio R7' studio.html && curl -fsSL "$base/cutin_studio_drafts_r7.json?check=$GITHUB_RUN_ID-$attempt" -o drafts.json; then break; fi
+            sleep 15
+          done
           cat headers
           grep -o 'Cut-in Studio R[0-9]*' studio.html || true
-          curl -fsSL "$base/cutin_studio_drafts_r6.json?check=$GITHUB_RUN_ID" -o drafts.json
+          curl -fsSL "$base/cutin_studio_drafts_r7.json?check=$GITHUB_RUN_ID" -o drafts.json
           python3 -c 'import json; d=json.load(open("drafts.json")); print([x.get("effect") for x in d["motion_shatter"]["layers"]])'
-          grep -q 'Studio R6' studio.html
+          grep -q 'Studio R7' studio.html
