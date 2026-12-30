@@ -1,0 +1,101 @@
+name: v51.55 five material cutins
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5155-motion.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 2da927268716c5eabc5667303a1397ae17ee260e
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('presentation_effects.js')
+          p.write_text(p.read_text()+"""
+          /* 32A: lightweight procedural finishes, independent of card iframe. */
+          Object.assign(globalThis.PresentationEffects.effects,{
+            metal32:(e,c)=>{e.style.background='repeating-linear-gradient(103deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(0deg,#080910 0%, '+c+' 25%,#ffffffb0 48%,'+c+' 53%,#10121a 100%)';e.style.borderBlock='2px solid '+c;},
+            damascus32:(e,c)=>{e.style.background='repeating-radial-gradient(ellipse at 15% 150%,transparent 0 5px,'+c+'66 6px 7px,transparent 8px 13px)';},
+            prism32:(e,c)=>{e.style.background='linear-gradient(115deg,transparent 20%,#86eaff55 38%,#fff9 48%,#e79aff77 57%,transparent 75%)';},
+            gunmetal32:(e,c)=>{e.style.background='repeating-linear-gradient(135deg,#ffffff15 0 1px,transparent 1px 5px),linear-gradient(90deg,#111521,'+c+',#111521)';e.style.clipPath='polygon(0 0,100% 50%,0 100%)';},
+            rail32:(e,c)=>{e.style.background='linear-gradient(0deg,#101323,'+c+',#ffffff88,'+c+',#101323)';e.style.clipPath='polygon(0 0,100% 0,90% 100%,10% 100%)';e.style.borderBlock='2px solid #ffffffaa';},
+            blade32:(e,c)=>{e.style.background='linear-gradient(0deg,transparent 0%,#10121a 18%,'+c+' 42%,#fff 52%,'+c+' 60%,transparent 100%)';e.style.clipPath='polygon(0 50%,12% 18%,100% 45%,88% 75%)';},
+            gloss32:(e,c)=>{e.style.background='linear-gradient(110deg,transparent 35%,#ffffffbb 49%,transparent 58%)';}
+          });
+          """)
+          p=Path('presentation_engine.js');s=p.read_text();needle=" if(l.type==='image'){el.src=l.src;"
+          assert needle in s
+          s=s.replace(needle," if(l.type==='text'&&l.material==='metal'&&this.quality==='high'){const t=document.createElement('span');t.textContent=el.textContent;el.textContent='';Object.assign(t.style,{color:l.color||'#fff',backgroundImage:'linear-gradient(180deg,#fff 8%,'+(l.color||'#fff')+' 42%,#fff 49%,'+(l.light||'#aaa')+' 82%)',backgroundClip:'text',webkitBackgroundClip:'text',webkitTextFillColor:'transparent',filter:'drop-shadow(0 2px 1px #111)'});if(CSS.supports('-webkit-background-clip','text'))el.append(t);else el.textContent=t.textContent;}\n"+needle)
+          p.write_text(s)
+          def frames(*v):
+            return [dict(offset=o,transform=t,opacity=a) for o,t,a in v]
+          def hold(t='none'):
+            return frames((0,t,0),(.12,t,1),(.82,t,1),(1,t,0))
+          def move(a,b,c):
+            return frames((0,a,0),(.18,b,1),(.78,b,1),(1,c,0))
+          def fx(e,c,h=44,**kw):
+            return dict(type='effect',effect=e,color=c,height=h,**kw)
+          def txt(t,c,y,size,start,end,**kw):
+            return dict(type='text',text=t,color=c,light=c,y=y,height=22,fontSize=size,outline=True,material='metal',startMs=start,endMs=end,keyframes=hold(),**kw)
+          def hit(c,start,end):
+            return fx('shockwave',c,85,width=85,startMs=start,endMs=end,preset='expand_fade',opacity=.8)
+          def sparks(c,start,end):
+            return fx('particles',c,85,width=85,startMs=start,endMs=end,preset='expand_fade',optional=True)
+          def slash(c,start,end,angle,y=50):
+            return fx('blade32',c,23,y=y,startMs=start,endMs=end,keyframes=frames((0,'translateX(-110%) rotate('+str(angle)+'deg)',0),(.18,'translateX(0) rotate('+str(angle)+'deg)',1),(.65,'translateX(0) rotate('+str(angle)+'deg)',.9),(1,'translateX(110%) rotate('+str(angle)+'deg)',0)))
+          def base(c,d):
+            return [dict(type='band',color='#14131e',height=52,keyframes=hold(),opacity=.92),fx('metal32',c,48,keyframes=hold(),opacity=.7),fx('frame',c,50,keyframes=hold(),opacity=.8)]
+          def gloss(c,start,end):
+            return fx('gloss32',c,48,startMs=start,endMs=end,preset='sweep',optional=True,blend='screen')
+          red='#d64a50';gold='#e9bd69';violet='#e1a4f4';blue='#79c9ff';silver='#c9c9ff'
+          specs=[
+          ('swift','高速横断',1300,[fx('streaks',red,80,preset='sweep',optional=True),fx('metal32',red,48,keyframes=move('translateX(120%) skewY(-5deg)','translateX(0) skewY(-5deg)','translateX(-120%) skewY(-5deg)')),fx('frame',red,48,keyframes=move('translateX(120%) skewY(-5deg)','translateX(0) skewY(-5deg)','translateX(-120%) skewY(-5deg)')),fx('afterimage',red,48,preset='swift',optional=True),slash('#ffd0b8',70,310,-8),txt('SWIFT ATTACK','#ffe4d7',36,6,180,1080,font='sans'),txt('高速横断','#fff1df',53,22,180,1130),gloss(red,320,950),sparks(red,130,600)]),
+          ('double','二重斬撃',1550,base(gold,1550)+[fx('damascus32',gold,48,keyframes=hold(),optional=True),slash(gold,30,510,17,42),slash('#fff1c0',210,760,17,58),hit(gold,370,850),sparks(gold,370,950),txt('Ⅱ',gold,50,29,370,1350,opacity=.25),txt('DOUBLE HIT',gold,35,6,390,1370,font='sans'),txt('二重斬撃','#fff0cc',54,22,390,1390),gloss(gold,520,1200)]),
+          ('cross','交差斬撃',1600,base('#74408b',1600)+[slash(violet,0,650,26),slash('#f8d9ff',180,810,-26),fx('prism32',violet,65,startMs=340,endMs=900,preset='pulse_glow',optional=True),hit(violet,340,900),sparks(violet,340,1100),txt('CROSS STRIKE',violet,35,6,350,1420,font='sans'),txt('交差斬撃','#fbeaff',54,22,350,1450),gloss(violet,550,1250)]),
+          ('clash','左右衝突',1700,[dict(type='band',color='#111825',height=62,keyframes=hold()),fx('gunmetal32',blue,80,width=60,x=28,keyframes=frames((0,'translateX(-120%)',0),(.17,'translateX(0)',1),(.28,'translateX(12%)',1),(.8,'translateX(12%)',1),(1,'translateX(-120%)',0))),fx('gunmetal32',red,80,width=60,x=72,keyframes=frames((0,'translateX(120%) rotate(180deg)',0),(.17,'translateX(0) rotate(180deg)',1),(.28,'translateX(12%) rotate(180deg)',1),(.8,'translateX(12%) rotate(180deg)',1),(1,'translateX(120%) rotate(180deg)',0))),hit('#ffffff',280,680),hit(blue,480,1100),sparks(blue,480,1200),fx('lightning','#ffffff',70,width=25,startMs=280,endMs=550,preset='pulse_glow',optional=True),txt('CLASH',blue,35,7,490,1500,font='sans'),txt('左右衝突','#e7f5ff',54,22,490,1540),gloss(blue,600,1300)]),
+          ('clamp','上下挟撃',1650,[dict(type='band',color='#25203e',height=48,keyframes=hold()),fx('rail32',silver,16,y=28,keyframes=move('translateY(-350%)','translateY(0)','translateY(-350%)')),fx('rail32',silver,16,y=72,keyframes=move('translateY(350%) rotate(180deg)','translateY(0) rotate(180deg)','translateY(350%) rotate(180deg)')),fx('circuit',silver,50,keyframes=hold(),optional=True),fx('frame',silver,42,startMs=310,endMs=1500,keyframes=hold()),fx('ornament',silver,42,startMs=310,endMs=1500,keyframes=hold(),optional=True),txt('ACTIVATE',silver,36,6,330,1470,font='sans'),txt('上下挟撃','#f3efff',54,22,330,1490),gloss(silver,480,1250),sparks(silver,310,850)])]
+          reg=Path('cutins/registry.json');r=json.loads(reg.read_text())
+          for slug,name,d,layers in specs:
+            id='motion_'+slug;path=id+'.json';assert not any(x['id']==id for x in r['items'])
+            r['items'].append(dict(id=id,name=name,path=path))
+            Path('cutins',path).write_text(json.dumps(dict(formatVersion=1,id=id,revision=1,type='cutin',name=name,durationMs=d,layers=layers),ensure_ascii=False,indent=2)+'\n')
+          reg.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.54','51.55')
+            if p.name=='sw.js':s=s.replace("'./cutins/registry.json'", "'./cutins/registry.json',"+','.join(repr('./cutins/motion_'+x[0]+'.json') for x in specs))
+            p.write_bytes(s.encode())
+          PY
+          node --check dev07-core.js
+          node --check presentation_effects.js
+          node --check presentation_engine.js
+          node --check sw.js
+          node --check dev07-board-motion.js
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const s=fs.readFileSync('dev07-core.js','utf8'),a=s.indexOf('window.MKTurnEndRest=function(pi)'),b=s.indexOf('\nfunction prepareCardForDestination',a);
+          for(const own of [0,1])for(const local of [false,true]){
+            const players=[0,1].map(()=>({character:[null,{cards:[{rested:true,power:3000},{rested:true,faceDown:true}]}],pain:[{cards:[{rested:true}]}]}));
+            const c={window:{},board:{players:[]},onlineDuelBoard:{players},currentScreenName:'online-duel',onlineDuelActive:!local,onlineSelfTestLocalEditable:()=>local,onlineOpponentReadOnly:p=>p!==own,setBoardHistoryAction:()=>{},renderBoard:()=>{}};
+            vm.createContext(c);vm.runInContext(s.slice(a,b),c);
+            assert.equal(c.window.MKTurnEndRest(1-own),false);assert(c.window.MKTurnEndRest(own));assert(!players[own].character[1].cards[0].rested);assert(!players[own].pain[0].cards[0].rested);assert(players[1-own].character[1].cards[0].rested);assert.equal(players[own].character[1].cards[0].power,3000);assert(players[own].character[1].cards[1].faceDown);
+          }
+          console.log('turn end P1/P2 and local/online passed');
+          const html=fs.readFileSync('index.html','utf8');for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc\s*=|type\s*=\s*["'](?:module|application\/json)/i.test(m[1]))new vm.Script(m[2]);}
+          JS
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js','dev07-board-motion.js','presentation_effects.js','presentation_engine.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.55\n32A-2: five cutins and lightweight finishes. Browser visual verification pending.\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js dev07-board-motion.js presentation_effects.js presentation_engine.js cutins .ai-dev
+          git commit -m 'v51.55: five material cutins'
+          git push origin HEAD:main
