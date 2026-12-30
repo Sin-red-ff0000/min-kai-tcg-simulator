@@ -1,0 +1,62 @@
+name: Hand swap v51.43
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/hand-swap-v5143.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 397a8745b90a4f74fc4b5500d718ba650795b571
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          def rep(a,b):
+            global s
+            assert s.count(a)==1,(a,s.count(a))
+            s=s.replace(a,b)
+          rep('function stackTopByDrag(spi,sz,si,dpi,dz,di){','''function isHandSwap(src,dst){
+           const a=String(src||'').split('|'),b=String(dst||'').split('|');
+           return a.length===3&&b.length===3&&a[0]===b[0]&&a[1]==='hand'&&b[1]==='hand'&&a[2]!==b[2];
+          }
+          function stackTopByDrag(spi,sz,si,dpi,dz,di){
+           if(sz==='hand'&&dz==='hand'&&spi===dpi){
+             if(onlineOpponentReadOnly(spi)||si===di)return false;
+             const hand=board?.players?.[spi]?.hand;
+             if(!hand?.[si]||!hand?.[di])return false;
+             [hand[si],hand[di]]=[hand[di],hand[si]];
+             setBoardHistoryAction('手札：位置入替');renderBoard();return true;
+           }
+           if(dz==='hand')return moveTopByDrag(spi,sz,si,dpi,dz,null),true;''')
+          rep("if(boardDisplayPrefs.swipeStackEnabled!==false){const pile=at.closest('[data-pile]');","const handTarget=at.closest('[data-pile]');if(handTarget&&isHandSwap(src,handTarget.dataset.pile))return handTarget;\n  if(boardDisplayPrefs.swipeStackEnabled!==false){const pile=at.closest('[data-pile]');")
+          rep("if(boardDisplayPrefs.swipeStackEnabled!==false&&onlineZRaw!=='grave'&&onlineZRaw!=='banish'){const src=boardDesktopCardDragSrc||e.dataTransfer?.getData('text/plain');","{const src=boardDesktopCardDragSrc||e.dataTransfer?.getData('text/plain');if(!isHandSwap(src,el.dataset.pile)&&(boardDisplayPrefs.swipeStackEnabled===false||onlineZRaw==='grave'||onlineZRaw==='banish'))return;")
+          rep("if(boardDisplayPrefs.swipeStackEnabled!==false&&onlineZRaw!=='grave'&&onlineZRaw!=='banish'&&src&&src!==el.dataset.pile)","if((isHandSwap(src,el.dataset.pile)||(boardDisplayPrefs.swipeStackEnabled!==false&&onlineZRaw!=='grave'&&onlineZRaw!=='banish'))&&src&&src!==el.dataset.pile)")
+          p.write_bytes(s.encode())
+          for p in [Path('index.html'),Path('dev07-core.js'),Path('sw.js'),Path('manifest.json')]:
+            if not p.exists():continue
+            s=p.read_bytes();n=s.count(b'51.42');print(p,n)
+            if n:p.write_bytes(s.replace(b'51.42',b'51.43'))
+          PY
+          node --check dev07-core.js
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of cp.execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n')){
+            const f=inv.files.find(x=>x.path===p);if(!f)continue;
+            const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),groups={},lines=s.split('\n');
+            if(f.indexPath){for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}const idx=JSON.stringify({path:p,sha,method:'regex candidates; not AST; duplicates retained',groups});fs.writeFileSync(f.indexPath,idx);Object.assign(f,{symbolCount:Object.values(groups).flat().length,indexChars:idx.length});}Object.assign(f,{sha,chars:s.length,lines:lines.length});
+          }fs.writeFileSync(ip,JSON.stringify(inv));
+          JS
+          printf '\n本体更新ごとに表示Verを更新する。v51.43: 手札内の位置交換、スマホ3列折返し。\n' >> .ai-dev/HANDOVER.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js .ai-dev
+          git add -u
+          git commit -m 'v51.43: swap hand cards instead of stacking'
+          git push origin HEAD:main
