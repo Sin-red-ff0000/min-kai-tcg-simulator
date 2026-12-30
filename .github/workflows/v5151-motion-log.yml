@@ -1,0 +1,73 @@
+name: v51.51 multi card selection
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5151-motion-log.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 23c7df566ac3b2eaa809666e4663405f8330a49e
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-board-motion.js');s=p.read_bytes().decode()
+          a='function after(host,context){'
+          assert s.count(a)==1
+          s=s.replace(a,"""function motionPrefs(){try{return {...{move:true,draw:true,attack:true,stats:true,ui:true},...JSON.parse(localStorage.getItem('mk-motion-types')||'{}')}}catch(e){return {move:true,draw:true,attack:true,stats:true,ui:true}}}
+          function after(host,context){""")
+          s=s.replace('let budget=6;','let budget=6;const prefs=motionPrefs();')
+          s=s.replace('for(const [k,v] of next.values)','for(const [k,v] of (prefs.stats?next.values:[]))')
+          s=s.replace('if(old&&old.z!==c.z){','if(old&&old.z!==c.z&&prefs.move){')
+          s=s.replace('else if(old&&old.z===c.z&&','else if(prefs.attack&&old&&old.z===c.z&&')
+          s=s.replace("else if(!prev.cards.has(id)&&c.z==='hand')","else if(prefs.draw&&!prev.cards.has(id)&&c.z==='hand')")
+          s=s.replace('for(const [k,n] of next.counts)','for(const [k,n] of (prefs.draw?next.counts:[]))')
+          s=s.replace('function uiPulse(el,kind){if(!enabled','function uiPulse(el,kind){if(!motionPrefs()[kind===\'up\'||kind===\'down\'?\'stats\':\'ui\']||!enabled')
+          p.write_bytes(s.encode())
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          a='function updateBoardHistoryControls(){'
+          assert s.count(a)==1
+          s=s.replace(a,"""function mkOpenHistoryLog(){
+            const labels=boardHistoryUndoLabels.slice().reverse();
+            openModal('<div class="modal-head"><h3>操作履歴</h3><button class="btn" id="mk-history-close">閉じる</button></div><p class="muted">現在の端末で元に戻せる操作（新しい順）</p><input id="mk-history-search" placeholder="操作を検索"><div id="mk-history-list" style="max-height:55vh;overflow:auto"></div>');
+            const paint=()=>{const q=$('#mk-history-search').value.trim();$('#mk-history-list').innerHTML=labels.map((v,i)=>({v,i})).filter(x=>x.v.includes(q)).map(x=>'<div style="padding:8px;border-bottom:1px solid #8885"><small>'+ (labels.length-x.i) +'</small> '+esc(x.v)+'</div>').join('')||'<p class="muted">該当する操作なし</p>'};
+            $('#mk-history-close').onclick=closeModal;$('#mk-history-search').oninput=paint;paint();
+          }
+          function updateBoardHistoryControls(){""")
+          a="if(last)last.textContent=boardHistoryUndo.length?"
+          assert s.count(a)==1
+          s=s.replace(a,"if(last){last.onclick=mkOpenHistoryLog;last.title='クリックで操作履歴';last.style.cursor='pointer';}if(last)last.textContent=boardHistoryUndo.length?")
+          a='<div class="board-setting-group"><h4>盤面レイアウト（PC・スマホ別）'
+          assert s.count(a)==1
+          s=s.replace(a,'''<div class="board-setting-group"><h4>盤面アニメーション</h4><div id="mk-motion-options"></div><button class="btn" id="mk-history-open">操作履歴を見る</button></div><div class="board-setting-group"><h4>盤面レイアウト（PC・スマホ別）''')
+          a=" const layoutKey='mk-board-layout-'"
+          assert s.count(a)==1
+          s=s.replace(a,""" const motionTypes={move:'カード移動・召喚',draw:'ドロー',attack:'攻撃・使用',stats:'数値変動',ui:'選択・メニュー'};
+           let motion={move:true,draw:true,attack:true,stats:true,ui:true};try{Object.assign(motion,JSON.parse(localStorage.getItem('mk-motion-types')||'{}'))}catch(e){}
+           $('#mk-motion-options').innerHTML=Object.keys(motionTypes).map(k=>'<label class="board-follow-row"><input type="checkbox" data-motion-type="'+k+'" '+(motion[k]?'checked':'')+'>'+motionTypes[k]+'</label>').join('');
+           $('#mk-motion-options').querySelectorAll('input').forEach(el=>el.onchange=()=>{motion[el.dataset.motionType]=el.checked;try{localStorage.setItem('mk-motion-types',JSON.stringify(motion))}catch(e){}});
+           $('#mk-history-open').onclick=mkOpenHistoryLog;
+           const layoutKey='mk-board-layout-'""")
+          p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js','dev07-board-motion.js']):
+            s=p.read_bytes().decode().replace('51.50','51.51');p.write_bytes(s.encode())
+
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          node --check dev07-board-motion.js
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js','dev07-board-motion.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.51 / 26A\n演出種類別設定・操作履歴一覧。実機未検証。次は31C。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js dev07-board-motion.js .ai-dev
+          git commit -m 'v51.51: motion preferences and operation history'
+          git push origin HEAD:main
