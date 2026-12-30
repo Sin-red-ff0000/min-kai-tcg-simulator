@@ -1,0 +1,72 @@
+name: v51.47 multi card selection
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5147-multi.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 88cf808486164af2de04b2901b50ca00a2acf76b
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          start=s.index('function openZoneViewer(pi,z,initialQuery=')
+          end=s.index('\n}',start)+2
+          t=s[start:end]
+          def rep(a,b):
+            global t
+            assert t.count(a)==1,a
+            t=t.replace(a,b)
+          rep("const player=board.players[pi],readOnly=onlineOpponentReadOnly(pi);","const player=board.players[pi],readOnly=onlineOpponentReadOnly(pi),selected=new Set();let multi=false,busy=false;")
+          rep('<div class="board-zone-list" id="zone-view-grid"', '''${readOnly?'':`<div class="actions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn" id="zone-multi-toggle">複数選択</button><button class="btn" id="zone-multi-all" hidden>表示中を全選択</button><button class="btn" id="zone-multi-clear" hidden>選択解除</button><span id="zone-multi-count"></span></div><div id="zone-multi-actions" hidden style="margin-top:8px"><label>移動先<select id="zone-multi-target"><option value="hand">手札</option><option value="character">ホーム（空き枠）</option><option value="grave">墓地</option><option value="banish">消失領域</option><option value="deckTop">デッキ上</option><option value="deckBottom">デッキ下</option></select></label><button class="btn primary" id="zone-multi-move">選択カードを移動</button></div>`}
+   <div class="board-zone-list" id="zone-view-grid"''')
+          rep("const all=$('#zone-return-all');","if(!readOnly){for(const id of ['zone-multi-all','zone-multi-clear','zone-multi-actions'])$('#'+id).hidden=!multi;$('#zone-multi-toggle').textContent=multi?'複数選択終了':'複数選択';$('#zone-multi-count').textContent=multi?selected.size+'枚選択':'';$('#zone-multi-move').disabled=!selected.size||busy;}\n   const all=$('#zone-return-all');")
+          rep('<div class="board-zone-list-card">','<div class="board-zone-list-card" ${multi?`data-zone-multi-card="${esc(x.instanceId)}" style="cursor:pointer;outline:${selected.has(String(x.instanceId))?\'2px solid #80aaff\':\'none\'}"`: \'\'}>')
+          rep('<div class="actions board-zone-list-actions">','<div class="actions board-zone-list-actions" ${multi?\'hidden style="display:none"\':\'\'}>')
+          rep('<h4>${esc(c.name)}</h4>','<h4>${multi?(selected.has(String(x.instanceId))?\'☑ \':\'□ \'):\'\'}${esc(c.name)}</h4>')
+          rep('hydrateBoardMiniListImages(grid);','''if(multi)grid.querySelectorAll('[data-zone-multi-card]').forEach(el=>el.onclick=e=>{if(e.target.closest('details'))return;const id=el.dataset.zoneMultiCard;if(selected.has(id))selected.delete(id);else selected.add(id);renderZoneViewer()});
+   hydrateBoardMiniListImages(grid);''')
+          rep("search.oninput=renderZoneViewer;",'''if(!readOnly){
+   $('#zone-multi-toggle').onclick=()=>{multi=!multi;selected.clear();renderZoneViewer()};
+   $('#zone-multi-all').onclick=()=>{currentItems().shown.forEach(x=>selected.add(String(x.instanceId)));renderZoneViewer()};
+   $('#zone-multi-clear').onclick=()=>{selected.clear();renderZoneViewer()};
+   $('#zone-multi-move').onclick=()=>{
+     if(busy||!multi||!selected.size||onlineOpponentReadOnly(pi))return;
+     const dest=$('#zone-multi-target').value,target=dest.startsWith('deck')?'deck':dest;
+     if(!['hand','character','grave','banish','deck'].includes(target)||target===z)return toast('別のゾーンを選択してください');
+     if(onlineServerDeckMutationBlocked(pi,z)||onlineServerDeckMutationBlocked(pi,target))return;
+     const items=collectZoneViewerItems(pi,z).filter(x=>selected.has(String(x.instanceId)));
+     if(items.length!==selected.size)return toast('カードが変化しました。選択し直してください');
+     if(!board.players[pi][target])return;
+     busy=true;
+     const cards=items.map(x=>removeZoneCardByInstance(pi,z,x.instanceId)).filter(Boolean);
+     if(dest==='deckTop')cards.reverse();
+     for(const c of cards)addAsPile(pi,target,c,{position:dest==='deckBottom'?'bottom':undefined});
+     setBoardHistoryAction(cards.length+'枚：'+ZONE_LABELS[z]+' → '+ZONE_LABELS[target]);
+     closeBoardMoveModalHard();renderBoard();toast(cards.length+'枚を移動しました');
+   };
+ }
+ search.oninput=renderZoneViewer;''')
+          s=s[:start]+t+s[end:];p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.46','51.47');p.write_bytes(s.encode())
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.47 / 26A\nゾーン一覧で複数選択、一括移動。サーバー管理デッキ制限維持。実機未検証。次は26B。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js .ai-dev
+          git commit -m 'v51.47: multi select and bulk zone moves'
+          git push origin HEAD:main
