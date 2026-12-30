@@ -11063,10 +11063,13 @@ function openZoneReturnAll(pi,z,query='',bottomOnly=false){
 }
 function openZoneViewer(pi,z,initialQuery=''){
  const player=board.players[pi],readOnly=onlineOpponentReadOnly(pi),selected=new Set();let multi=false,busy=false;
+ const labels={hand:'手札',character:'ホーム',grave:'墓地',banish:'消失',deckTop:'デッキ上',deckBottom:'デッキ下'},defaults=['hand','character','grave','banish'];
+ let shortcuts=defaults.slice();try{const v=JSON.parse(localStorage.getItem('mk-zone-move-shortcuts'));if(Array.isArray(v))shortcuts=[...new Set(v.filter(k=>Object.hasOwn(labels,k)))];}catch(e){}
+ function shortcutButtons(id){return shortcuts.filter(k=>(k.startsWith('deck')?'deck':k)!==z).map(k=>`<button class="btn small" data-zone-quick="${esc(id)}|${k}">${labels[k]}へ</button>`).join('')}
  openModal(`<div class="modal-head"><h3>${esc(player.name)} / ${ZONE_LABELS[z]} 一覧</h3><span class="pill" id="zone-view-count">0枚</span>${!readOnly&&['grave','banish'].includes(z)?'<button class="btn small" id="zone-return-all">全て戻す</button>':''}<button class="btn" id="zone-view-close">閉じる</button></div>
    <p class="muted">${readOnly?'公開領域を閲覧しています。カードの移動・変更はできません。':'盤面を動かさず中身を確認できます。詳細確認、ショートカット移動、「移動先」から任意ゾーンへの移動が可能です。'}</p>
    <label>カード名検索<input id="zone-card-search" type="search" placeholder="カード名の一部を入力" value="${esc(initialQuery)}" autocomplete="off"></label>
-   ${readOnly?'':`<div class="actions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn" id="zone-multi-toggle">複数選択</button><button class="btn" id="zone-multi-all" hidden>表示中を全選択</button><button class="btn" id="zone-multi-clear" hidden>選択解除</button><span id="zone-multi-count"></span></div><div id="zone-multi-actions" hidden style="margin-top:8px"><label>移動先<select id="zone-multi-target"><option value="hand">手札</option><option value="character">ホーム（空き枠）</option><option value="grave">墓地</option><option value="banish">消失領域</option><option value="deckTop">デッキ上</option><option value="deckBottom">デッキ下</option></select></label><button class="btn primary" id="zone-multi-move">選択カードを移動</button></div>`}
+   ${readOnly?'':`<div class="actions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn" id="zone-shortcut-config">移動ボタン設定</button><button class="btn" id="zone-multi-toggle">複数選択</button><button class="btn" id="zone-multi-all" hidden>表示中を全選択</button><button class="btn" id="zone-multi-clear" hidden>選択解除</button><span id="zone-multi-count"></span></div><div id="zone-multi-actions" hidden style="margin-top:8px"><label>移動先<select id="zone-multi-target"><option value="hand">手札</option><option value="character">ホーム（空き枠）</option><option value="grave">墓地</option><option value="banish">消失領域</option><option value="deckTop">デッキ上</option><option value="deckBottom">デッキ下</option></select></label><button class="btn primary" id="zone-multi-move">選択カードを移動</button></div>`}
    <div class="board-zone-list" id="zone-view-grid" style="margin-top:10px"></div>`);
  const search=$('#zone-card-search'),grid=$('#zone-view-grid'),count=$('#zone-view-count');
  function currentItems(){
@@ -11076,10 +11079,10 @@ function openZoneViewer(pi,z,initialQuery=''){
    return {items,shown};
  }
  function quickMove(instanceId,dest){
-   const q=search.value||'',card=removeZoneCardByInstance(pi,z,instanceId);
+   const q=search.value||'',target=dest.startsWith('deck')?'deck':dest;if(onlineOpponentReadOnly(pi)||onlineServerDeckMutationBlocked(pi,z)||onlineServerDeckMutationBlocked(pi,target))return;const card=removeZoneCardByInstance(pi,z,instanceId);
    if(card){
      if(dest==='character')addAsPile(pi,'character',card);
-     else addAsPile(pi,dest,card);
+     else addAsPile(pi,target,card,{position:dest==='deckBottom'?'bottom':undefined});
    }
    renderBoard();openZoneViewer(pi,z,q);
  }
@@ -11104,10 +11107,7 @@ function openZoneViewer(pi,z,initialQuery=''){
          <div class="actions board-zone-list-actions" ${multi?'hidden style="display:none"':''}>
            <button class="btn small primary" data-zone-detail="${esc(x.instanceId)}">詳細</button>
            ${readOnly?'':`<button class="btn small" data-zone-general-move="${esc(x.instanceId)}">移動先</button>
-           ${z!=='hand'?`<button class="btn small" data-zone-quick="${esc(x.instanceId)}|hand">手札へ</button>`:''}
-           ${z!=='character'?`<button class="btn small" data-zone-quick="${esc(x.instanceId)}|character">ホームへ</button>`:''}
-           ${z!=='grave'?`<button class="btn small" data-zone-quick="${esc(x.instanceId)}|grave">墓地へ</button>`:''}
-           ${z!=='banish'?`<button class="btn small" data-zone-quick="${esc(x.instanceId)}|banish">消失へ</button>`:''}`}
+           ${shortcutButtons(x.instanceId)}`}
          </div>
        </div>
      </div>`;
@@ -11129,7 +11129,17 @@ function openZoneViewer(pi,z,initialQuery=''){
  }
  $('#zone-view-close').onclick=closeModal;
  if(!readOnly){
-   $('#zone-multi-toggle').onclick=()=>{multi=!multi;selected.clear();renderZoneViewer()};
+   $('#zone-shortcut-config').onclick=()=>{
+   const dlg=document.createElement('dialog');dlg.style.cssText='max-width:90vw;width:340px;padding:16px';let order=[...shortcuts,...Object.keys(labels).filter(k=>!shortcuts.includes(k))],enabled=new Set(shortcuts);
+   function paint(){dlg.innerHTML='<h3>移動ボタン設定</h3>'+order.map((k,i)=>'<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><label style="flex:1"><input type="checkbox" data-key="'+k+'" '+(enabled.has(k)?'checked':'')+'> '+labels[k]+'</label><button class="btn small" data-up="'+i+'">↑</button><button class="btn small" data-down="'+i+'">↓</button></div>').join('')+'<div class="actions"><button class="btn" data-reset>初期設定</button><button class="btn primary" data-save>保存</button><button class="btn" data-close>閉じる</button></div>';
+   dlg.querySelectorAll('[data-key]').forEach(el=>el.onchange=()=>el.checked?enabled.add(el.dataset.key):enabled.delete(el.dataset.key));
+   for(const dir of ['up','down'])dlg.querySelectorAll('[data-'+dir+']').forEach(el=>el.onclick=()=>{const i=Number(el.dataset[dir]),j=i+(dir==='up'?-1:1);if(j>=0&&j<order.length){[order[i],order[j]]=[order[j],order[i]];paint()}});
+   dlg.querySelector('[data-reset]').onclick=()=>{order=Object.keys(labels);enabled=new Set(defaults);paint()};
+   dlg.querySelector('[data-save]').onclick=()=>{shortcuts=order.filter(k=>enabled.has(k));try{localStorage.setItem('mk-zone-move-shortcuts',JSON.stringify(shortcuts))}catch(e){}dlg.close();renderZoneViewer()};
+   dlg.querySelector('[data-close]').onclick=()=>dlg.close();}
+   dlg.addEventListener('close',()=>dlg.remove());document.body.append(dlg);paint();dlg.showModal();
+ };
+ $('#zone-multi-toggle').onclick=()=>{multi=!multi;selected.clear();renderZoneViewer()};
    $('#zone-multi-all').onclick=()=>{currentItems().shown.forEach(x=>selected.add(String(x.instanceId)));renderZoneViewer()};
    $('#zone-multi-clear').onclick=()=>{selected.clear();renderZoneViewer()};
    $('#zone-multi-move').onclick=()=>{
@@ -11139,7 +11149,7 @@ function openZoneViewer(pi,z,initialQuery=''){
      if(onlineServerDeckMutationBlocked(pi,z)||onlineServerDeckMutationBlocked(pi,target))return;
      const items=collectZoneViewerItems(pi,z).filter(x=>selected.has(String(x.instanceId)));
      if(items.length!==selected.size)return toast('カードが変化しました。選択し直してください');
-     if(!board.players[pi][target])return;
+     if(!board.players[pi][target])return;if(target==='character'&&board.players[pi][target].filter(x=>!x).length<items.length)return toast('ホームの空き枠が不足しています');
      busy=true;
      const cards=items.map(x=>removeZoneCardByInstance(pi,z,x.instanceId)).filter(Boolean);
      if(dest==='deckTop')cards.reverse();
