@@ -11928,6 +11928,19 @@ function openTokenCreator(baseCard=null,defaultPlayer=0){
  };
 }
 
+function mkBoardLayoutPrefs(){
+  const defaults={columns:0,gap:0,buttons:'normal',headers:'normal'};
+  try{return {...defaults,...JSON.parse(localStorage.getItem('mk-board-layout-'+(matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?'mobile':'pc'))||'{}')}}catch(e){return defaults}
+}
+function mkApplyBoardLayout(){
+  const p=mkBoardLayoutPrefs(),root=document.documentElement;
+  root.style.setProperty('--mk-hand-columns',String([2,3,4,5,6,7,8].includes(Number(p.columns))?Number(p.columns):matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?3:6));
+  root.style.setProperty('--mk-zone-gap',Number(p.gap)===1?'4px':Number(p.gap)===2?'12px':'');
+  root.classList.toggle('mk-board-compact-buttons',p.buttons==='compact');
+  root.classList.toggle('mk-board-reverse-headers',p.headers==='reverse');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mkApplyBoardLayout);else mkApplyBoardLayout();
+window.addEventListener('resize',mkApplyBoardLayout);
 function openBoardSettings(){
  if(!board)return;
  const portrait=boardDisplayPrefs.orientation==='portrait',namePos=currentNamePosition();
@@ -11983,10 +11996,16 @@ function openBoardSettings(){
        <div class="muted" style="margin-top:6px">どちらも普段は小さい操作ボタンだけを表示します。タップ後の展開方法だけを切り替えます。</div>
      </div>
    </div>
+   <div class="board-setting-group"><h4>盤面レイアウト（PC・スマホ別）</h4><label>手札の列数<select id="mk-layout-columns"><option value="0">自動</option><option value="2">2列</option><option value="3">3列</option><option value="4">4列</option><option value="5">5列</option><option value="6">6列</option><option value="7">7列</option><option value="8">8列</option></select></label><label>カード間隔<select id="mk-layout-gap"><option value="0">標準</option><option value="1">狭い</option><option value="2">広い</option></select></label><label>ゾーン操作ボタン<select id="mk-layout-buttons"><option value="normal">標準</option><option value="compact">小さめ</option></select></label><label>ゾーン見出しのボタン順<select id="mk-layout-headers"><option value="normal">標準</option><option value="reverse">演出を先に</option></select></label><button class="btn" id="mk-layout-reset">レイアウトを初期化</button></div>
    <p class="muted board-setting-note">カード形状・カード名位置・個別カード画像の表示・手札追従・ペインカウント移動時の表裏設定・スワイプ重ね設定・スマートフォン盤面ツール表示方式は変更した時点で保存されます。カード名位置は横長と縦長で別々に記憶します。ズーム倍率は保存されず、新しく盤面を開くと100%から始まります。</p>
    <div class="actions"><button class="btn" id="board-display-reset">盤面設定を初期状態に戻す</button></div>
  </div>`);
 
+ const layoutKey='mk-board-layout-'+(matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?'mobile':'pc');
+ const layoutFields=['columns','gap','buttons','headers'];
+ function syncLayout(){const p=mkBoardLayoutPrefs();for(const k of layoutFields)$('#mk-layout-'+k).value=String(p[k]);mkApplyBoardLayout()}
+ for(const k of layoutFields)$('#mk-layout-'+k).onchange=()=>{const p=mkBoardLayoutPrefs();p[k]=$('#mk-layout-'+k).value;try{localStorage.setItem(layoutKey,JSON.stringify(p))}catch(e){}mkApplyBoardLayout()};
+ $('#mk-layout-reset').onclick=()=>{try{localStorage.removeItem(layoutKey)}catch(e){}syncLayout()};syncLayout();
  function syncSettingsUI(){
    const isPortrait=boardDisplayPrefs.orientation==='portrait',pos=currentNamePosition();
    $$('input[name="board-orientation"]').forEach(r=>r.checked=r.value===boardDisplayPrefs.orientation);

@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="みん会TCG" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>みん会TCG Simulator v51.49</title>
+<title>みん会TCG Simulator v51.50</title>
 <style>
 :root{
   --bg:#0f1115; --panel:#171a21; --panel2:#20242d; --line:#353b47; --text:#f3f5f7;
@@ -119,7 +119,7 @@ main{padding:16px;max-width:1500px;margin:auto}.screen{display:none}.screen.acti
 .hand-mode-controls .hand-follow.active{border-color:#7fc98b;box-shadow:inset 0 0 0 1px #7fc98b}
 .hand-scroll-zone{scroll-behavior:auto}
 .hand-layout-controls{display:inline-flex;gap:4px;margin-left:4px}.hand-layout-controls .btn{font-size:10px;padding:3px 7px}.hand-layout-controls .active{border-color:var(--accent)}
-.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-content:start;align-content:start;align-items:start;overflow-x:hidden!important;height:auto!important;max-height:none!important;gap:4px;min-width:0!important;max-width:100%!important;box-sizing:border-box}.dropzone.hand-wrap-six>.pile,#online-duel-main .dropzone.hand-wrap-six>.pile{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box;overflow:hidden!important}.dropzone.hand-wrap-six>.pile .name{min-width:0!important;max-width:100%!important;overflow:hidden!important;overflow-wrap:anywhere;white-space:normal!important}@media(max-width:767px),(pointer:coarse) and (max-width:1024px){.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hand-layout-controls [data-hand-layout$="|wrap"]{font-size:0!important}.hand-layout-controls [data-hand-layout$="|wrap"]::after{content:"3枚折返し";font-size:10px}}.hand-wrap-six.hand-scroll-mode .pile{touch-action:pan-y!important}
+.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{display:grid!important;grid-template-columns:repeat(var(--mk-hand-columns, 6), minmax(0,1fr))!important;justify-content:start;align-content:start;align-items:start;overflow-x:hidden!important;height:auto!important;max-height:none!important;gap:4px;min-width:0!important;max-width:100%!important;box-sizing:border-box}.dropzone.hand-wrap-six>.pile,#online-duel-main .dropzone.hand-wrap-six>.pile{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box;overflow:hidden!important}.dropzone.hand-wrap-six>.pile .name{min-width:0!important;max-width:100%!important;overflow:hidden!important;overflow-wrap:anywhere;white-space:normal!important}@media(max-width:767px),(pointer:coarse) and (max-width:1024px){.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{grid-template-columns:repeat(var(--mk-hand-columns, 6), minmax(0,1fr))!important}.hand-layout-controls [data-hand-layout$="|wrap"]{font-size:0!important}.hand-layout-controls [data-hand-layout$="|wrap"]::after{content:"3枚折返し";font-size:10px}}.hand-wrap-six.hand-scroll-mode .pile{touch-action:pan-y!important}
 @media (pointer:coarse){
   .hand-mode-controls{display:flex}
   .hand-scroll-mode .pile{touch-action:pan-x pan-y}
@@ -22153,7 +22153,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
  #collection-viewer-shell{min-height:0!important}
  #collection-viewer-shell .collection-viewer-top{position:sticky;top:0;z-index:30;background:#07090d;padding:7px 3px 10px}
 }
-</style></head>
+</style><style id="mk-layout-custom">[data-zone] {gap:var(--mk-zone-gap, revert-layer)} .mk-board-compact-buttons [data-zone-head] .btn,.mk-board-compact-buttons [data-zone] > h4 .btn{font-size:11px;padding:3px 5px;min-height:26px}.mk-board-reverse-headers .mk-zone-cutin{order:-1}</style></head>
 <body>
 <div id="offline-mode-banner" class="offline-mode-banner" hidden>
   オフラインモード：カード登録・カード管理・デッキ作成など端末内機能は利用できます。オンライン対戦・公開所・クラウドは通信復帰後に利用してください。
@@ -22164,7 +22164,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
   <div id="app-background-overlay"></div>
 </div>
 <header class="appbar">
-  <div class="brand">みん会TCG Simulator v51.49 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
+  <div class="brand">みん会TCG Simulator v51.50 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
   <button data-nav="home">ホーム</button>
   <button data-nav="cards">カード登録</button>
   <button data-nav="card-manager">カード管理</button>
@@ -26509,7 +26509,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="fx523-parent-fullscreen">#fx-trial-shell.fx523-fullscreen{z-index:2147483000!important;inset:0!important;padding:0!important;background:#070a11!important}#fx-trial-shell.fx523-fullscreen #fx-trial-box{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}#fx-trial-shell.fx523-fullscreen #fx-trial-bar{display:none!important}#fx-trial-shell.fx523-fullscreen #fx-trial-frame{width:100%!important;height:100dvh!important;max-height:none!important;border:0!important}</style><script id="fx523-parent-fullscreen-script">window.addEventListener('message',function(e){const f=document.getElementById('fx-trial-frame');if(!f||e.source!==f.contentWindow||e.data?.channel!=='fx523-fullscreen')return;document.getElementById('fx-trial-shell')?.classList.toggle('fx523-fullscreen',!!e.data.open)});</script>
 <script src="presentation_effects.js"></script>
 <script src="presentation_engine.js"></script>
-<script src="presentation_online.js?v=51.49"></script>
+<script src="presentation_online.js?v=51.50"></script>
 <script>
 /* Ver51.38: キャラクターウィンド＋スタンプ・カットイン＋カード発光（オンライン対戦） */
 (function(){
@@ -27160,4 +27160,4 @@ b.addEventListener('click',function(e){if(held){e.preventDefault();e.stopImmedia
 </script>
 
 <script id="mk-board-motion-13" src="./dev07-board-motion.js"></script>
-<style id="mk-hand-mini-followup">.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-content:start;align-content:start;align-items:start;overflow-x:hidden!important;height:auto!important;max-height:none!important;gap:4px;min-width:0!important;max-width:100%!important;box-sizing:border-box}.dropzone.hand-wrap-six>.pile,#online-duel-main .dropzone.hand-wrap-six>.pile{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box;overflow:hidden!important}.dropzone.hand-wrap-six>.pile .name{min-width:0!important;max-width:100%!important;overflow:hidden!important;overflow-wrap:anywhere;white-space:normal!important}@media(max-width:767px),(pointer:coarse) and (max-width:1024px){.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hand-layout-controls [data-hand-layout$="|wrap"]{font-size:0!important}.hand-layout-controls [data-hand-layout$="|wrap"]::after{content:"3枚折返し";font-size:10px}}.zone-head .mk-zone-cutin{position:static!important;float:none!important;margin:0!important;transform:none!important}</style></body></html>
+<style id="mk-hand-mini-followup">.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{display:grid!important;grid-template-columns:repeat(var(--mk-hand-columns, 6), minmax(0,1fr))!important;justify-content:start;align-content:start;align-items:start;overflow-x:hidden!important;height:auto!important;max-height:none!important;gap:4px;min-width:0!important;max-width:100%!important;box-sizing:border-box}.dropzone.hand-wrap-six>.pile,#online-duel-main .dropzone.hand-wrap-six>.pile{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box;overflow:hidden!important}.dropzone.hand-wrap-six>.pile .name{min-width:0!important;max-width:100%!important;overflow:hidden!important;overflow-wrap:anywhere;white-space:normal!important}@media(max-width:767px),(pointer:coarse) and (max-width:1024px){.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{grid-template-columns:repeat(var(--mk-hand-columns, 6), minmax(0,1fr))!important}.hand-layout-controls [data-hand-layout$="|wrap"]{font-size:0!important}.hand-layout-controls [data-hand-layout$="|wrap"]::after{content:"3枚折返し";font-size:10px}}.zone-head .mk-zone-cutin{position:static!important;float:none!important;margin:0!important;transform:none!important}</style></body></html>
