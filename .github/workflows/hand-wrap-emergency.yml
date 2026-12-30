@@ -1,0 +1,39 @@
+name: Emergency mobile hand wrap
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/hand-wrap-emergency.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 4bae6af43148b40a19b0647fb8f891f64f66afd7
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html');s=p.read_bytes().decode()
+          a='.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{display:grid!important;grid-template-columns:repeat(6,max-content);justify-content:start;align-content:start;align-items:start;overflow-x:auto!important;height:auto!important;max-height:none!important;gap:4px}'
+          b='.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-content:start;align-content:start;align-items:start;overflow-x:hidden!important;height:auto!important;max-height:none!important;gap:4px;min-width:0!important;max-width:100%!important;box-sizing:border-box}.dropzone.hand-wrap-six>.pile,#online-duel-main .dropzone.hand-wrap-six>.pile{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box;overflow:hidden!important}.dropzone.hand-wrap-six>.pile .name{min-width:0!important;max-width:100%!important;overflow:hidden!important;overflow-wrap:anywhere;white-space:normal!important}@media(max-width:767px),(pointer:coarse) and (max-width:1024px){.dropzone.hand-wrap-six,#online-duel-main .dropzone.hand-wrap-six{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hand-layout-controls [data-hand-layout$="|wrap"]{font-size:0!important}.hand-layout-controls [data-hand-layout$="|wrap"]::after{content:"3枚折返し";font-size:10px}}'
+          assert s.count(a)==1
+          s=s.replace(a,b)
+          # Put the same rule at the end to override earlier board-specific width rules.
+          marker='<style id="mk-hand-mini-followup">'
+          assert s.count(marker)==1
+          s=s.replace(marker,marker+b)
+          p.write_bytes(s.encode())
+          PY
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),p='index.html',ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip)),f=inv.files.find(x=>x.path===p),s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),idx=JSON.parse(fs.readFileSync(f.indexPath));
+          idx.sha=sha;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);Object.assign(f,{sha,chars:s.length,lines:s.split('\n').length,indexChars:out.length});fs.writeFileSync(ip,JSON.stringify(inv));
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html .ai-dev
+          git commit -m 'Fix mobile hand wrap to three bounded columns'
+          git push origin HEAD:main
