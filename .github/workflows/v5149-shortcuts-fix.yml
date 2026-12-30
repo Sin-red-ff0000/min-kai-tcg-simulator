@@ -1,0 +1,62 @@
+name: v51.49 multi card selection
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5149-shortcuts-fix.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = 0cb208b01b20e18963a8e84cbbb47f4bf6e18c1d
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dev07-core.js');s=p.read_bytes().decode()
+          a=s.index('function openZoneViewer(pi,z,initialQuery=');b=s.index('\n}',a)+2;t=s[a:b]
+          def rep(x,y):
+            global t
+            assert t.count(x)==1,x
+            t=t.replace(x,y)
+          rep(' openModal(\x60<div class="modal-head">', ''' const labels={hand:'手札',character:'ホーム',grave:'墓地',banish:'消失',deckTop:'デッキ上',deckBottom:'デッキ下'},defaults=['hand','character','grave','banish'];
+           let shortcuts=defaults.slice();try{const v=JSON.parse(localStorage.getItem('mk-zone-move-shortcuts'));if(Array.isArray(v))shortcuts=[...new Set(v.filter(k=>Object.hasOwn(labels,k)))];}catch(e){}
+           function shortcutButtons(id){return shortcuts.filter(k=>(k.startsWith('deck')?'deck':k)!==z).map(k=>\x60<button class="btn small" data-zone-quick="\x24{esc(id)}|\x24{k}">\x24{labels[k]}へ</button>\x60).join('')}
+           openModal(\x60<div class="modal-head">'''.replace('\\x60','\x60').replace('\\x24','$'))
+          rep('<button class="btn" id="zone-multi-toggle">','<button class="btn" id="zone-shortcut-config">移動ボタン設定</button><button class="btn" id="zone-multi-toggle">')
+          x=t.index("           \x24{z!=='hand'?");y=t.index('\x60}',t.index("消失へ</button>",x))+2
+          t=t[:x]+'           \x24{shortcutButtons(x.instanceId)}}'+t[y:]
+          rep("const q=search.value||'',card=removeZoneCardByInstance(pi,z,instanceId);","const q=search.value||'',target=dest.startsWith('deck')?'deck':dest;if(onlineOpponentReadOnly(pi)||onlineServerDeckMutationBlocked(pi,z)||onlineServerDeckMutationBlocked(pi,target))return;const card=removeZoneCardByInstance(pi,z,instanceId);")
+          rep("else addAsPile(pi,dest,card);","else addAsPile(pi,target,card,{position:dest==='deckBottom'?'bottom':undefined});")
+          rep("$('#zone-multi-toggle').onclick=",'''$('#zone-shortcut-config').onclick=()=>{
+             const dlg=document.createElement('dialog');dlg.style.cssText='max-width:90vw;width:340px;padding:16px';let order=[...shortcuts,...Object.keys(labels).filter(k=>!shortcuts.includes(k))],enabled=new Set(shortcuts);
+             function paint(){dlg.innerHTML='<h3>移動ボタン設定</h3>'+order.map((k,i)=>'<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><label style="flex:1"><input type="checkbox" data-key="'+k+'" '+(enabled.has(k)?'checked':'')+'> '+labels[k]+'</label><button class="btn small" data-up="'+i+'">↑</button><button class="btn small" data-down="'+i+'">↓</button></div>').join('')+'<div class="actions"><button class="btn" data-reset>初期設定</button><button class="btn primary" data-save>保存</button><button class="btn" data-close>閉じる</button></div>';
+             dlg.querySelectorAll('[data-key]').forEach(el=>el.onchange=()=>el.checked?enabled.add(el.dataset.key):enabled.delete(el.dataset.key));
+             for(const dir of ['up','down'])dlg.querySelectorAll('[data-'+dir+']').forEach(el=>el.onclick=()=>{const i=Number(el.dataset[dir]),j=i+(dir==='up'?-1:1);if(j>=0&&j<order.length){[order[i],order[j]]=[order[j],order[i]];paint()}});
+             dlg.querySelector('[data-reset]').onclick=()=>{order=Object.keys(labels);enabled=new Set(defaults);paint()};
+             dlg.querySelector('[data-save]').onclick=()=>{shortcuts=order.filter(k=>enabled.has(k));try{localStorage.setItem('mk-zone-move-shortcuts',JSON.stringify(shortcuts))}catch(e){}dlg.close();renderZoneViewer()};
+             dlg.querySelector('[data-close]').onclick=()=>dlg.close();}
+             dlg.addEventListener('close',()=>dlg.remove());document.body.append(dlg);paint();dlg.showModal();
+           };
+           $('#zone-multi-toggle').onclick=''')
+          rep("if(!board.players[pi][target])return;","if(!board.players[pi][target])return;if(target==='character'&&board.players[pi][target].filter(x=>!x).length<items.length)return toast('ホームの空き枠が不足しています');")
+          s=s[:a]+t+s[b:];p.write_bytes(s.encode())
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.48','51.49');p.write_bytes(s.encode())
+
+          PY
+          node --check dev07-core.js
+          node --check sw.js
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.49 / 26A\n移動ショートカットの個人設定・順序変更。実機未検証。次は31。\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js .ai-dev
+          git commit -m 'v51.49: customize move shortcuts'
+          git push origin HEAD:main
