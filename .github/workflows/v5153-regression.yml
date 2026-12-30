@@ -1,0 +1,50 @@
+name: 31D regression gate
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5153-regression.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = a4878393be7db6589f6cbc0a30f0f7b8bd4cd79c
+          node --check dev07-core.js
+          node --check dev07-board-motion.js
+          node --check sw.js
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8765 >/tmp/server.log 2>&1 &
+          node <<'JS'
+          const {chromium,webkit,devices}=require('playwright'),assert=require('assert');
+          (async()=>{for(const [name,engine,opts] of [['desktop',chromium,{viewport:{width:1280,height:800}}],['android',chromium,devices['Pixel 7']],['iphone',webkit,devices['iPhone 13']]]){
+            const browser=await engine.launch(),page=await browser.newPage(opts),errors=[],failed=[];
+            page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().includes('localhost:8765')&&r.status()>=400&&!r.url().endsWith('favicon.ico'))failed.push(r.url())});
+            await page.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'});await page.waitForTimeout(1800);
+            const result=await page.evaluate(()=>({version:document.body.innerText.includes('v51.52'),overflow:document.documentElement.scrollWidth>innerWidth+2,motion:typeof window.MKBoardMotion?.setEnabled==='function',columns:getComputedStyle(document.documentElement).getPropertyValue('--mk-hand-columns').trim()}));
+            console.log(JSON.stringify({name,result,errors,failed}));assert(result.version);assert(!result.overflow);assert(result.motion);assert.equal(result.columns,name==='desktop'?'6':'3');assert.equal(errors.length,0);assert.equal(failed.length,0);
+            await page.evaluate(()=>{localStorage.setItem('mk-board-layout-'+(matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1024px)').matches?'mobile':'pc'),JSON.stringify({columns:4}));window.dispatchEvent(new Event('resize'))});
+            assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--mk-hand-columns').trim()),'4');
+            await page.reload();await page.waitForTimeout(700);assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--mk-hand-columns').trim()),'4');assert.equal(errors.length,0);await browser.close();
+          }})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('.ai-dev/HANDOVER.md')
+          s=p.read_text()
+          s=s.replace('更新: 2026-12-30 / 機能20 RC1','更新: 2026-12-30 / 31D')
+          s=s.replace('次工程: 正式リリース前の機能検証。','次工程: 実対戦・操作検証。')
+          p.write_text(s+'\n## 31D / v51.52\nPC・Android・iPhone相当の起動、Ver、横溢れ、演出API、列数設定保存の検査合格。実対戦・再接続・ドラッグは未検証。正式版保留。本体変更なしのためVer据置。\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .ai-dev/HANDOVER.md
+          git commit -m '31D: record browser regression gate'
+          git push origin HEAD:main
