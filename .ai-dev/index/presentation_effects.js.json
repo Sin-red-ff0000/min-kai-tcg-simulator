@@ -1,1 +1,1 @@
-{"path":"presentation_effects.js","sha":"b38298ccce0ff9dedf97697d4aa162273669cc06","method":"regex candidates; not AST; duplicates retained","groups":{"s":[["slide",27],["svg",41]],"n":[["node",45]],"l":[["line",48]],"r":[["ring",49]]}}
+{"path":"presentation_effects.js","sha":"77562121e37f19681c4dd870bf4f62279d2e91dc","method":"regex candidates; not AST; duplicates retained","groups":{"s":[["slide",27],["svg",41]],"n":[["node",45]],"l":[["line",48]],"r":[["ring",49]]}}

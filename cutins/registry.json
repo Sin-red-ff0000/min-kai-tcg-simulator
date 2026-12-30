@@ -55,6 +55,31 @@
       "id": "motion_clamp",
       "name": "上下挟撃",
       "path": "motion_clamp.json"
+    },
+    {
+      "id": "motion_radiance",
+      "name": "放射状閃光",
+      "path": "motion_radiance.json"
+    },
+    {
+      "id": "motion_focus",
+      "name": "光の収束",
+      "path": "motion_focus.json"
+    },
+    {
+      "id": "motion_shockwave",
+      "name": "衝撃波",
+      "path": "motion_shockwave.json"
+    },
+    {
+      "id": "motion_echo",
+      "name": "多重残像",
+      "path": "motion_echo.json"
+    },
+    {
+      "id": "motion_shatter",
+      "name": "亀裂・破砕",
+      "path": "motion_shatter.json"
     }
   ]
 }

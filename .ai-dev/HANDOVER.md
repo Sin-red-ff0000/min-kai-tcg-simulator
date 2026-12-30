@@ -44,3 +44,6 @@ PC・Android・iPhone相当の起動、Ver、横溢れ、演出API、列数設�
 
 ## v51.55
 32A-2: five cutins and lightweight finishes. Browser visual verification pending.
+
+## v51.56
+32A remake + 32B-2: ten cutins, opaque foreground text. Browser visual verification pending.
