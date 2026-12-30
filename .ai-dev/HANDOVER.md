@@ -47,3 +47,6 @@ PC・Android・iPhone相当の起動、Ver、横溢れ、演出API、列数設�
 
 ## v51.56
 32A remake + 32B-2: ten cutins, opaque foreground text. Browser visual verification pending.
+
+## v51.57
+Width-based clipped cutin stage, thinner text outline, versioned scripts and browser playback gate.
