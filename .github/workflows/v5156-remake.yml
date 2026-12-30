@@ -1,0 +1,99 @@
+name: v51.56 ten readable cutins
+on:
+  push:
+    branches: [dev07-structure]
+    paths: ['.github/workflows/v5156-remake.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          test "$(git rev-parse HEAD)" = b198eafed84db3dcd59f805359e0a6b2933191e9
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, math
+          p=Path('presentation_engine.js');s=p.read_text()
+          a=s.index(" if(l.type==='text'&&l.material==='metal'");b=s.index("\n if(l.type==='image')",a)
+          s=s[:a]+""" if(l.type==='text'&&data.type==='cutin'){const main=l.role!=='echo'&&l.role!=='subtitle';Object.assign(el.style,{fontFamily:'system-ui,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif',fontWeight:'900',color:main?'#fff9ed':(l.color||'#fff'),webkitTextStroke:main?'0.085em #101018':'0.045em #101018',paintOrder:'stroke fill',textShadow:'0 2px 0 #101018,0 3px 5px #000,0 0 2px #000',mixBlendMode:'normal'});if(main){el.style.fontSize='min('+finite(l.fontSize,22,1,30)+'cqh, '+Math.min(16,86/Math.max(1,[...el.textContent].length))+'cqw)';}if(l.role==='echo'){el.style.color='transparent';el.style.webkitTextStroke='0.035em '+(l.color||'#fff');el.style.textShadow='none';}}"""+s[b:]
+          s=s.replace("mixBlendMode:blends.has(l.blend)?l.blend:'normal'","mixBlendMode:l.type==='text'&&data.type==='cutin'?'normal':blends.has(l.blend)?l.blend:'normal'")
+          p.write_text(s)
+          p=Path('presentation_effects.js');p.write_text(p.read_text()+"""
+          Object.assign(globalThis.PresentationEffects.effects,{
+            fan32:(e,c)=>{e.style.background='conic-gradient(from 215deg at 84% 50%,transparent 0deg,'+c+'99 18deg,transparent 21deg,'+c+'55 36deg,transparent 38deg,'+c+'aa 53deg,transparent 57deg,'+c+'44 90deg,transparent 130deg),radial-gradient(ellipse at 84% 50%,#fff9,transparent 38%)';},
+            focus32:(e,c)=>{e.style.background='linear-gradient(0deg,#08141c,'+c+'88,#eaffff,'+c+'88,#08141c)';e.style.clipPath='polygon(0 0,100% 48%,100% 52%,0 100%,0 72%,85% 50%,0 28%)';},
+            ripple32:(e,c)=>{e.style.border='3px solid '+c;e.style.borderRadius='50%';e.style.boxShadow='0 3px 0 #000,inset 0 1px 0 #fff';},
+            crack32:(e,c)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 340 140');s.setAttribute('preserveAspectRatio','none');s.style.width=s.style.height='100%';const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d','M0 68L83 41L116 64L163 36L211 80L254 35L340 42M83 41L70 0M211 80L240 140');p.setAttribute('fill','none');p.setAttribute('stroke',c);p.setAttribute('stroke-width','1.8');s.append(p);e.append(s);},
+            shard32:(e,c)=>{e.style.background='linear-gradient(135deg,#fff9 0%, '+c+' 24%,#192e40 49%,#d9faff 51%,#243b50 100%)';e.style.clipPath='polygon(0 18%,75% 0,100% 65%,35% 100%)';}
+          });
+          """)
+          def k(*v):return [dict(offset=o,transform=t,opacity=a) for o,t,a in v]
+          def hold():return k((0,'none',0),(.08,'none',1),(.92,'none',1),(1,'none',0))
+          def move(a,b,c):return k((0,a,0),(.18,b,1),(.82,b,1),(1,c,0))
+          def fx(e,c,h=50,**kw):return dict(type='effect',effect=e,color=c,height=h,**kw)
+          def title(n,d,start,y=50,**kw):return dict(type='text',text=n,color='#fff9ed',fontSize=23,height=28,y=y,startMs=start,endMs=d-40,role='main',zIndex=90,keyframes=hold(),**kw)
+          def bg(c):return dict(type='band',color=c,height=48,opacity=.88,keyframes=hold())
+          def wave(c,a,b,y=50):return fx('ripple32',c,24,width=75,y=y,startMs=a,endMs=b,preset='expand_fade')
+          reg=Path('cutins/registry.json');r=json.loads(reg.read_text())
+          for item in r['items']:
+            if not item['id'].startswith('motion_'):continue
+            p=Path('cutins',item['path']);v=json.loads(p.read_text());d=v['durationMs'];ls=v['layers']
+            main=next(l for l in ls if l.get('text')==v['name'])
+            ls=[l for l in ls if l['type']!='text']
+            for l in ls:
+              l['opacity']=min(l.get('opacity',1),.68)
+              if l['effect'] if l['type']=='effect' else False:
+                if l['effect'] in ('gloss32','prism32','particles','lightning'):l['optional']=True
+            ls.insert(0,bg('#17121c'))
+            ls.append(title(v['name'],d,min(main.get('startMs',200),d-1000)))
+            v.update(revision=2,layers=ls);p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+          specs=[
+            ('radiance','放射状閃光',1450,[bg('#241a10'),fx('fan32','#e9bd69',68,keyframes=move('scale(.45)','scale(1)','scale(1.2)')),fx('glow','#fff2bc',35,width=24,x=84,startMs=160,endMs=500,preset='pulse_glow'),fx('streaks','#e9bd69',55,optional=True,preset='sweep'),title('放射状閃光',1450,270,50,x=43,width=84)]),
+            ('focus','光の収束',1700,[bg('#09232d'),fx('focus32','#73d9e5',65,width=50,x=25,keyframes=move('translateX(-100%)','translateX(0)','translateX(-100%)')),fx('focus32','#73d9e5',65,width=50,x=75,keyframes=move('translateX(100%) rotate(180deg)','rotate(180deg)','translateX(100%) rotate(180deg)')),fx('ornament','#aaffff',50,startMs=380,endMs=1500,preset='spin_reveal',optional=True),fx('glow','#caffff',30,width=30,startMs=430,endMs=700,preset='pulse_glow'),title('光の収束',1700,520)]),
+            ('shockwave','衝撃波',1500,[bg('#28170e'),wave('#ffc28a',150,1050,66),wave('#a7653c',270,1300,68),fx('glow','#d99155',30,y=65,opacity=.45,preset='pulse_glow',optional=True),title('衝撃波',1500,260,43)]),
+            ('echo','多重残像',1550,[bg('#161027')]+[dict(type='text',text='多重残像',role='echo',color=c,fontSize=24,height=30,startMs=i*65,endMs=520+i*50,optional=i>0,keyframes=move('translateX('+str(x)+'%)','translateX(0)','translateX('+str(-x)+'%)')) for i,(c,x) in enumerate([('#a68aff',-90),('#7ad9ff',90),('#d18aff',-65)])]+[title('多重残像',1550,320)]),
+            ('shatter','亀裂・破砕',1800,[bg('#102332'),fx('crack32','#d9faff',65,startMs=0,endMs=550,keyframes=hold())]+[fx('shard32','#8bb9cf',12+i%3*5,width=9+i%4*3,x=12+i*10,y=30+(i%3)*18,startMs=220+i*12,endMs=1200+i*35,optional=i>=4,keyframes=k((0,'scale(.8)',0),(.15,'scale(1)',1),(1,'translate('+str((i-4)*40)+'%,'+str((-1 if i%2 else 1)*250)+'%) rotate('+str(i*31-120)+'deg)',0))) for i in range(8)]+[title('亀裂・破砕',1800,440)])]
+          for slug,n,d,ls in specs:
+            id='motion_'+slug;path=id+'.json';assert not any(x['id']==id for x in r['items'])
+            r['items'].append(dict(id=id,name=n,path=path))
+            Path('cutins',path).write_text(json.dumps(dict(formatVersion=1,id=id,revision=1,type='cutin',name=n,durationMs=d,layers=ls),ensure_ascii=False,indent=2)+'\n')
+          reg.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+          for p in map(Path,['index.html','dev07-core.js','sw.js']):
+            s=p.read_bytes().decode().replace('51.55','51.56')
+            if p.name=='sw.js':s=s.replace("'./cutins/registry.json'", "'./cutins/registry.json',"+','.join(repr('./cutins/motion_'+x[0]+'.json') for x in specs))
+            p.write_bytes(s.encode())
+          PY
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert');require('./presentation_effects.js');const r=JSON.parse(fs.readFileSync('cutins/registry.json'));assert.equal(r.items.length,16);for(const x of r.items){const d=JSON.parse(fs.readFileSync('cutins/'+x.path));assert.equal(d.id,x.id);for(const l of d.layers){if(l.type==='effect')assert(globalThis.PresentationEffects.effects[l.effect],l.effect);if(l.preset)assert(globalThis.PresentationEffects.frames[l.preset]||['static','pop','slide_right_to_left'].includes(l.preset),l.preset);}if(x.id.startsWith('motion_')){const t=d.layers.find(l=>l.role==='main');assert(t&&t.zIndex===90&&!t.optional);assert(t.endMs-t.startMs>=900);}}
+          JS
+          node --check dev07-core.js
+          node --check presentation_effects.js
+          node --check presentation_engine.js
+          node --check sw.js
+          node --check dev07-board-motion.js
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const s=fs.readFileSync('dev07-core.js','utf8'),a=s.indexOf('window.MKTurnEndRest=function(pi)'),b=s.indexOf('\nfunction prepareCardForDestination',a);
+          for(const own of [0,1])for(const local of [false,true]){
+            const players=[0,1].map(()=>({character:[null,{cards:[{rested:true,power:3000},{rested:true,faceDown:true}]}],pain:[{cards:[{rested:true}]}]}));
+            const c={window:{},board:{players:[]},onlineDuelBoard:{players},currentScreenName:'online-duel',onlineDuelActive:!local,onlineSelfTestLocalEditable:()=>local,onlineOpponentReadOnly:p=>p!==own,setBoardHistoryAction:()=>{},renderBoard:()=>{}};
+            vm.createContext(c);vm.runInContext(s.slice(a,b),c);
+            assert.equal(c.window.MKTurnEndRest(1-own),false);assert(c.window.MKTurnEndRest(own));assert(!players[own].character[1].cards[0].rested);assert(!players[own].pain[0].cards[0].rested);assert(players[1-own].character[1].cards[0].rested);assert.equal(players[own].character[1].cards[0].power,3000);assert(players[own].character[1].cards[1].faceDown);
+          }
+          console.log('turn end P1/P2 and local/online passed');
+          const html=fs.readFileSync('index.html','utf8');for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc\s*=|type\s*=\s*["'](?:module|application\/json)/i.test(m[1]))new vm.Script(m[2]);}
+          JS
+          git diff --check
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),ip='.ai-dev/FILE_INDEX.json',inv=JSON.parse(fs.readFileSync(ip));
+          for(const p of ['index.html','dev07-core.js','sw.js','dev07-board-motion.js','presentation_effects.js','presentation_engine.js']){const f=inv.files.find(x=>x.path===p);if(!f)continue;const s=fs.readFileSync(p,'utf8'),sha=cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),lines=s.split('\n');if(f.indexPath){const idx=JSON.parse(fs.readFileSync(f.indexPath)),groups={};for(let i=0;i<lines.length;i++){if(lines[i].length>100000)continue;for(const m of lines[i].matchAll(/\b(?:function\s*\*?\s*|class\s+)([A-Za-z_$][\w$]*)|\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)){const n=m[1]||m[2];(groups[n[0].toLowerCase()]??=[]).push([n,i+1]);}}idx.sha=sha;idx.groups=groups;const out=JSON.stringify(idx);fs.writeFileSync(f.indexPath,out);f.indexChars=out.length;f.symbolCount=Object.values(groups).flat().length;}Object.assign(f,{sha,chars:s.length,lines:lines.length});}fs.writeFileSync(ip,JSON.stringify(inv));fs.appendFileSync('.ai-dev/HANDOVER.md','\n## v51.56\n32A remake + 32B-2: ten cutins, opaque foreground text. Browser visual verification pending.\n');
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html dev07-core.js sw.js dev07-board-motion.js presentation_effects.js presentation_engine.js cutins .ai-dev
+          git commit -m 'v51.56: ten readable cutins'
+          git push origin HEAD:main
