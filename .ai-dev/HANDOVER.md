@@ -50,3 +50,6 @@ PC・Android・iPhone相当の起動、Ver、横溢れ、演出API、列数設�
 
 ## v51.57
 Width-based clipped cutin stage, thinner text outline, versioned scripts and browser playback gate.
+
+## v51.58
+32R: refined swift band prototype; other cutins unchanged.
