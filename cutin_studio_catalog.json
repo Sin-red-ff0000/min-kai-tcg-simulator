@@ -5970,14 +5970,14 @@
   "motion_quick": {
     "formatVersion": 1,
     "id": "motion_quick",
-    "revision": 2,
+    "revision": 3,
     "type": "cutin",
     "name": "クイックチャンス",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r37Quick",
+        "effect": "r38Quick",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -6642,14 +6642,14 @@
   "motion_extra_turn": {
     "formatVersion": 1,
     "id": "motion_extra_turn",
-    "revision": 2,
+    "revision": 3,
     "type": "cutin",
-    "name": "追加ターン",
+    "name": "エクストラターン",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r37Extra",
+        "effect": "r38Extra",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -6670,7 +6670,7 @@
       {
         "type": "text",
         "role": "main",
-        "text": "追加ターン",
+        "text": "エクストラターン",
         "fontSize": 30,
         "height": 32,
         "y": 46,
