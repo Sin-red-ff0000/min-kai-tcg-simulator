@@ -5970,14 +5970,14 @@
   "motion_quick": {
     "formatVersion": 1,
     "id": "motion_quick",
-    "revision": 1,
+    "revision": 2,
     "type": "cutin",
     "name": "クイックチャンス",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r18_57",
+        "effect": "r37Quick",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -6000,10 +6000,10 @@
         "role": "main",
         "text": "クイックチャンス",
         "fontSize": 30,
-        "height": 38,
-        "y": 51,
+        "height": 32,
+        "y": 46,
         "zIndex": 90,
-        "startMs": 400,
+        "startMs": 680,
         "endMs": 1900,
         "keyframes": [
           {
@@ -6034,9 +6034,9 @@
         "text": "QUICK CHANCE",
         "fontSize": 8,
         "height": 12,
-        "y": 65,
+        "y": 62,
         "zIndex": 91,
-        "startMs": 400,
+        "startMs": 680,
         "endMs": 1900,
         "keyframes": [
           {
@@ -6642,14 +6642,14 @@
   "motion_extra_turn": {
     "formatVersion": 1,
     "id": "motion_extra_turn",
-    "revision": 1,
+    "revision": 2,
     "type": "cutin",
     "name": "追加ターン",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r18_70",
+        "effect": "r37Extra",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -6672,10 +6672,10 @@
         "role": "main",
         "text": "追加ターン",
         "fontSize": 30,
-        "height": 38,
-        "y": 51,
+        "height": 32,
+        "y": 46,
         "zIndex": 90,
-        "startMs": 1040,
+        "startMs": 1120,
         "endMs": 1900,
         "keyframes": [
           {
@@ -6706,9 +6706,9 @@
         "text": "EXTRA TURN",
         "fontSize": 8,
         "height": 12,
-        "y": 65,
+        "y": 62,
         "zIndex": 91,
-        "startMs": 1040,
+        "startMs": 1120,
         "endMs": 1900,
         "keyframes": [
           {
