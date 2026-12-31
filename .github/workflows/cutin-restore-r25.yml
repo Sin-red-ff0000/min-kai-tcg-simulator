@@ -1,0 +1,56 @@
+name: Restore R18 cutins
+on:
+  push:
+    paths:
+      - '.github/workflows/cutin-restore-r25.yml'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import base64, hashlib, zipfile, io, json, pathlib, xml.etree.ElementTree as ET
+          p=pathlib.Path('.ai-dev/r25-transfer.b64')
+          b=base64.b64decode(p.read_text(),validate=True)
+          assert hashlib.sha256(b).hexdigest()=='5bb3a50c1ced60df6fbef52160ac2ecbe79452743968a8feafad1056eb7eadc9'
+          z=zipfile.ZipFile(io.BytesIO(b))
+          m=json.loads(z.read('manifest.json'))
+          ids=[51,52,54,61,62,63,64,65,66,70,71,72,73,74,75,76,77,78,79]
+          assert set(m)==set(map(str,ids))
+          for n,v in m.items():
+              for kind,key,dest in [('original','sha256','assets/cutin-originals'),('playback','playback_sha256','assets/cutin-playback')]:
+                  raw=z.read(f'{kind}/{n}.svg')
+                  assert hashlib.sha256(raw).hexdigest()==v[key]
+                  ET.fromstring(raw)
+                  out=pathlib.Path(dest);out.mkdir(parents=True,exist_ok=True)
+                  (out/f'{n}.svg').write_bytes(raw)
+          pathlib.Path('assets/cutin-originals/manifest-r25.json').write_bytes(z.read('manifest.json'))
+          js=pathlib.Path('cutin_studio_effects.js')
+          s=js.read_text()
+          assert 'approved-originals-r25' not in s
+          js.write_text(s+'\n/* approved-originals-r25 */\n;(()=>{for(const n of '+json.dumps(ids)+'){PresentationEffects.effects["r18_"+n]=(el)=>{const img=document.createElement("img");img.src="assets/cutin-playback/"+n+".svg?v=25";img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none";el.append(img)}}})();\n')
+          c=pathlib.Path('cutin_studio_catalog.json')
+          d=json.loads(c.read_text())
+          found=[]
+          for v in d.values():
+              for l in v['layers']:
+                  if l.get('effect') in ['r18_'+str(n) for n in ids]:
+                      found.append(l['effect'])
+                      v['layers']=[l]
+                      break
+          assert len(found)==19 and len(set(found))==19 and len(d)==91
+          c.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+          h=pathlib.Path('cutin_studio_r2.html')
+          s=h.read_text();assert 'Studio R24' in s
+          h.write_text(s.replace('Studio R24','Studio R25').replace('cutin_studio_effects.js?v=25','cutin_studio_effects.js?v=26').replace('cutin_studio_catalog.json?v=25','cutin_studio_catalog.json?v=26'))
+          p.unlink()
+          PY
+          node --check cutin_studio_effects.js
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/cutin-originals assets/cutin-playback cutin_studio_effects.js cutin_studio_catalog.json cutin_studio_r2.html .ai-dev/r25-transfer.b64
+          git commit -m "R25 restore 19 recovered SVG cutins"
+          git push origin HEAD:main
