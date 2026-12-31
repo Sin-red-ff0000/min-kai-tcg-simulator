@@ -6298,14 +6298,14 @@
   "motion_curse": {
     "formatVersion": 1,
     "id": "motion_curse",
-    "revision": 1,
+    "revision": 2,
     "type": "cutin",
     "name": "祟り",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r18_52",
+        "effect": "r28_curse183",
         "height": 90,
         "width": 100,
         "startMs": 0,
