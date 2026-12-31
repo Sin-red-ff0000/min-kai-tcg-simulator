@@ -184,3 +184,5 @@ for(const [id,fn] of [['r24_transform',transform],['r24_duel',duel]]) Presentati
 ;(()=>{for(const n of [51,52])PresentationEffects.effects["r18_"+n]=el=>{const img=document.createElement("img");img.src="assets/cutin-playback/"+n+".svg?v=27";img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none";el.append(img)}})();
 
 ;(()=>{PresentationEffects.effects.r28_curse183=el=>{const img=document.createElement("img");img.src="assets/cutin-playback/curse-183-r28.svg";img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none";el.append(img)}})();
+
+;(()=>{for(const [id,src] of [["r29_omen","omen-182-r29.svg"],["r29_curse","curse-183-r29.svg"]])PresentationEffects.effects[id]=el=>{const img=document.createElement("img");img.src="assets/cutin-playback/"+src;img.alt="";img.style.cssText="width:100%;height:100%;object-fit:fill;display:block;pointer-events:none";el.append(img)}})();
