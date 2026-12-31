@@ -1,0 +1,54 @@
+{
+  "100.svg": {
+    "sha256": "695f3104c6306e9b7a741cf9221287fa056d480093b7905c8b0c759a0da25e7f",
+    "animations": 89
+  },
+  "80.svg": {
+    "sha256": "dd5caae625fd95af66034d3cf9c8b042dd304629d5a96c4540da44af8ab25c31",
+    "animations": 43
+  },
+  "81.svg": {
+    "sha256": "4c1bc592c637b9a3f5ea9c348511b401aa2bdc72997ac5f43c85798611b5e520",
+    "animations": 31
+  },
+  "83.svg": {
+    "sha256": "bc19e473236b5e3090afa7643fb78952033fe221a9cc55a557b20ba655fb3f8f",
+    "animations": 38
+  },
+  "85.svg": {
+    "sha256": "72d092b03252617d0ace02fce919f2a9bb61761101d10576b2c1ebb1bf11cb91",
+    "animations": 28
+  },
+  "86.svg": {
+    "sha256": "29cc4213b82214967d8689e6d2375762532e429c68dc21fc38a6f670eb260241",
+    "animations": 97
+  },
+  "91.svg": {
+    "sha256": "6b6d0f7b732344509f0bc15665170ed48b2f4f544af658105bf447a9a2762200",
+    "animations": 18
+  },
+  "92.svg": {
+    "sha256": "0e018abebe48142544d55666414ce94487bb75ae2984140fc40ff70c0b5701ae",
+    "animations": 47
+  },
+  "95.svg": {
+    "sha256": "0ebe2077ab6a1721fc8a88abeff0026af5d0a9008e83761eec6c082793150f6b",
+    "animations": 142
+  },
+  "96.svg": {
+    "sha256": "50c62a0163ca789360d6d2a487ae3162bbf73eb72600c1a2fb5a6f64f18ea397",
+    "animations": 87
+  },
+  "97.svg": {
+    "sha256": "437ace379ae2af7d5a42921bbc90444a6afb6e45c28ecf2b13c109d8e0e8b8d2",
+    "animations": 22
+  },
+  "98.svg": {
+    "sha256": "66bc8a665e917aced87ce725d0a8f581f7496bdb2446c8c37d62978e7f6896e9",
+    "animations": 27
+  },
+  "99.svg": {
+    "sha256": "c836b584384f3df7d3e6e47820a772957f266742e6efeed89bd109d130d11698",
+    "animations": 55
+  }
+}
