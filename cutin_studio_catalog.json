@@ -8574,5 +8574,65 @@
         ]
       }
     ]
+  },
+  "motion_transformation": {
+    "formatVersion": 1,
+    "id": "motion_transformation",
+    "revision": 1,
+    "type": "cutin",
+    "name": "変身",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r24_transform",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_duel": {
+    "formatVersion": 1,
+    "id": "motion_duel",
+    "revision": 1,
+    "type": "cutin",
+    "name": "決闘",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r24_duel",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
   }
 }
