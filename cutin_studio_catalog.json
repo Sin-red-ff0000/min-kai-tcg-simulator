@@ -8184,5 +8184,395 @@
         ]
       }
     ]
+  },
+  "motion_arch_enemy": {
+    "formatVersion": 1,
+    "id": "motion_arch_enemy",
+    "revision": 1,
+    "type": "cutin",
+    "name": "世界の大敵",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_80",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_special_victory": {
+    "formatVersion": 1,
+    "id": "motion_special_victory",
+    "revision": 1,
+    "type": "cutin",
+    "name": "特殊勝利",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_81",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_defeat_averted": {
+    "formatVersion": 1,
+    "id": "motion_defeat_averted",
+    "revision": 1,
+    "type": "cutin",
+    "name": "敗北回避",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_83",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_pain_increase": {
+    "formatVersion": 1,
+    "id": "motion_pain_increase",
+    "revision": 1,
+    "type": "cutin",
+    "name": "ペインカウント増加",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_85",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_pain_break": {
+    "formatVersion": 1,
+    "id": "motion_pain_break",
+    "revision": 1,
+    "type": "cutin",
+    "name": "ペインカウント破壊",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_86",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_beyond_view": {
+    "formatVersion": 1,
+    "id": "motion_beyond_view",
+    "revision": 1,
+    "type": "cutin",
+    "name": "涯ての景色",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_91",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_desperate_defense": {
+    "formatVersion": 1,
+    "id": "motion_desperate_defense",
+    "revision": 1,
+    "type": "cutin",
+    "name": "絶望的な戦線維持",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_92",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_original_sin": {
+    "formatVersion": 1,
+    "id": "motion_original_sin",
+    "revision": 1,
+    "type": "cutin",
+    "name": "原罪",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_95",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_north_faces": {
+    "formatVersion": 1,
+    "id": "motion_north_faces",
+    "revision": 1,
+    "type": "cutin",
+    "name": "三大北壁",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_96",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_twilight": {
+    "formatVersion": 1,
+    "id": "motion_twilight",
+    "revision": 1,
+    "type": "cutin",
+    "name": "タソガレサマ",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_97",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_kuon": {
+    "formatVersion": 1,
+    "id": "motion_kuon",
+    "revision": 1,
+    "type": "cutin",
+    "name": "刹那への到達者 クオン",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_98",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_setsuna": {
+    "formatVersion": 1,
+    "id": "motion_setsuna",
+    "revision": 1,
+    "type": "cutin",
+    "name": "久遠への到達者 セツナ",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_99",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_boss_rush": {
+    "formatVersion": 1,
+    "id": "motion_boss_rush",
+    "revision": 1,
+    "type": "cutin",
+    "name": "ボスラッシュ",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r20_100",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      }
+    ]
   }
 }
