@@ -1,0 +1,55 @@
+name: Restore approved cutin originals
+on:
+  push:
+    paths:
+      - '.github/workflows/cutin-transfer.yml'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and install
+        run: |
+          python - <<'PY'
+          import base64, hashlib, zipfile, io, json, pathlib, xml.etree.ElementTree as ET
+          p=pathlib.Path('.ai-dev/cutin-transfer.b64')
+          b=base64.b64decode(p.read_text(),validate=True)
+          assert hashlib.sha256(b).hexdigest()=='ee863102bbbbc4ae3dbdbd94d9566cb8fa30f85a38e66dbf10e337689ec2b1b5'
+          z=zipfile.ZipFile(io.BytesIO(b))
+          ids=[80,81,83,85,86,91,92,95,96,97,98,99,100]
+          m=json.loads(z.read('manifest.json'))
+          assert set(m)=={f'{i}.svg' for i in ids}
+          assert set(z.namelist())==set(m)|{'manifest.json'}
+          out=pathlib.Path('assets/cutin-originals')
+          out.mkdir(parents=True,exist_ok=True)
+          for n,v in m.items():
+              raw=z.read(n)
+              assert hashlib.sha256(raw).hexdigest()==v['sha256']
+              root=ET.fromstring(raw)
+              assert root.tag.endswith('}svg')
+              (out/n).write_bytes(raw)
+              assert hashlib.sha256((out/n).read_bytes()).hexdigest()==v['sha256']
+          (out/'manifest.json').write_bytes(z.read('manifest.json'))
+          js=pathlib.Path('cutin_studio_effects.js')
+          marker='/* approved-originals-r22 */'
+          s=js.read_text()
+          assert marker not in s
+          s+='\n'+marker+'\n;(()=>{for(const n of '+json.dumps(ids)+'){PresentationEffects.effects["r20_"+n]=(el)=>{const img=document.createElement("img");img.src="assets/cutin-originals/"+n+".svg?v=22";img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none";el.append(img)}}})();\n'
+          js.write_text(s)
+          h=pathlib.Path('cutin_studio_r2.html')
+          s=h.read_text()
+          assert 'R21B1' in s
+          h.write_text(s.replace('R21B1','R22').replace('cutin_studio_effects.js?v=22','cutin_studio_effects.js?v=23'))
+          p.unlink()
+          print('Verified all 13 original SHA-256 hashes')
+          PY
+          node --check cutin_studio_effects.js
+      - name: Commit verified originals
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/cutin-originals cutin_studio_effects.js cutin_studio_r2.html .ai-dev/cutin-transfer.b64
+          git commit -m "R22 restore 13 exact approved SVG originals"
+          git push origin HEAD:main
