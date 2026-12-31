@@ -6292,6 +6292,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "凶兆",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 780,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "OMEN",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 780,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6322,6 +6388,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "祟り",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 780,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "CURSE",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 780,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6350,6 +6482,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "唯一無二",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 920,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "ONE AND ONLY",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 920,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6478,6 +6676,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "消失帰還",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 860,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "RETURN FROM VOID",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 860,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6506,6 +6770,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "蘇生",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "RESURRECTION",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6538,6 +6868,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "複製",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1240,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "COPY",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1240,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6566,6 +6962,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "継承",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1140,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "INHERITANCE",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1140,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6598,6 +7060,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "付与",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 840,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "GRANT",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 840,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6626,6 +7154,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "コントロール奪取",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 900,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "CONTROL TAKEOVER",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 900,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6658,6 +7252,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "追加ターン",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1040,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "EXTRA TURN",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1040,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6686,6 +7346,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "試練",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 960,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "TRIAL",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 960,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6718,6 +7444,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "神秘",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 920,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "MYSTERY",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 920,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6746,6 +7538,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "伝承",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 860,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "LEGEND",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 860,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6778,6 +7636,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "冒涜",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "BLASPHEMY",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6806,6 +7730,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "大罪",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "DEADLY SIN",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6838,6 +7828,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "感染",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 920,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "INFECTION",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 920,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6866,6 +7922,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "狂気",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "MADNESS",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1020,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
@@ -6898,6 +8020,72 @@
             "transform": "none"
           }
         ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "指令",
+        "fontSize": 29,
+        "height": 38,
+        "y": 57,
+        "zIndex": 90,
+        "startMs": 1000,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "COMMAND",
+        "fontSize": 8,
+        "height": 12,
+        "y": 69,
+        "zIndex": 91,
+        "startMs": 1000,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
       }
     ]
   },
@@ -6926,6 +8114,72 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "星宮顕現",
+        "fontSize": 30,
+        "height": 38,
+        "y": 51,
+        "zIndex": 90,
+        "startMs": 1060,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "ZODIAC MANIFESTATION",
+        "fontSize": 8,
+        "height": 12,
+        "y": 65,
+        "zIndex": 91,
+        "startMs": 1060,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
