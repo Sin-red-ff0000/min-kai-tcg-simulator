@@ -161,4 +161,4 @@ return [defs,g(g(g(scene,"translate(-170 -75)")+T("scale","0 .02;1 .02;1 1;1 1;0
 })();
 
 /* approved-originals-r22 */
-;(()=>{for(const n of [80, 81, 83, 85, 86, 91, 92, 95, 96, 97, 98, 99, 100]){PresentationEffects.effects["r20_"+n]=(el)=>{const img=document.createElement("img");img.src="assets/cutin-originals/"+n+".svg?v=22";img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none";el.append(img)}}})();
+;(()=>{for(const n of [80, 81, 83, 85, 86, 91, 92, 95, 96, 97, 98, 99, 100]){PresentationEffects.effects["r20_"+n]=(el)=>{const img=document.createElement("img");img.src="assets/cutin-playback/"+n+".svg?v=23";img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none";el.append(img)}}})();
