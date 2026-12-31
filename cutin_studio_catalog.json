@@ -2,7 +2,7 @@
   "cutin_effect_activation": {
     "formatVersion": 1,
     "id": "cutin_effect_activation",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "効果発動",
     "durationMs": 1800,
@@ -150,7 +150,7 @@
         "role": "main",
         "text": "効果発動",
         "fontSize": 30,
-        "height": 40,
+        "height": 32,
         "zIndex": 90,
         "startMs": 680,
         "endMs": 1750,
@@ -175,14 +175,48 @@
             "transform": "none",
             "opacity": 0
           }
-        ]
+        ],
+        "y": 46
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "EFFECT ACTIVATION",
+        "fontSize": 9,
+        "height": 12,
+        "zIndex": 91,
+        "startMs": 680,
+        "endMs": 1750,
+        "keyframes": [
+          {
+            "offset": 0,
+            "transform": "none",
+            "opacity": 0
+          },
+          {
+            "offset": 0.08,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 0.88,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "transform": "none",
+            "opacity": 0
+          }
+        ],
+        "y": 62
       }
     ]
   },
   "cutin_attack": {
     "formatVersion": 1,
     "id": "cutin_attack",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "攻撃",
     "durationMs": 1800,
@@ -337,7 +371,7 @@
         "role": "main",
         "text": "攻撃",
         "fontSize": 30,
-        "height": 40,
+        "height": 32,
         "zIndex": 90,
         "startMs": 520,
         "endMs": 1750,
@@ -362,14 +396,48 @@
             "transform": "none",
             "opacity": 0
           }
-        ]
+        ],
+        "y": 46
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "ATTACK",
+        "fontSize": 9,
+        "height": 12,
+        "zIndex": 91,
+        "startMs": 520,
+        "endMs": 1750,
+        "keyframes": [
+          {
+            "offset": 0,
+            "transform": "none",
+            "opacity": 0
+          },
+          {
+            "offset": 0.08,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 0.88,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "transform": "none",
+            "opacity": 0
+          }
+        ],
+        "y": 62
       }
     ]
   },
   "cutin_pain_counter": {
     "formatVersion": 1,
     "id": "cutin_pain_counter",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "ペインカウンター発動",
     "durationMs": 2000,
@@ -399,7 +467,7 @@
         "role": "main",
         "text": "ペインカウンター発動",
         "fontSize": 24,
-        "height": 40,
+        "height": 32,
         "zIndex": 90,
         "startMs": 960,
         "endMs": 1760,
@@ -424,14 +492,48 @@
             "opacity": 0,
             "transform": "scale(1)"
           }
-        ]
+        ],
+        "y": 46
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "PAIN COUNTER",
+        "fontSize": 9,
+        "height": 12,
+        "zIndex": 91,
+        "startMs": 960,
+        "endMs": 1760,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ],
+        "y": 62
       }
     ]
   },
   "cutin_favorite_arrival": {
     "formatVersion": 1,
     "id": "cutin_favorite_arrival",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "最推し降臨",
     "durationMs": 2000,
@@ -461,7 +563,7 @@
         "role": "main",
         "text": "最推し降臨",
         "fontSize": 30,
-        "height": 40,
+        "height": 32,
         "zIndex": 90,
         "startMs": 900,
         "endMs": 1900,
@@ -486,14 +588,48 @@
             "opacity": 0,
             "transform": "scale(1)"
           }
-        ]
+        ],
+        "y": 46
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "FAVORITE ARRIVAL",
+        "fontSize": 9,
+        "height": 12,
+        "zIndex": 91,
+        "startMs": 900,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ],
+        "y": 62
       }
     ]
   },
   "cutin_battle_phase": {
     "formatVersion": 1,
     "id": "cutin_battle_phase",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "バトルフェイズ",
     "durationMs": 1800,
@@ -618,7 +754,7 @@
         "role": "main",
         "text": "バトルフェイズ",
         "fontSize": 24,
-        "height": 40,
+        "height": 32,
         "zIndex": 90,
         "startMs": 520,
         "endMs": 1750,
@@ -643,14 +779,48 @@
             "transform": "none",
             "opacity": 0
           }
-        ]
+        ],
+        "y": 46
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "BATTLE PHASE",
+        "fontSize": 9,
+        "height": 12,
+        "zIndex": 91,
+        "startMs": 520,
+        "endMs": 1750,
+        "keyframes": [
+          {
+            "offset": 0,
+            "transform": "none",
+            "opacity": 0
+          },
+          {
+            "offset": 0.08,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 0.88,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "transform": "none",
+            "opacity": 0
+          }
+        ],
+        "y": 62
       }
     ]
   },
   "cutin_turn_end": {
     "formatVersion": 1,
     "id": "cutin_turn_end",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "ターンエンド",
     "durationMs": 2000,
@@ -750,7 +920,7 @@
         "role": "main",
         "text": "ターンエンド",
         "fontSize": 30,
-        "height": 40,
+        "height": 32,
         "zIndex": 90,
         "startMs": 750,
         "endMs": 1900,
@@ -775,7 +945,41 @@
             "transform": "none",
             "opacity": 0
           }
-        ]
+        ],
+        "y": 46
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "TURN END",
+        "fontSize": 9,
+        "height": 12,
+        "zIndex": 91,
+        "startMs": 750,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "transform": "none",
+            "opacity": 0
+          },
+          {
+            "offset": 0.08,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 0.9,
+            "transform": "none",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "transform": "none",
+            "opacity": 0
+          }
+        ],
+        "y": 62
       }
     ]
   },
