@@ -1,0 +1,45 @@
+name: Strip preview board from restored cutins
+on:
+  push:
+    paths:
+      - '.github/workflows/cutin-strip-board.yml'
+permissions:
+  contents: write
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import pathlib,re,hashlib,xml.etree.ElementTree as ET
+          src=pathlib.Path('assets/cutin-originals')
+          dst=pathlib.Path('assets/cutin-playback')
+          dst.mkdir(exist_ok=True)
+          for p in sorted(src.glob('*.svg')):
+              raw=p.read_bytes()
+              s=raw.decode()
+              s,n=re.subn(r'<rect width="340" height="150" rx="6" fill="#141820"/>','',s)
+              s,m=re.subn(r'<rect x="(?:37|92|147|202|257)" y="(?:4|119)" width="42" height="27" rx="3" fill="#252b36" stroke="#353e4b"/>','',s)
+              assert (n,m)==(1,10),p
+              a,b=ET.fromstring(raw),ET.fromstring(s)
+              assert len(a)-len(b)==11
+              assert [ET.tostring(x) for x in a.iter() if x.tag.split('}')[-1].startswith('animate')]==[ET.tostring(x) for x in b.iter() if x.tag.split('}')[-1].startswith('animate')]
+              (dst/p.name).write_text(s,encoding='utf-8')
+              assert p.read_bytes()==raw
+          assert len(list(dst.glob('*.svg')))==13
+          p=pathlib.Path('cutin_studio_effects.js')
+          s=p.read_text()
+          assert 'assets/cutin-originals/' in s
+          p.write_text(s.replace('assets/cutin-originals/','assets/cutin-playback/').replace('.svg?v=22','.svg?v=23'))
+          p=pathlib.Path('cutin_studio_r2.html')
+          s=p.read_text()
+          assert 'R22' in s
+          p.write_text(s.replace('R22 /','R23 /').replace('cutin_studio_effects.js?v=23','cutin_studio_effects.js?v=24'))
+          PY
+          node --check cutin_studio_effects.js
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/cutin-playback cutin_studio_effects.js cutin_studio_r2.html
+          git commit -m "R23 remove only mock board from 13 restored cutins"
+          git push origin HEAD:main
