@@ -494,14 +494,14 @@
   "cutin_pain_counter": {
     "formatVersion": 1,
     "id": "cutin_pain_counter",
-    "revision": 4,
+    "revision": 5,
     "type": "cutin",
     "name": "ペインカウンター発動",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r15Rise",
+        "effect": "r36Pain",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -590,14 +590,14 @@
   "cutin_favorite_arrival": {
     "formatVersion": 1,
     "id": "cutin_favorite_arrival",
-    "revision": 4,
+    "revision": 5,
     "type": "cutin",
     "name": "最推し降臨",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r14Release",
+        "effect": "r36Favorite",
         "height": 90,
         "width": 100,
         "startMs": 0,
