@@ -6268,15 +6268,15 @@
   "motion_omen": {
     "formatVersion": 1,
     "id": "motion_omen",
-    "revision": 1,
+    "revision": 3,
     "type": "cutin",
     "name": "凶兆",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r18_51",
-        "height": 90,
+        "effect": "r29_omen",
+        "height": 75,
         "width": 100,
         "startMs": 0,
         "endMs": 2000,
@@ -6298,15 +6298,15 @@
   "motion_curse": {
     "formatVersion": 1,
     "id": "motion_curse",
-    "revision": 2,
+    "revision": 3,
     "type": "cutin",
     "name": "祟り",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r28_curse183",
-        "height": 90,
+        "effect": "r29_curse",
+        "height": 75,
         "width": 100,
         "startMs": 0,
         "endMs": 2000,
