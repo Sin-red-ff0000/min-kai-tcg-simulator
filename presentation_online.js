@@ -3,7 +3,7 @@ const engine=new (g.StudioPresentationEngine||g.PresentationEngine)(), catalog=n
 let enabled=true;try{enabled=localStorage.getItem('mk-cutin-enabled')!=='0'}catch(_){}
 const root=()=>document.querySelector('#online-duel-main');
 const board=slot=>root()?.querySelector('[data-player-background="'+(slot-1)+'"]');
-const visible=()=>!!root()?.offsetParent;
+const visible=()=>{const el=root();if(!el||!el.getClientRects().length)return false;const c=getComputedStyle(el);return c.visibility!=='hidden'&&c.visibility!=='collapse';};
 const room=()=>String(g.__mkFxGetState?.()?.joinCode||'').trim().toUpperCase();
 const slot=()=>Number(g.__mkFxGetState?.()?.playerSlot||0);
 const base=new URL('./',document.baseURI);
