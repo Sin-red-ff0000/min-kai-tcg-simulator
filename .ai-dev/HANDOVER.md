@@ -75,3 +75,7 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 ### VAR-05 R58
 - Runs 53110496075 and 53110846449 passed 1095 render cases, 11 UI cases and 12 responsive cases. VAR-05 complete within Chromium scope; iOS physical device pending VAR-09.
 - VAR-06 persistence/export/import audit added; pending CI.
+
+### VAR-06/07
+- VAR-06 run 53111127344 passed all 1124 cases, no page errors.
+- R59 inline same-origin SVG effect images for clock control; four clock path tests added, CI pending. Main unchanged.
