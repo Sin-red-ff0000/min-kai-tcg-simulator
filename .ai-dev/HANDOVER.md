@@ -83,3 +83,7 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 ### VAR-07/08
 - R59 run 53111920841 passed four clock paths and prior 1124 cases, zero page errors. Fixed SVG visual comparison pending VAR-09.
 - VAR-08 audit added for 85 roundtrips and 10 invalid packets; actual multiplayer transport pending VAR-10.
+
+### VAR-08/09
+- Run 53112124068 passed 85 roundtrips and 10 invalid packets, max tested 363 bytes, zero page errors. Live transport deferred to VAR-10.
+- VAR-09 all 85 default playback and cleanup audit added, pending CI. Visual quality, real iOS and sustained load still unverified.
