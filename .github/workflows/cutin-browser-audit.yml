@@ -4,6 +4,10 @@ on:
     paths:
       - 'cutin_studio*'
       - 'cutin_sync.js'
+      - 'cutin_board_editor.js'
+      - 'presentation_online.js'
+      - 'index.html'
+      - 'sw.js'
       - '.github/workflows/cutin-browser-audit.yml'
   workflow_dispatch:
 jobs:
