@@ -13086,7 +13086,8 @@ function onlineSuspendDuelForNormalNavigation(){
   onlineDuelActive=false;
 }
 
-let onlineDuelZoom=1;
+function onlineDefaultDuelZoom(){const ua=navigator.userAgent||'';return /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua)|| (navigator.userAgentData?.mobile===true) ? .6 : 1;}
+let onlineDuelZoom=onlineDefaultDuelZoom();
 const onlineToolWindowState={1:{open:false,section:'menu'},2:{open:false,section:'menu'}};
 
 function onlineApplyDuelZoom(){
@@ -13842,6 +13843,7 @@ function onlineEnterDuelBoard(){
   if(!onlineDuelActive){
     onlineOfflineBoardState=board;
     onlineDuelActive=true;
+    onlineDuelZoom=onlineDefaultDuelZoom();
   }
   onlinePrepareDuelBoard(room);
   board=onlineDuelBoard;
@@ -15010,6 +15012,7 @@ function onlineSelfTestStartCore(){
   if(!onlineDuelActive){
     onlineOfflineBoardState=board;
     onlineDuelActive=true;
+    onlineDuelZoom=onlineDefaultDuelZoom();
   }
   onlineDuelRoomCode=String(room.code||onlineSessionState.joinCode||'');
   onlineDuelBoard=null;
