@@ -66,5 +66,57 @@
     "browserRun": 52622633813,
     "releaseCandidate": "v51.42-rc1",
     "releaseStatus": "candidate"
+  },
+  "cutinRemake": {
+    "version": "51.62",
+    "status": "automated-acceptance-passed",
+    "steps": [
+      {
+        "id": "VAR-01",
+        "status": "done"
+      },
+      {
+        "id": "VAR-02",
+        "status": "done"
+      },
+      {
+        "id": "VAR-03",
+        "status": "done"
+      },
+      {
+        "id": "VAR-04",
+        "status": "done"
+      },
+      {
+        "id": "VAR-05",
+        "status": "done"
+      },
+      {
+        "id": "VAR-06",
+        "status": "done"
+      },
+      {
+        "id": "VAR-07",
+        "status": "done"
+      },
+      {
+        "id": "VAR-08",
+        "status": "done"
+      },
+      {
+        "id": "VAR-09",
+        "status": "done"
+      },
+      {
+        "id": "VAR-10",
+        "status": "done"
+      }
+    ],
+    "checks": 1324,
+    "workflowRun": 53116061462,
+    "manualPending": [
+      "real two-client server transport",
+      "physical iOS visual performance"
+    ]
   }
 }
