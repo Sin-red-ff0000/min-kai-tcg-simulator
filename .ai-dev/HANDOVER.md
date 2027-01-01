@@ -87,3 +87,6 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 ### VAR-08/09
 - Run 53112124068 passed 85 roundtrips and 10 invalid packets, max tested 363 bytes, zero page errors. Live transport deferred to VAR-10.
 - VAR-09 all 85 default playback and cleanup audit added, pending CI. Visual quality, real iOS and sustained load still unverified.
+
+### VAR-10 / v51.59
+- VAR-09 run 53112481184 passed 1308 cases. Main catalog switched to 85 studio cutins, clock runtime and signal codec connected, service worker updated. Existing studio per-ID saved settings read on send. Main browser regression, in-board editor/preset UI, live transport and visual checks pending.
