@@ -79,3 +79,7 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 ### VAR-06/07
 - VAR-06 run 53111127344 passed all 1124 cases, no page errors.
 - R59 inline same-origin SVG effect images for clock control; four clock path tests added, CI pending. Main unchanged.
+
+### VAR-07/08
+- R59 run 53111920841 passed four clock paths and prior 1124 cases, zero page errors. Fixed SVG visual comparison pending VAR-09.
+- VAR-08 audit added for 85 roundtrips and 10 invalid packets; actual multiplayer transport pending VAR-10.
