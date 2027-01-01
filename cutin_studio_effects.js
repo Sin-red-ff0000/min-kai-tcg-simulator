@@ -341,7 +341,7 @@ async function svgAsset(path,x){
  if(!cache.has(path))cache.set(path,fetch('assets/cutin-playback/'+path+'?v=46').then(r=>{if(!r.ok)throw Error('SVG読込失敗: '+path);return r.text()}).catch(e=>{cache.delete(path);throw e}));
  const doc=new DOMParser().parseFromString(await cache.get(path),'image/svg+xml');if(doc.querySelector('parsererror'))throw Error('SVG解析失敗: '+path);
  const nodes=[...doc.querySelectorAll('text')],ja=nodes.filter(n=>/[ぁ-んァ-ヶ一-龯]/.test(n.textContent)),en=nodes.filter(n=>/[A-Za-z]{2,}/.test(n.textContent)&&!/^([IVX]+|WARNING|EMERGENCY)$/i.test(n.textContent.trim()));
- function edit(n,t,y,size){if(!n)return;n.textContent=t;n.setAttribute('y',y);n.setAttribute('font-size',fit(t,size));n.setAttribute('letter-spacing','0');n.setAttribute('fill',x.color)}
+ function edit(n,t,y,size){if(!n)return;n.textContent=t;n.setAttribute('y',y);n.setAttribute('font-size',fit(t,size));n.removeAttribute('textLength');n.removeAttribute('lengthAdjust');n.setAttribute('letter-spacing','0');n.setAttribute('fill',x.color)}
  if(path==='100.svg'){for(const n of nodes.filter(n=>/BOSS\s*RUSH/.test(n.textContent)))edit(n,x.mode==='en'?x.en:x.ja,n.getAttribute('y'),x.size);for(const n of nodes.filter(n=>/QUEST ORDER|Good Luck/.test(n.textContent)))edit(n,x.mode==='both'?x.en:'',n.getAttribute('y'),10)}
  else{const m=ja.pop(),sub=en.pop();for(const n of ja)n.remove();edit(m,x.mode==='en'?'':x.ja,x.mode==='ja'?84:79,x.size);edit(sub,x.mode==='ja'?'':x.en,x.mode==='en'?82:96,x.mode==='en'?x.size:10)}
  return new XMLSerializer().serializeToString(doc);
@@ -355,7 +355,7 @@ async function prepare(d){
  if(l.type==='effect'){const original=l.effect,base=f[original],path=asset(original);if(!base||(!path&&!/^r24_/.test(original)&&!x.recolor))continue;const uri=path?await svgAsset(path,x):null;l.studioDraw=(el,c)=>{if(uri){const doc=new DOMParser().parseFromString(uri,'image/svg+xml'),svg=document.importNode(doc.documentElement,true);const compact=/^r30_(80|81|83|85|86|92|95|100)$/.test(original);svg.style.cssText='position:absolute;width:100%;height:'+(compact?'174.4186%':'100%')+';left:0;top:'+(compact?'-37.2093%':'0')+';display:block;pointer-events:none';el.append(svg)}else{el.__cutinCustom=x;base(el,c)}if(x.recolor)el.style.filter=paletteFilter(x)};}
  }
  if(main&&x.mode==='en'){for(const l of out.layers.filter(l=>l.type==='text'&&l.role!=='subtitle')){l.text=x.en;l.fontSize=fit(x.en,x.size,230);}if(sub)sub.text='';}
- else if(main&&!sub&&x.mode==='both'&&x.en&&out.layers.length<32){main.y=44;out.layers.push({...main,role:'subtitle',text:x.en,y:65,fontSize:fit(x.en,10,230),zIndex:99})}
+ else if(main&&x.mode==='both'&&x.en){if(!sub&&out.layers.length<32){sub={...main,role:'subtitle',text:x.en,fontSize:fit(x.en,10,230),zIndex:99};out.layers.push(sub)}if(sub){for(const l of out.layers.filter(l=>l.type==='text'&&l.role!=='subtitle')){l.y=39;l.height=Math.min(l.height||28,26);l.fontSize=Math.min(l.fontSize,20)}sub.y=72;sub.height=13;sub.fontSize=Math.min(sub.fontSize,9)}}
  return out;
 }
 globalThis.CutinVariable={fixed,defaults,settings,prepare,fit};
