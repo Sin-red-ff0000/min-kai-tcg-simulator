@@ -71,3 +71,7 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 ### VAR-04 R58
 - Run 53110060257 passed 1095/1095, zero page errors. Six palettes ×73 plus 657 layout cases. Visual palette quality deferred to VAR-09.
 - VAR-05/06 browser UI checks added; results pending. Main unchanged.
+
+### VAR-05 R58
+- Runs 53110496075 and 53110846449 passed 1095 render cases, 11 UI cases and 12 responsive cases. VAR-05 complete within Chromium scope; iOS physical device pending VAR-09.
+- VAR-06 persistence/export/import audit added; pending CI.
