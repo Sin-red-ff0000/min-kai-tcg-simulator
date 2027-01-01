@@ -90,3 +90,6 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 
 ### VAR-10 / v51.59
 - VAR-09 run 53112481184 passed 1308 cases. Main catalog switched to 85 studio cutins, clock runtime and signal codec connected, service worker updated. Existing studio per-ID saved settings read on send. Main browser regression, in-board editor/preset UI, live transport and visual checks pending.
+
+### v51.60–51.61
+- Run 53114078165 passed 1314 cases including six main checks. v51.61 adds local preview and preset JSON import/export, version/cache bumped. Updated audit pending. Actual two-client transport, physical iOS, JSON roundtrip in main remain unverified.
