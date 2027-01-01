@@ -60,3 +60,10 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 - GitHub Actions run 53105412364, audit commit aa7e369c63b7925063c2081ca6c44f9605c94726.
 - VAR-02 basic text conversion and rendering complete. Visual clipping, old decorative labels, long text and actual iOS remain VAR-03/09 scope.
 - Next: VAR-03. Main simulator unchanged.
+
+
+### VAR-03 verification (R56)
+- 657/657 passed Chromium 393×852 audit, run 53107161749, commit ebc535936d24568ad93934ac5077390166542d5a. Zero page errors.
+- Short/normal/max labels, three language modes, DOM width, visible SVG viewport and bilingual bounding-box overlap checks passed at 65% playback. Non-rendered SVG definitions and intentional echoes excluded.
+- VAR-03 complete within automated scope. Canvas pixel overlap, actual iOS readability and full timeline visual checks deferred to VAR-09.
+- Next VAR-04 palette linkage. Main simulator unchanged.
