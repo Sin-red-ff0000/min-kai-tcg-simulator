@@ -7374,14 +7374,14 @@
   "motion_zodiac": {
     "formatVersion": 1,
     "id": "motion_zodiac",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "星宮顕現",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r42Zodiac",
+        "effect": "r43Zodiac",
         "height": 90,
         "width": 100,
         "startMs": 0,
