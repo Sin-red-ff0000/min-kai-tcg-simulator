@@ -5970,14 +5970,14 @@
   "motion_quick": {
     "formatVersion": 1,
     "id": "motion_quick",
-    "revision": 4,
+    "revision": 5,
     "type": "cutin",
     "name": "クイックチャンス",
     "durationMs": 1550,
     "layers": [
       {
         "type": "effect",
-        "effect": "r39Quick",
+        "effect": "r40Quick",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -6576,14 +6576,14 @@
   "motion_extra_turn": {
     "formatVersion": 1,
     "id": "motion_extra_turn",
-    "revision": 4,
+    "revision": 5,
     "type": "cutin",
     "name": "エクストラターン",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r39Extra",
+        "effect": "r40Extra",
         "height": 90,
         "width": 100,
         "startMs": 0,
