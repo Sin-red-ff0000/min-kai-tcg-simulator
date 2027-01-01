@@ -7494,9 +7494,9 @@
   "motion_pain_increase": {
     "formatVersion": 1,
     "id": "motion_pain_increase",
-    "revision": 2,
+    "revision": 3,
     "type": "cutin",
-    "name": "ペインカウント増加",
+    "name": "カウントプラス",
     "durationMs": 2000,
     "layers": [
       {
@@ -7524,9 +7524,9 @@
   "motion_pain_break": {
     "formatVersion": 1,
     "id": "motion_pain_break",
-    "revision": 2,
+    "revision": 3,
     "type": "cutin",
-    "name": "ペインカウント破壊",
+    "name": "カウントブレイク",
     "durationMs": 2000,
     "layers": [
       {
