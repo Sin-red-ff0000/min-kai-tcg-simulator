@@ -1,0 +1,20 @@
+name: Cutin browser audit
+on:
+  push:
+    paths:
+      - 'cutin_studio*'
+      - 'cutin_sync.js'
+      - '.github/workflows/cutin-browser-audit.yml'
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node cutin_studio_browser_audit.cjs
