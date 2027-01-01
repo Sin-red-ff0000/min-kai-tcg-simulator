@@ -5970,18 +5970,18 @@
   "motion_quick": {
     "formatVersion": 1,
     "id": "motion_quick",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "クイックチャンス",
-    "durationMs": 2000,
+    "durationMs": 1550,
     "layers": [
       {
         "type": "effect",
-        "effect": "r38Quick",
+        "effect": "r39Quick",
         "height": 90,
         "width": 100,
         "startMs": 0,
-        "endMs": 2000,
+        "endMs": 1550,
         "keyframes": [
           {
             "offset": 0,
@@ -5992,72 +5992,6 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "role": "main",
-        "text": "クイックチャンス",
-        "fontSize": 30,
-        "height": 32,
-        "y": 46,
-        "zIndex": 90,
-        "startMs": 680,
-        "endMs": 1900,
-        "keyframes": [
-          {
-            "offset": 0,
-            "opacity": 0,
-            "transform": "scale(.95)"
-          },
-          {
-            "offset": 0.15,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 0.8,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 1,
-            "opacity": 0,
-            "transform": "scale(1)"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "role": "subtitle",
-        "text": "QUICK CHANCE",
-        "fontSize": 8,
-        "height": 12,
-        "y": 62,
-        "zIndex": 91,
-        "startMs": 680,
-        "endMs": 1900,
-        "keyframes": [
-          {
-            "offset": 0,
-            "opacity": 0,
-            "transform": "scale(.95)"
-          },
-          {
-            "offset": 0.15,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 0.8,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 1,
-            "opacity": 0,
-            "transform": "scale(1)"
           }
         ]
       }
@@ -6642,14 +6576,14 @@
   "motion_extra_turn": {
     "formatVersion": 1,
     "id": "motion_extra_turn",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "エクストラターン",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r38Extra",
+        "effect": "r39Extra",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -6664,72 +6598,6 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "role": "main",
-        "text": "エクストラターン",
-        "fontSize": 30,
-        "height": 32,
-        "y": 46,
-        "zIndex": 90,
-        "startMs": 1120,
-        "endMs": 1900,
-        "keyframes": [
-          {
-            "offset": 0,
-            "opacity": 0,
-            "transform": "scale(.95)"
-          },
-          {
-            "offset": 0.15,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 0.8,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 1,
-            "opacity": 0,
-            "transform": "scale(1)"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "role": "subtitle",
-        "text": "EXTRA TURN",
-        "fontSize": 8,
-        "height": 12,
-        "y": 62,
-        "zIndex": 91,
-        "startMs": 1120,
-        "endMs": 1900,
-        "keyframes": [
-          {
-            "offset": 0,
-            "opacity": 0,
-            "transform": "scale(.95)"
-          },
-          {
-            "offset": 0.15,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 0.8,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 1,
-            "opacity": 0,
-            "transform": "scale(1)"
           }
         ]
       }
@@ -8044,6 +7912,198 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_quick_r38": {
+    "formatVersion": 1,
+    "id": "motion_quick_r38",
+    "revision": 3,
+    "type": "cutin",
+    "name": "クイックチャンス（R38比較用）",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r38Quick",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "クイックチャンス",
+        "fontSize": 30,
+        "height": 32,
+        "y": 46,
+        "zIndex": 90,
+        "startMs": 680,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "QUICK CHANCE",
+        "fontSize": 8,
+        "height": 12,
+        "y": 62,
+        "zIndex": 91,
+        "startMs": 680,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      }
+    ]
+  },
+  "motion_extra_turn_r38": {
+    "formatVersion": 1,
+    "id": "motion_extra_turn_r38",
+    "revision": 3,
+    "type": "cutin",
+    "name": "エクストラターン（R38比較用）",
+    "durationMs": 2000,
+    "layers": [
+      {
+        "type": "effect",
+        "effect": "r38Extra",
+        "height": 90,
+        "width": 100,
+        "startMs": 0,
+        "endMs": 2000,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 1,
+            "transform": "none"
+          },
+          {
+            "offset": 1,
+            "opacity": 1,
+            "transform": "none"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "main",
+        "text": "エクストラターン",
+        "fontSize": 30,
+        "height": 32,
+        "y": 46,
+        "zIndex": 90,
+        "startMs": 1120,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "role": "subtitle",
+        "text": "EXTRA TURN",
+        "fontSize": 8,
+        "height": 12,
+        "y": 62,
+        "zIndex": 91,
+        "startMs": 1120,
+        "endMs": 1900,
+        "keyframes": [
+          {
+            "offset": 0,
+            "opacity": 0,
+            "transform": "scale(.95)"
+          },
+          {
+            "offset": 0.15,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 0.8,
+            "opacity": 1,
+            "transform": "scale(1)"
+          },
+          {
+            "offset": 1,
+            "opacity": 0,
+            "transform": "scale(1)"
           }
         ]
       }
