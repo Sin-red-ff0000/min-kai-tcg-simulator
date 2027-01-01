@@ -304,3 +304,25 @@ let rays='';for(let i=0;i<24;i++){let x=170+Math.cos(i*2.39996)*(40+i%5*30),y=75
 e.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" preserveAspectRatio="none" width="100%" height="100%">'+defs+'<g>'+band+O('0;0;1;1;0','0;.34;.48;.89;1')+T('0 0;0 0;0 0;-350 0','0;.48;.89;1')+'</g>'+gate+'<g><rect x="168" y="0" width="4" height="150" fill="#fff4df">'+A('width','4;4;80;4;4','0;.31;.39;.48;1')+'</rect>'+O('0;0;1;0;0','0;.29;.36;.49;1')+'</g>'+rays+'<g>'+Array.from({length:18},(_,i)=>star(10+i*19,i%2?130:20,2+i%3)).join('')+O('0;0;.8;.35;0','0;.43;.55;.88;1')+'</g></svg>';
 };
 })();
+
+/* R43: independent zodiac renderer, no inherited DOM manipulation */
+;(()=>{
+let serial=0;
+PresentationEffects.effects.r43Zodiac=e=>{
+const id='z43_'+(++serial)+'_';
+const A=(n,v,k)=>'<animate attributeName="'+n+'" values="'+v+'" keyTimes="'+k+'" dur="2s" fill="freeze"/>';
+const O=(v,k)=>A('opacity',v,k);
+const T=(v,k)=>'<animateTransform attributeName="transform" type="translate" values="'+v+'" keyTimes="'+k+'" dur="2s" fill="freeze"/>';
+const star=(x,y,r)=>'<path d="M'+x+' '+(y-r)+'L'+(x+r*.22)+' '+(y-r*.22)+'L'+(x+r)+' '+y+'L'+(x+r*.22)+' '+(y+r*.22)+'L'+x+' '+(y+r)+'L'+(x-r*.22)+' '+(y+r*.22)+'L'+(x-r)+' '+y+'L'+(x-r*.22)+' '+(y-r*.22)+'Z" fill="#e9f5ff"/>';
+let b='<defs><linearGradient id="'+id+'metal" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f3f5ff"/><stop offset=".25" stop-color="#8496cb"/><stop offset=".55" stop-color="#323e70"/><stop offset=".8" stop-color="#b6c8f1"/><stop offset="1" stop-color="#f5e8bd"/></linearGradient><linearGradient id="'+id+'night" x2="0%" y2="100%"><stop stop-color="#303967"/><stop offset=".5" stop-color="#10142c"/><stop offset="1" stop-color="#242d55"/></linearGradient></defs>';
+// Twelve luminous pillars rise in sequence, then the palace lintel locks into place.
+for(let i=0;i<12;i++){const x=13+i*28.5,k=.025+i*.012;b+='<g><path d="M'+(x-3)+' 126L'+x+' 16L'+(x+3)+' 126Z" fill="#9cbaff" opacity=".42"/>'+star(x,29+(i%3)*9,4)+T('0 120;0 120;0 0;0 0','0;'+k+';'+(k+.13)+';1')+O('0;0;1;1;0;0','0;'+k+';'+(k+.13)+';.34;.52;1')+'</g>'}
+const plate='<path d="M0 47H47L65 32H112L125 22H215L228 32H275L293 47H340V103H293L275 118H228L215 128H125L112 118H65L47 103H0Z" fill="url(#'+id+'metal)" stroke="#e7eaff"/><path d="M0 53H50L68 38H115L128 29H212L225 38H272L290 53H340V97H290L272 112H225L212 121H128L115 112H68L50 97H0Z" fill="url(#'+id+'night)" stroke="#b5c8f5"/><path d="M0 57H53L71 42H118L130 34H210L222 42H269L287 57H340M0 93H53L71 108H118L130 116H210L222 108H269L287 93H340" fill="none" stroke="#7e92c8" stroke-width=".7"/>';
+let wings='';for(let i=0;i<2;i++){wings+='<g transform="'+(i?'translate(340 0) scale(-1 1)':'')+'"><path d="M0 59H25L49 43L39 66L58 75L39 84L49 107L25 91H0L15 75Z" fill="url(#'+id+'metal)" stroke="#e7eaff"/><path d="M8 63L25 75L8 87M24 54L35 75L24 96" fill="none" stroke="#394b7b" stroke-width="2"/>'+star(35,75,10)+'</g>'}
+b+='<g>'+plate+wings+star(170,29,7)+star(170,121,7)+T('350 0;350 0;-7 0;0 0;0 0;-350 0','0;.29;.43;.48;.88;1')+O('0;0;1;1;0','0;.29;.43;.88;1')+'</g>';
+b+='<g><path d="M0 75H340" stroke="#eef5ff" stroke-width="3"/>'+O('0;0;1;0;0','0;.39;.43;.50;1')+'</g>';
+b+='<g><text x="170" y="80" text-anchor="middle" font-size="33" font-weight="900" fill="#f5f5ff" stroke="#11162d" stroke-width="1.2" paint-order="stroke">星宮顕現</text><text x="170" y="99" text-anchor="middle" font-size="10" letter-spacing="1" font-weight="bold" fill="#cbdcff">ZODIAC MANIFESTATION</text>'+O('0;0;1;1;0','0;.43;.51;.88;1')+T('0 -12;0 -12;0 0;0 0;-350 0','0;.43;.51;.88;1')+'</g>';
+for(let i=0;i<18;i++){let x=10+i*18,y=i%2?113:37;b+='<g>'+star(x,y,2+i%3)+T('0 0;0 0;0 '+(i%2?25:-25)+';0 '+(i%2?25:-25),'0;.43;.75;1')+O('0;0;.9;0;0','0;.43;.48;.85;1')+'</g>'}
+e.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" preserveAspectRatio="none" width="100%" height="100%">'+b+'</svg>';
+};
+})();
