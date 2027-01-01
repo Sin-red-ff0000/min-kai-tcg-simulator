@@ -7374,14 +7374,14 @@
   "motion_zodiac": {
     "formatVersion": 1,
     "id": "motion_zodiac",
-    "revision": 1,
+    "revision": 2,
     "type": "cutin",
     "name": "星宮顕現",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r18_79",
+        "effect": "r41Zodiac",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -7396,72 +7396,6 @@
             "offset": 1,
             "opacity": 1,
             "transform": "none"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "role": "main",
-        "text": "星宮顕現",
-        "fontSize": 30,
-        "height": 38,
-        "y": 51,
-        "zIndex": 90,
-        "startMs": 1060,
-        "endMs": 1900,
-        "keyframes": [
-          {
-            "offset": 0,
-            "opacity": 0,
-            "transform": "scale(.95)"
-          },
-          {
-            "offset": 0.15,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 0.8,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 1,
-            "opacity": 0,
-            "transform": "scale(1)"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "role": "subtitle",
-        "text": "ZODIAC MANIFESTATION",
-        "fontSize": 8,
-        "height": 12,
-        "y": 65,
-        "zIndex": 91,
-        "startMs": 1060,
-        "endMs": 1900,
-        "keyframes": [
-          {
-            "offset": 0,
-            "opacity": 0,
-            "transform": "scale(.95)"
-          },
-          {
-            "offset": 0.15,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 0.8,
-            "opacity": 1,
-            "transform": "scale(1)"
-          },
-          {
-            "offset": 1,
-            "opacity": 0,
-            "transform": "scale(1)"
           }
         ]
       }
@@ -7530,15 +7464,15 @@
   "motion_defeat_averted": {
     "formatVersion": 1,
     "id": "motion_defeat_averted",
-    "revision": 2,
+    "revision": 3,
     "type": "cutin",
     "name": "敗北回避",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r30_83",
-        "height": 75,
+        "effect": "r41Defeat",
+        "height": 90,
         "width": 100,
         "startMs": 0,
         "endMs": 2000,
