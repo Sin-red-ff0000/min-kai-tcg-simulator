@@ -53,3 +53,10 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 
 ## v51.58
 32R: refined swift band prototype; other cutins unchanged.
+
+
+### VAR-02 verification (R54, 2027-01-01)
+- 73 variable cutins × 3 language modes: 219/219 passed Chromium 393×852 DOM/SVG/Canvas label audit; zero page errors.
+- GitHub Actions run 53105412364, audit commit aa7e369c63b7925063c2081ca6c44f9605c94726.
+- VAR-02 basic text conversion and rendering complete. Visual clipping, old decorative labels, long text and actual iOS remain VAR-03/09 scope.
+- Next: VAR-03. Main simulator unchanged.
