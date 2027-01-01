@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="みん会TCG" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>みん会TCG Simulator v51.59</title>
+<title>みん会TCG Simulator v51.60</title>
 <style>
 :root{
   --bg:#0f1115; --panel:#171a21; --panel2:#20242d; --line:#353b47; --text:#f3f5f7;
@@ -22164,7 +22164,7 @@ body.online-selftest-local-running #online-duel-main .online-player-section:not(
   <div id="app-background-overlay"></div>
 </div>
 <header class="appbar">
-  <div class="brand">みん会TCG Simulator v51.59 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
+  <div class="brand">みん会TCG Simulator v51.60 <span id="pwa-mode" class="pill" style="margin-left:4px">Web</span></div>
   <button data-nav="home">ホーム</button>
   <button data-nav="cards">カード登録</button>
   <button data-nav="card-manager">カード管理</button>
@@ -26507,9 +26507,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <style id="fx523-parent-fullscreen">#fx-trial-shell.fx523-fullscreen{z-index:2147483000!important;inset:0!important;padding:0!important;background:#070a11!important}#fx-trial-shell.fx523-fullscreen #fx-trial-box{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}#fx-trial-shell.fx523-fullscreen #fx-trial-bar{display:none!important}#fx-trial-shell.fx523-fullscreen #fx-trial-frame{width:100%!important;height:100dvh!important;max-height:none!important;border:0!important}</style><script id="fx523-parent-fullscreen-script">window.addEventListener('message',function(e){const f=document.getElementById('fx-trial-frame');if(!f||e.source!==f.contentWindow||e.data?.channel!=='fx523-fullscreen')return;document.getElementById('fx-trial-shell')?.classList.toggle('fx523-fullscreen',!!e.data.open)});</script>
-<script src="presentation_effects.js?v=51.59"></script>
-<script src="presentation_engine.js?v=51.59"></script>
-<script src="cutin_studio_clock_engine.js?v=59"></script><script src="cutin_studio_effects.js?v=59"></script><script src="cutin_sync.js?v=59"></script><script src="presentation_online.js?v=51.59"></script>
+<script src="presentation_effects.js?v=51.60"></script>
+<script src="presentation_engine.js?v=51.60"></script>
+<script src="cutin_studio_clock_engine.js?v=59"></script><script src="cutin_studio_effects.js?v=59"></script><script src="cutin_sync.js?v=59"></script><script src="presentation_online.js?v=51.60"></script><script src="cutin_board_editor.js?v=51.60"></script>
 <script>
 /* Ver51.38: キャラクターウィンド＋スタンプ・カットイン＋カード発光（オンライン対戦） */
 (function(){
@@ -26736,7 +26736,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
        if(tab==='cutin'){
          b.disabled=!api.enabled;
          var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:3px;min-width:0;align-items:stretch';b.replaceWith(wrap);b.style.flex='1';b.style.minWidth='0';wrap.append(b);
-         var star=document.createElement('button');star.type='button';star.textContent=api.isFavorite(item.id)?'★':'☆';star.setAttribute('aria-label',item.name+'のお気に入り切替');star.setAttribute('aria-pressed',String(api.isFavorite(item.id)));star.style.cssText='min-width:34px;padding:4px;color:#f4d17b;background:#263b58';star.onclick=function(){api.toggleFavorite(item.id);paintPresentationPalette()};wrap.append(star);
+         var star=document.createElement('button');star.type='button';star.textContent=api.isFavorite(item.id)?'★':'☆';star.setAttribute('aria-label',item.name+'のお気に入り切替');star.setAttribute('aria-pressed',String(api.isFavorite(item.id)));star.style.cssText='min-width:34px;padding:4px;color:#f4d17b;background:#263b58';star.onclick=function(){api.toggleFavorite(item.id);paintPresentationPalette()};wrap.append(star);if(!window.CutinVariable?.fixed.has(item.id)){const edit=()=>window.MKCutinEditor?.open(item.id);let timer=0,held=false,x=0,y=0;b.addEventListener('contextmenu',e=>{e.preventDefault();edit()});b.addEventListener('pointerdown',e=>{held=false;if(e.pointerType==='mouse')return;x=e.clientX;y=e.clientY;timer=setTimeout(()=>{held=true;edit()},500)});b.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)clearTimeout(timer)});for(const n of ['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>clearTimeout(timer));b.addEventListener('click',e=>{if(held){e.preventDefault();e.stopImmediatePropagation();held=false}},true);const eb=document.createElement('button');eb.textContent='編集';eb.style.cssText='min-width:34px;padding:4px;font-size:11px';eb.onclick=edit;wrap.append(eb)}
        }
        if(tab==='stamp'&&d.image){var im=document.createElement('img');im.src=d.image;im.alt=d.name;im.style.cssText='width:52px;height:52px;object-fit:contain;display:block;margin:auto';b.prepend(im)}
      }
