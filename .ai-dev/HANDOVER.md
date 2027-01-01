@@ -93,3 +93,6 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 
 ### v51.60–51.61
 - Run 53114078165 passed 1314 cases including six main checks. v51.61 adds local preview and preset JSON import/export, version/cache bumped. Updated audit pending. Actual two-client transport, physical iOS, JSON roundtrip in main remain unverified.
+
+### VAR-10 completion / v51.62
+- Run 53116061462 at 249904c9125ef0a105b1a7b98197099c7c93d85d passed 1324 checks (1308 studio + 16 main), zero page errors. All 85 playback checks passed. JSON actual export/import and simulated send/receive, duplicate/invalid/wrong-room rejection passed. Fixed offsetParent visibility detection using client rects and computed visibility. Implementation and automated acceptance complete. Physical iOS and real two-client server transport remain manual acceptance; do not claim verified. Main version v51.62.
