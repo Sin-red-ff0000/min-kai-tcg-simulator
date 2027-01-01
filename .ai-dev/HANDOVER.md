@@ -67,3 +67,7 @@ Width-based clipped cutin stage, thinner text outline, versioned scripts and bro
 - Short/normal/max labels, three language modes, DOM width, visible SVG viewport and bilingual bounding-box overlap checks passed at 65% playback. Non-rendered SVG definitions and intentional echoes excluded.
 - VAR-03 complete within automated scope. Canvas pixel overlap, actual iOS readability and full timeline visual checks deferred to VAR-09.
 - Next VAR-04 palette linkage. Main simulator unchanged.
+
+### VAR-04 R58
+- Run 53110060257 passed 1095/1095, zero page errors. Six palettes ×73 plus 657 layout cases. Visual palette quality deferred to VAR-09.
+- VAR-05/06 browser UI checks added; results pending. Main unchanged.
