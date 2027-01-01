@@ -7374,14 +7374,14 @@
   "motion_zodiac": {
     "formatVersion": 1,
     "id": "motion_zodiac",
-    "revision": 2,
+    "revision": 3,
     "type": "cutin",
     "name": "星宮顕現",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r41Zodiac",
+        "effect": "r42Zodiac",
         "height": 90,
         "width": 100,
         "startMs": 0,
@@ -7464,14 +7464,14 @@
   "motion_defeat_averted": {
     "formatVersion": 1,
     "id": "motion_defeat_averted",
-    "revision": 3,
+    "revision": 4,
     "type": "cutin",
     "name": "敗北回避",
     "durationMs": 2000,
     "layers": [
       {
         "type": "effect",
-        "effect": "r41Defeat",
+        "effect": "r42Defeat",
         "height": 90,
         "width": 100,
         "startMs": 0,
